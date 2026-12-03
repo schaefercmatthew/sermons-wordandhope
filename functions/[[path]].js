@@ -44,13 +44,11 @@ const PASSTHROUGH_EXACT = new Set([
   "/_headers",
   "/_redirects",
   "/favicon.ico",
-  // Hub pages (built by scripts/build_pages.py)
-  "/home", "/home.html",
-  "/counseling", "/counseling.html",
-  "/contact", "/contact.html",
-  "/partner", "/partner.html",
-  "/privacy", "/privacy.html",
 ]);
+
+// Hub pages (built by scripts/build_pages.py into pages/). Root-level assets
+// can't be fetched from this Function, so these paths map to pages/*.html.
+const HUB_PAGES = ["home", "counseling", "contact", "partner", "privacy"];
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -64,6 +62,11 @@ export async function onRequest(context) {
       status: 200,
       headers: { "content-type": file.contentType },
     });
+  }
+
+  const hub = path.match(/^\/([a-z]+)(\.html)?$/);
+  if (hub && HUB_PAGES.includes(hub[1])) {
+    return fetchAsset(env, request, `/pages/${hub[1]}.html`);
   }
 
   if (path === "/chat") {

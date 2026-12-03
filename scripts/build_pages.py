@@ -2,8 +2,9 @@
 """Build the static hub pages: home, topic pages, counseling, contact, partner, privacy.
 
 Reads articles-data.json, pipeline/topics.json and pipeline/site-content.json.
-Writes home.html, counseling.html, contact.html, partner.html, privacy.html and
-topics/<slug>.html at the repo root. Safe to re-run; it never touches index.html
+Writes pages/{home,counseling,contact,partner,privacy}.html and
+topics/<slug>.html (root-level files cannot be served by the catch-all Function,
+so the Function maps /home, /contact, etc. to pages/). Safe to re-run; it never touches index.html
 or articles/. Set SITE below when the site moves to the apex domain.
 """
 import html, json, os
@@ -177,7 +178,7 @@ def build_home():
   </div>
 </section>
 '''
-    write("home.html", head("Word and Hope | Bible-Based Help for Hard Days",
+    write("pages/home.html", head("Word and Hope | Bible-Based Help for Hard Days",
         "Plain, Scripture-centered articles on anxiety, discouragement, sin, prayer, and knowing Christ. Written by pastor Matthew Schaefer.", "/") + HEADER + body + footer())
 
 # ---------------- Topics ----------------
@@ -244,7 +245,7 @@ def build_counseling():
   </div>
 </section>
 '''
-    write("counseling.html", head("Biblical Counseling | Word and Hope",
+    write("pages/counseling.html", head("Biblical Counseling | Word and Hope",
         "About biblical counseling with Matthew Schaefer, what to expect, and current availability.", "/counseling") + HEADER + body + footer())
 
 def build_contact():
@@ -276,7 +277,7 @@ document.getElementById('contact-form').addEventListener('submit', function(e){{
 }});
 </script>
 '''
-    write("contact.html", head("Contact | Word and Hope", "Contact Matthew Schaefer at Word and Hope.", "/contact") + HEADER + body + footer())
+    write("pages/contact.html", head("Contact | Word and Hope", "Contact Matthew Schaefer at Word and Hope.", "/contact") + HEADER + body + footer())
 
 def build_partner():
     p = C["partner"]
@@ -296,7 +297,7 @@ def build_partner():
   <h2>{esc(p["generosity"]["heading"])}</h2>{paras(p["generosity"]["body"])}<ul class="plain-list">{gen}</ul>
 </div></section>
 '''
-    write("partner.html", head("Support This Ministry | Word and Hope", "Support the Word and Hope ministry on a donation basis.", "/partner") + HEADER + body + footer())
+    write("pages/partner.html", head("Support This Ministry | Word and Hope", "Support the Word and Hope ministry on a donation basis.", "/partner") + HEADER + body + footer())
 
 def build_privacy():
     p = C["privacy"]
@@ -306,7 +307,7 @@ def build_privacy():
   <p>{esc(p["intro"])}</p><p>{esc(p["subIntro"])}</p><ol class="plain-list num">{pts}</ol><p>{esc(p["closing"])}</p>
 </div></section>
 '''
-    write("privacy.html", head("Privacy Policy | Word and Hope", "Privacy and confidentiality policy for Word and Hope counseling.", "/privacy") + HEADER + body + footer())
+    write("pages/privacy.html", head("Privacy Policy | Word and Hope", "Privacy and confidentiality policy for Word and Hope counseling.", "/privacy") + HEADER + body + footer())
 
 if __name__ == "__main__":
     build_home()
