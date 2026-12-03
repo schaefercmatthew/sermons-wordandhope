@@ -10,7 +10,7 @@ export const ROOT_FILES = {
     body: `User-agent: *
 Allow: /
 
-Sitemap: https://articles.wordandhope.com/sitemap.xml
+Sitemap: https://www.wordandhope.com/sitemap.xml
 `,
   },
   "/sitemap.xml": {
@@ -18,284 +18,356 @@ Sitemap: https://articles.wordandhope.com/sitemap.xml
     body: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://articles.wordandhope.com/</loc>
+    <loc>https://www.wordandhope.com/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/pastors-planner-2027/</loc>
+    <loc>https://www.wordandhope.com/pastors-planner-2027/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/1-samuel-15-1-15-35.html</loc>
+    <loc>https://www.wordandhope.com/1-samuel-15-1-15-35.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/1-samuel-23.html</loc>
+    <loc>https://www.wordandhope.com/1-samuel-23.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/1-samuel-26.html</loc>
+    <loc>https://www.wordandhope.com/1-samuel-26.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/luke-12-16-21.html</loc>
+    <loc>https://www.wordandhope.com/luke-12-16-21.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians.html</loc>
+    <loc>https://www.wordandhope.com/philippians.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-1-1-2.html</loc>
+    <loc>https://www.wordandhope.com/philippians-1-1-2.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-2-19-24.html</loc>
+    <loc>https://www.wordandhope.com/philippians-2-19-24.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-2-5-11.html</loc>
+    <loc>https://www.wordandhope.com/philippians-2-5-11.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-3-1-7.html</loc>
+    <loc>https://www.wordandhope.com/philippians-3-1-7.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-3-12-16.html</loc>
+    <loc>https://www.wordandhope.com/philippians-3-12-16.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-3-17-21.html</loc>
+    <loc>https://www.wordandhope.com/philippians-3-17-21.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-3-8-11.html</loc>
+    <loc>https://www.wordandhope.com/philippians-3-8-11.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-4-1-5.html</loc>
+    <loc>https://www.wordandhope.com/philippians-4-1-5.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-4-10-23.html</loc>
+    <loc>https://www.wordandhope.com/philippians-4-10-23.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-4-6-9.html</loc>
+    <loc>https://www.wordandhope.com/philippians-4-6-9.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/philippians-4-6-9-part-2.html</loc>
+    <loc>https://www.wordandhope.com/philippians-4-6-9-part-2.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-1.html</loc>
+    <loc>https://www.wordandhope.com/psalm-1.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-107.html</loc>
+    <loc>https://www.wordandhope.com/psalm-107.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-119-9-16.html</loc>
+    <loc>https://www.wordandhope.com/psalm-119-9-16.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-13-1-6.html</loc>
+    <loc>https://www.wordandhope.com/psalm-13-1-6.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-137.html</loc>
+    <loc>https://www.wordandhope.com/psalm-137.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-145.html</loc>
+    <loc>https://www.wordandhope.com/psalm-145.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-19.html</loc>
+    <loc>https://www.wordandhope.com/psalm-19.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-23.html</loc>
+    <loc>https://www.wordandhope.com/psalm-23.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-29.html</loc>
+    <loc>https://www.wordandhope.com/psalm-29.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-36-1-12.html</loc>
+    <loc>https://www.wordandhope.com/psalm-36-1-12.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-42-43.html</loc>
+    <loc>https://www.wordandhope.com/psalm-42-43.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-51.html</loc>
+    <loc>https://www.wordandhope.com/psalm-51.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-63.html</loc>
+    <loc>https://www.wordandhope.com/psalm-63.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalms-90-1-17.html</loc>
+    <loc>https://www.wordandhope.com/psalms-90-1-17.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/the-seventh-commandment.html</loc>
+    <loc>https://www.wordandhope.com/the-seventh-commandment.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/what-does-the-bible-say-about-the-parable-of-the-sower.html</loc>
+    <loc>https://www.wordandhope.com/what-does-the-bible-say-about-the-parable-of-the-sower.html</loc>
     <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-73-1-28.html</loc>
+    <loc>https://www.wordandhope.com/psalm-73-1-28.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/why-hearing-jesus-is-not-enough-mark-4.html</loc>
+    <loc>https://www.wordandhope.com/why-hearing-jesus-is-not-enough-mark-4.html</loc>
     <lastmod>2024-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-50.html</loc>
+    <loc>https://www.wordandhope.com/psalm-50.html</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/joel-1-when-communion-breaks.html</loc>
+    <loc>https://www.wordandhope.com/joel-1-when-communion-breaks.html</loc>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/malachi-2-10-16.html</loc>
+    <loc>https://www.wordandhope.com/malachi-2-10-16.html</loc>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/malachi-2-1-9.html</loc>
+    <loc>https://www.wordandhope.com/malachi-2-1-9.html</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalms-147-pt-2.html</loc>
+    <loc>https://www.wordandhope.com/psalms-147-pt-2.html</loc>
     <lastmod>2026-09-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/malachi-1-6-14.html</loc>
+    <loc>https://www.wordandhope.com/malachi-1-6-14.html</loc>
     <lastmod>2026-09-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/psalm-147-pt-1.html</loc>
+    <loc>https://www.wordandhope.com/psalm-147-pt-1.html</loc>
     <lastmod>2026-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/preaching-christ-from-the-old-testament.html</loc>
+    <loc>https://www.wordandhope.com/preaching-christ-from-the-old-testament.html</loc>
     <lastmod>2026-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/malachi-1-gods-covenant-love.html</loc>
+    <loc>https://www.wordandhope.com/malachi-1-gods-covenant-love.html</loc>
     <lastmod>2026-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/congratulations-youre-very-good-at-being-miserable.html</loc>
+    <loc>https://www.wordandhope.com/congratulations-youre-very-good-at-being-miserable.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://articles.wordandhope.com/rehearsing-conversation.html</loc>
+    <loc>https://www.wordandhope.com/rehearsing-conversation.html</loc>
     <lastmod>2026-08-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/library</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/counseling</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/contact</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/partner</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/vocabula-fidei</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/topics/anxiety-and-waiting</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/topics/envy-and-contentment</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/topics/knowing-christ</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/topics/marriage</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/topics/pastors</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/topics/prayer-and-worship</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/topics/sin-and-repentance</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

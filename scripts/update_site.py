@@ -16,7 +16,7 @@ import os
 import re
 import sys
 
-SITE = "https://articles.wordandhope.com"
+SITE = "https://www.wordandhope.com"
 today = datetime.date.today().isoformat()
 
 

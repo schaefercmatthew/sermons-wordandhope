@@ -19,7 +19,7 @@ vals = {
     "ARTICLE_TITLE": esc(meta["title"]),
     "ARTICLE_DESCRIPTION": esc(meta["description"]),
     "ARTICLE_SLUG": meta["slug"],
-    "HERO_IMAGE_URL": ("https://articles.wordandhope.com/assets/heroes/" + meta["slug"] + ".png") if meta.get("image_local")
+    "HERO_IMAGE_URL": ("https://www.wordandhope.com/assets/heroes/" + meta["slug"] + ".png") if meta.get("image_local")
                       else meta["image_base"] + "?auto=format&fit=crop&w=1600&q=80",
     "DATE_ISO": meta["date_iso"],
     "HERO_IMAGE_ALT": esc(meta["hero_alt"]),
