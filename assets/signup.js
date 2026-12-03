@@ -1,0 +1,18 @@
+(function(){
+  var ENDPOINT='https://assets.mailerlite.com/jsonp/2843084/forms/205810899063145954/subscribe';
+  document.querySelectorAll('.wh-signup form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=f.querySelector('button'),msg=f.parentNode.querySelector('.wh-msg'),email=f.querySelector('input[type=email]').value.trim();
+      if(!email){return;}
+      btn.disabled=true;msg.className='wh-msg';msg.textContent='Sending...';
+      var fd=new FormData();fd.append('fields[email]',email);fd.append('ml-submit','1');fd.append('anticsrf','true');
+      fetch(ENDPOINT,{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(d){
+        if(d&&d.success){msg.className='wh-msg ok';msg.textContent='Almost there. Check your email and confirm your address, and the printable will follow.';f.style.display='none';}
+        else{throw new Error('fail');}
+      }).catch(function(){
+        msg.className='wh-msg err';msg.textContent='Something went wrong. Please try again, or email matthew@wordandhope.com.';btn.disabled=false;
+      });
+    });
+  });
+})();
