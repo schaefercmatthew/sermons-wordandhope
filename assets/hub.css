@@ -113,3 +113,43 @@ header.site .nav-cta:hover{background:#cf5a42}
 header.site .brand img{height:52px;width:auto}
 header.site{padding:12px 0}
 .foot-logo{height:64px;width:auto;margin-bottom:18px}
+
+/* ---- Calmer pass: one photo (hero), blue and gold from the logo ---- */
+:root{--accent:#1d5f86;--accent-soft:#e4eef4;--gold:#d9a02b;--navy:#14212b;--navy-2:#1b2c39}
+header.site{background:var(--navy)}
+header.site .brand svg path{stroke:var(--gold)}
+header.site nav.primary a:hover{border-bottom-color:var(--gold)}
+header.site .nav-cta{background:var(--gold);color:var(--navy)!important;font-weight:700}
+header.site .nav-cta:hover{background:#e8b444}
+a{color:var(--accent)}
+.kicker{color:var(--accent)}
+.hero-home{background-position:center 40%;min-height:60vh}
+.hero-home::before{background:linear-gradient(100deg,rgba(14,24,33,.92) 0%,rgba(14,24,33,.72) 60%,rgba(14,24,33,.5) 100%)}
+.hero-home .kicker{color:var(--gold)}
+.hero-home .btn-link{color:#f3dfae}
+.btn{background:var(--gold);color:var(--navy)!important;box-shadow:none}
+.btn:hover{background:#e8b444}
+.door{background-image:none!important;background:var(--navy-2);min-height:0;border-bottom:3px solid var(--gold)}
+.door::before{display:none}
+.door-in{padding:28px}
+.door-count{color:var(--gold)}
+.door:hover{background:#223648}
+.acard-img{display:none}
+.acard-ref{padding-top:22px;color:var(--accent)}
+.acard{border-top:3px solid var(--gold)}
+.verse-band{background:var(--accent)}
+.vb-ref{color:#f3dfae}
+.band-red{background:var(--navy);color:#d7e0e6}
+.band-red .kicker{color:var(--gold)}
+.band-red a:not(.btn){color:#f3dfae}
+.band-dark{background:var(--navy-2);color:#d7e0e6}
+.band-dark a{color:#f3dfae}
+.band-dark .about img{border-color:var(--gold)}
+.block.alt{background:#eef1f2}
+.callout{background:#eaf1f5;border-left-color:var(--accent)}
+.topic-banner{background-image:none!important;background:var(--navy);padding-bottom:48px}
+.topic-banner::before{display:none}
+.topic-banner .kicker,.topic-banner .kicker a{color:var(--gold)}
+footer.site{background:var(--navy)}
+footer.site .foot-bottom{border-top-color:#2c4150}
+.foot-list a,footer.site .foot-contact a{color:#f3dfae}

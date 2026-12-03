@@ -130,7 +130,7 @@ def build_home():
         f'<span class="door-short">{esc(t["short"])}</span></span></a>'
         for t in ALL_TOPICS)
     latest = sorted(ARTICLES.values(), key=lambda a: a["date"], reverse=True)[:6]
-    body = f'''<section class="hero-home" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80')">
+    body = f'''<section class="hero-home" style="background-image:url('https://images.unsplash.com/photo-1624753366058-882c02233174?auto=format&fit=crop&w=2000&q=80')">
   <div class="hero-in wrap">
     <p class="kicker">Word and Hope</p>
     <h1>Bible-based help for hard days.</h1>
