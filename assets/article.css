@@ -59,10 +59,12 @@ section.author{max-width:720px;margin:40px auto 0;padding:40px 24px 0;border-top
 section.books{max-width:720px;margin:48px auto 0;padding:0 24px}
 section.books h2{font-family:'Marcellus',serif;font-size:1.5rem;color:var(--navy);margin:0 0 6px}
 .books-intro{margin:0 0 18px;color:var(--ink-soft)}
-.book-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.book-list li{display:grid;gap:2px;padding:16px 18px;background:#fff;border-left:4px solid var(--gold);border-radius:3px;box-shadow:0 1px 3px rgba(20,30,40,.08)}
-.book-list a{font-family:'Marcellus',serif;font-size:1.1rem;color:var(--accent);text-decoration:none}
-.book-list a:hover{text-decoration:underline}
-.book-by{font-size:.9rem;color:var(--ink-soft)}
-.book-why{font-size:.98rem;color:var(--ink);line-height:1.55;margin-top:4px}
+.book-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.book-grid li{display:flex;flex-direction:column;align-items:flex-start}
+.book-cover{display:block;width:100%;max-width:107px;aspect-ratio:2/3;background:#fff;box-shadow:0 1px 3px rgba(20,30,40,.25)}
+.book-cover img{width:100%;height:100%;object-fit:contain;display:block}
+.book-title{font-family:'Marcellus',serif;font-size:.98rem;line-height:1.3;color:var(--accent);text-decoration:none;margin-top:8px}
+.book-title:hover{text-decoration:underline}
+.book-by{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
 .affiliate{margin:14px 0 0;font-size:.82rem;color:var(--ink-soft)}
+@media(max-width:560px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
