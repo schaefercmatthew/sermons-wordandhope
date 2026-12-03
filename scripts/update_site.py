@@ -17,6 +17,10 @@ import re
 import sys
 
 SITE = "https://www.wordandhope.com"
+TOPICS = "pipeline/topics.json"
+SERIES = "pipeline/series.json"
+# Real pages whose address has no .html. Every other top-level sitemap URL is an article.
+HUB_PAGES = ("library", "counseling", "contact", "partner", "privacy", "vocabula-fidei")
 today = datetime.date.today().isoformat()
 
 
@@ -135,11 +139,51 @@ export const ROOT_FILES = {{
 def clean_sitemap_urls():
     """Article URLs in the sitemap use the same form as the canonical tags: /slug.html"""
     sm = read("sitemap.xml")
-    new = re.sub(r"(<loc>" + re.escape(SITE) + r"/)([^<./]+)(</loc>)", r"\1\2.html\3", sm)
+    new = re.sub(r"(<loc>" + re.escape(SITE) + r"/)([^<./]+)(</loc>)",
+                 lambda x: x[0] if x[2] in HUB_PAGES else x[1] + x[2] + ".html" + x[3], sm)
     if new != sm:
         write("sitemap.xml", new)
         return True
     return False
+
+
+def topic_groups(t):
+    return t["topics"] + [t["pastors"]]
+
+
+def listed_in_topics():
+    return {s for g in topic_groups(json.loads(read(TOPICS))) for s in g["articles"]}
+
+
+def add_topics(slug, wanted):
+    """List the article on the topic pages named in its meta file."""
+    t = json.loads(read(TOPICS))
+    groups = {g.get("slug", "pastors"): g for g in topic_groups(t)}
+    bad = [w for w in wanted if w not in groups]
+    if bad:
+        sys.exit(f"unknown topics: {bad}\nchoose from: {sorted(groups)}")
+    if not wanted and slug not in listed_in_topics():
+        sys.exit(f'meta needs "topics": one or more of {sorted(groups)}')
+    new = [w for w in wanted if slug not in groups[w]["articles"]]
+    for w in new:
+        groups[w]["articles"].append(slug)
+    if new:
+        write(TOPICS, json.dumps(t, indent=2, ensure_ascii=False))
+
+
+def series_ok(key):
+    s = json.loads(read(SERIES)).get(key, {})
+    return bool(s.get("title") and s.get("excerpt"))
+
+
+def build_problems():
+    """Things that would make scripts/build_pages.py fail during the deploy."""
+    arts = json.load(open("articles-data.json", encoding="utf-8"))["articles"]
+    data = {a["slug"] for a in arts}
+    return {"topic pages list unknown articles": listed_in_topics() - data,
+            "series missing a title or excerpt": {a["series"] for a in arts if a.get("series") and not series_ok(a["series"])},
+            "series article without a numeric series_part": {a["slug"] for a in arts
+                                                            if a.get("series") and not isinstance(a.get("series_part"), int)}}
 
 
 def publish(slug):
@@ -154,6 +198,11 @@ def publish(slug):
     if norm(m["verse_quote"]) not in norm(read(f"articles/{slug}.html")):
         sys.exit("verse_quote does not appear in the article body")
 
+    if m.get("series"):
+        if not series_ok(m["series"]) or not isinstance(m.get("series_part"), int):
+            sys.exit(f'series "{m["series"]}" needs a title and excerpt in {SERIES} and a numeric "series_part"')
+    add_topics(slug, m.get("topics", []))
+
     # articles-data.json
     d = json.load(open("articles-data.json", encoding="utf-8"))
     entry = {
@@ -162,6 +211,8 @@ def publish(slug):
         "topic": html.unescape(m["kicker"]), "tags": ", ".join(m["tags"]), "excerpt": m["deck"],
         "verse_quote": m["verse_quote"], "verse_ref": m["verse_ref"] + " (ESV)", "image": image_urls(m)[1],
     }
+    if m.get("series"):
+        entry.update(series=m["series"], series_part=m["series_part"])
     arts = d["articles"]
     for i, a in enumerate(arts):
         if a["slug"] == slug:
@@ -209,11 +260,14 @@ def check():
     data = {a["slug"] for a in json.load(open("articles-data.json", encoding="utf-8"))["articles"]}
     cards = set(re.findall(r'class="article-card" href="/([^"]+?)\.html"', read("index.html")))
     sm = set(re.findall(r"<loc>" + re.escape(SITE) + r"/([^<]+?)(?:\.html)?</loc>", read("sitemap.xml")))
-    extless = re.findall(r"<loc>" + re.escape(SITE) + r"/[^<./]+</loc>", read("sitemap.xml"))
+    extless = [s for s in re.findall(r"<loc>" + re.escape(SITE) + r"/([^<./]+)</loc>", read("sitemap.xml"))
+               if s not in HUB_PAGES]
     nold = [s for s in arts if '"datePublished"' not in read(f"articles/{s}.html")]
     problems = {"missing from data": arts - data, "missing from homepage": arts - cards,
-                "missing from sitemap": arts - sm, "no datePublished": set(nold)}
+                "missing from sitemap": arts - sm, "missing from topic pages": arts - listed_in_topics(),
+                "no datePublished": set(nold)}
     ok = True
+    problems.update(build_problems())
     mirror = read("functions/_root-files.js")
     if read("sitemap.xml").strip() not in mirror:
         ok = False

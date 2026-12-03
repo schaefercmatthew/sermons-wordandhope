@@ -20,6 +20,7 @@ ARTICLES = {a["slug"]: a for a in load("articles-data.json")["articles"]}
 TOPICS = load("pipeline/topics.json")
 C = load("pipeline/site-content.json")
 ALL_TOPICS = TOPICS["topics"]
+SERIES = load("pipeline/series.json")
 
 def ldjson(kind, name, path, extra_fields=None):
     d = {"@context": "https://schema.org", "@type": kind, "name": name, "url": SITE + path,
@@ -115,6 +116,25 @@ def card(a):
 </a>
 '''
 
+def series_card(key, parts):
+    """One card for a whole series, linking to its first part."""
+    first, s = parts[0], SERIES[key]
+    return card(dict(first, title=s["title"], excerpt=s["excerpt"],
+                     scripture=f'{len(parts)}-part series \u00b7 {first["scripture"]}'))
+
+def latest_cards(n=6):
+    """Newest first. A series takes one slot, however many parts it has."""
+    cards, seen = [], set()
+    for a in sorted(ARTICLES.values(), key=lambda a: a["date"], reverse=True):
+        key = a.get("series")
+        if not key:
+            cards.append(card(a))
+        elif key not in seen:
+            seen.add(key)
+            parts = sorted((x for x in ARTICLES.values() if x.get("series") == key), key=lambda x: x["series_part"])
+            cards.append(series_card(key, parts) if len(parts) > 1 else card(a))
+    return "".join(cards[:n])
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -150,7 +170,6 @@ def build_home():
         f'<span class="door-name">{esc(t["name"])}</span>'
         f'<span class="door-short">{esc(t["short"])}</span></span></a>'
         for t in ALL_TOPICS)
-    latest = sorted(ARTICLES.values(), key=lambda a: a["date"], reverse=True)[:6]
     body = f'''<section class="hero-home" style="background-image:url('https://images.unsplash.com/photo-1624753366058-882c02233174?auto=format&fit=crop&w=2000&q=80')">
   <div class="hero-in wrap">
     <p class="kicker">Word and Hope</p>
@@ -188,7 +207,7 @@ def build_home():
 <section class="block">
   <div class="wrap">
     <h2 class="block-h">Latest articles</h2>
-    <div class="agrid">{"".join(card(a) for a in latest)}</div>
+    <div class="agrid">{latest_cards()}</div>
     <p class="more"><a href="/library">See all {len(ARTICLES)} articles</a></p>
   </div>
 </section>
@@ -225,7 +244,13 @@ TOPIC_SEO = {
 
 def build_topic(t, planner=False):
     arts = [ARTICLES[s] for s in t["articles"]]
-    arts.sort(key=lambda a: a["date"], reverse=True)
+    # Newest first, but a series stays together (dated by its newest part) and reads Part 1 onward.
+    newest = {}
+    for a in ARTICLES.values():
+        if a.get("series"):
+            newest[a["series"]] = max(a["date"], newest.get(a["series"], ""))
+    arts.sort(key=lambda a: a.get("series_part", 0))
+    arts.sort(key=lambda a: (newest.get(a.get("series"), a["date"]), a.get("series", "")), reverse=True)
     others = [x for x in ALL_TOPICS if x["slug"] != t["slug"]]
     related = "".join(f'<li><a href="/topics/{x["slug"]}">{esc(x["name"])}</a></li>' for x in others)
     extra_box = ""
