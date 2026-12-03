@@ -10,7 +10,7 @@ or articles/. Set SITE below when the site moves to the apex domain.
 import html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.environ.get("SITE_URL", "https://articles.wordandhope.com")
+SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
 def load(p):
