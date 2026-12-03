@@ -221,39 +221,90 @@ def build_topic(t, planner=False):
 def build_counseling():
     c = C
     faq = "".join(f'<details><summary>{esc(f["q"])}</summary>{paras(f["a"])}</details>' for f in c["faqs"])
-    issues = "".join(f'<li><strong>{esc(i["label"])}.</strong> {esc(i["detail"])}</li>' for i in c["issues"])
-    expect = "".join(f'<div class="exp"><h3>{esc(i["label"])}</h3><p>{esc(i["detail"])}</p></div>' for i in c["whatToExpect"]["items"])
-    body = f'''<div class="wrap narrow topic-head">
-  <p class="kicker">Counseling</p>
-  <h1>Biblical counseling</h1>
-  <p class="deck">Personal, Christ-centered care that uses the Bible as its authority and guide.</p>
-</div>
-<section class="block">
-  <div class="wrap narrow prose">
-    <div class="callout"><h2>Current availability</h2>
-    <p>Matthew is not currently taking on new counseling cases. You are welcome to send a question or ask to be notified when availability opens. In the meantime, the articles on this site are free to read.</p>
-    <p><a class="btn" href="/contact">Ask a question or request an update</a></p></div>
-    <h2>What is biblical counseling?</h2>{paras(c["whatIsBiblicalCounseling"]["paragraphs"])}
-    <h2>Issues biblical counseling addresses</h2><p>{esc(c["issuesIntro"])}</p><ul class="plain-list">{issues}</ul>
-    <h2>Common questions</h2><div class="faq">{faq}</div>
+    issues = "".join(f'<div class="issue"><h3>{esc(i["label"])}</h3><p>{esc(i["detail"])}</p></div>' for i in c["issues"])
+    expect = "".join(f'<div class="exp"><span class="exp-n">{n:02d}</span><h3>{esc(i["label"])}</h3><p>{esc(i["detail"])}</p></div>'
+                     for n, i in enumerate(c["whatToExpect"]["items"], 1))
+    steps = "".join(f'<div class="step"><span class="step-n">{esc(x["step"])}</span><p>{esc(x["detail"])}</p></div>' for x in c["schedule"]["steps"])
+    body = f'''<section class="cx-hero" style="background-image:url('/assets/counseling-hero.jpg')">
+  <div class="wrap cx-hero-in">
+    <p class="kicker">Biblical counseling</p>
+    <h1>There is hope.</h1>
+    <p class="deck">{esc(c["hero"]["body"][0])}</p>
+    <p class="hero-actions"><a class="btn" href="/contact">Reach out</a> <a class="btn-link" href="#availability">A note on availability</a></p>
   </div>
 </section>
+
+<section class="block">
+  <div class="wrap split">
+    <div><p class="kicker">The approach</p><h2 class="block-h left">{esc(c["whatIsBiblicalCounseling"]["heading"])}</h2></div>
+    <div class="prose">{paras(c["whatIsBiblicalCounseling"]["paragraphs"])}</div>
+  </div>
+</section>
+
 <section class="block alt">
-  <div class="wrap narrow prose">
-    <h2>What to expect</h2><p>{esc(c["whatToExpect"]["subheading"])}.</p>
+  <div class="wrap">
+    <p class="kicker">What it covers</p>
+    <h2 class="block-h left">Struggles biblical counseling addresses</h2>
+    <p class="lead">{esc(c["issuesIntro"])}</p>
+    <div class="issues">{issues}</div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap about">
+    <img class="portrait" src="/assets/matthew.jpg" alt="Matthew Schaefer" width="320" height="320" loading="lazy">
+    <div class="prose">
+      <p class="kicker">Your counselor</p>
+      <h2 class="block-h left">{esc(c["counselor"]["name"])}</h2>
+      {paras(c["counselor"]["bio"])}
+      <blockquote class="verse"><p>{esc(c["counselor"]["quote"]["text"].strip('"'))}</p><cite>{esc(c["counselor"]["quote"]["reference"])}</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="block band-dark">
+  <div class="wrap">
+    <p class="kicker">{esc(c["whatToExpect"]["heading"])}</p>
+    <h2 class="block-h left">{esc(c["whatToExpect"]["subheading"])}</h2>
     <div class="exps">{expect}</div>
   </div>
 </section>
+
 <section class="block">
-  <div class="wrap about">
-    <img src="/assets/matthew.jpg" alt="Matthew Schaefer" width="160" height="160" loading="lazy">
-    <div class="prose"><h2 class="left">Your counselor</h2>{paras(c["counselor"]["bio"])}
-    <blockquote class="verse"><p>{esc(c["counselor"]["quote"]["text"].strip('"'))}</p><cite>{esc(c["counselor"]["quote"]["reference"])}</cite></blockquote></div>
+  <div class="wrap">
+    <p class="kicker">The process</p>
+    <h2 class="block-h left">{esc(c["schedule"]["heading"])}</h2>
+    <div class="steps">{steps}</div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap split">
+    <div><p class="kicker">Common questions</p><h2 class="block-h left">Questions people ask</h2></div>
+    <div class="faq">{faq}</div>
+  </div>
+</section>
+
+<section class="free-band">
+  <div class="wrap narrow">
+    <h2>{esc(c["partnerTeaser"]["heading"])}</h2>
+    <p>{esc(c["partnerTeaser"]["body"])}</p>
+    <p><a class="btn" href="/partner">{esc(c["partnerTeaser"]["cta"])}</a></p>
+  </div>
+</section>
+
+<section class="block avail" id="availability">
+  <div class="wrap narrow">
+    <p class="kicker">A note on availability</p>
+    <h2 class="block-h left">My time is limited</h2>
+    <p>Between pastoring, seminary, and a family of six, my time for counseling is limited, and I take on only a small number of counselees at a time. I would rather give a few people my full attention than many people a little of it.</p>
+    <p>If you are interested, send a short note about what you are facing. I will tell you plainly whether I have room, and if I do not, I will do my best to point you toward faithful help.</p>
+    <p><a class="btn" href="/contact">Send a note</a></p>
   </div>
 </section>
 '''
     write("pages/counseling.html", head("Biblical Counseling | Word and Hope",
-        "About biblical counseling with Matthew Schaefer, what to expect, and current availability.", "/counseling") + HEADER + body + footer())
+        "Free biblical counseling with pastor Matthew Schaefer: what it is, what to expect, and how to reach out.", "/counseling") + HEADER + body + footer())
 
 def build_contact():
     em = C["site"]["email"]
