@@ -24,10 +24,10 @@ AUTHOR = '''<section class="author">
   </section>'''
 LINKS = '''<link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/hub.css">
-<link rel="stylesheet" href="/assets/article.css?v=20261203b">'''
+<link rel="stylesheet" href="/assets/article.css?v=20261203c">'''
 
 def restyle(s):
-    if "/assets/article.css?v=20261203b" in s:
+    if "/assets/article.css?v=20261203c" in s:
         return s
     s, n = re.subn(r"<style>.*?</style>", LINKS, s, count=1, flags=re.S)
     assert n == 1, "no <style> block"

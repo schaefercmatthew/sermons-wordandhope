@@ -60,11 +60,11 @@ section.books{max-width:720px;margin:48px auto 0;padding:0 24px}
 section.books h2{font-family:'Marcellus',serif;font-size:1.5rem;color:var(--navy);margin:0 0 6px}
 .books-intro{margin:0 0 18px;color:var(--ink-soft)}
 .book-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.book-grid li{display:flex;flex-direction:column;align-items:flex-start}
-.book-cover{display:block;width:100%;max-width:107px;aspect-ratio:2/3;background:#fff;box-shadow:0 1px 3px rgba(20,30,40,.25)}
+.book-grid li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.book-cover{display:block;width:100%;max-width:107px;margin:0 auto;aspect-ratio:2/3;background:#fff;box-shadow:0 1px 3px rgba(20,30,40,.25)}
 .book-cover img{width:100%;height:100%;object-fit:contain;display:block}
 .book-title{font-family:'Marcellus',serif;font-size:.98rem;line-height:1.3;color:var(--accent);text-decoration:none;margin-top:8px}
 .book-title:hover{text-decoration:underline}
-.book-by{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.book-by{display:block;font-size:.85rem;color:var(--ink-soft);margin-top:2px}
 .affiliate{margin:14px 0 0;font-size:.82rem;color:var(--ink-soft)}
 @media(max-width:560px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
