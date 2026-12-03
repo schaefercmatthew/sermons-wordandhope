@@ -3,16 +3,20 @@
 
 Usage: build_article.py META.json BODY.html OUT.html
 META keys: title, description, slug, image_base (or image_local: true for a generated verse card), date_iso, hero_alt, hero_caption, kicker, deck,
-           sermon_title, scripture, sermon_date, sermonaudio_url
+           sermon_title, scripture, sermon_date, sermonaudio_url,
+           books (optional list of {title, author, why, asin})
 """
 import datetime
 import html
 import json
 import sys
 
+
 meta = json.load(open(sys.argv[1], encoding="utf-8"))
 body = open(sys.argv[2], encoding="utf-8").read().strip()
 tpl = open("article-template.html", encoding="utf-8").read()
+
+from books import books_block, books_for  # noqa: E402
 
 esc = lambda s: html.escape(s, quote=True)
 vals = {
@@ -32,7 +36,7 @@ vals = {
     "SERMONAUDIO_URL": meta["sermonaudio_url"],
     "CURRENT_YEAR": str(datetime.date.today().year),
 }
-out = tpl.replace("{{ARTICLE_BODY_HTML}}", body)
+out = tpl.replace("{{ARTICLE_BODY_HTML}}", body).replace("{{BOOKS_BLOCK}}", books_block(meta["books"] if meta.get("books") else books_for(meta["slug"], meta.get("tags", ""))))
 for k, v in vals.items():
     out = out.replace("{{" + k + "}}", v)
 left = [x for x in __import__("re").findall(r"\{\{[A-Z_]+\}\}", out)]

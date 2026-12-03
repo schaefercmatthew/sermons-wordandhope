@@ -1,0 +1,68 @@
+/* Article pages: blue and gold, matching the home page.
+   Loaded after base.css and hub.css, which supply the header, footer,
+   colors (--accent blue, --gold, --navy) and the shared article layout. */
+body{background:#faf5ec}
+
+.top-back-link{max-width:800px;margin:0 auto;padding:22px 24px 0;font-size:14px}
+.top-back-link a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:30px;padding:7px 16px;transition:background .15s ease,color .15s ease}
+.top-back-link a:hover{background:var(--accent);color:#fff}
+
+.article-head{margin-top:48px}
+.article-head .kicker{color:var(--accent)}
+h1{color:var(--navy)}
+.deck{color:#3d4d58}
+.byline{border-top:3px solid var(--gold);color:#3d4d58}
+.byline strong{color:var(--navy)}
+p.byline{display:block;margin:0}
+article.body h2{color:var(--navy)}
+article.body h3{color:var(--navy)}
+article.body a{color:var(--accent)}
+
+blockquote.verse{background:#fff;border-left:4px solid var(--gold);box-shadow:0 1px 3px rgba(20,30,40,.08)}
+blockquote.verse cite{color:var(--accent)}
+.pull{color:var(--accent);border-left-color:var(--gold)}
+hr.rule{border-top-color:#d9e0e4}
+
+blockquote.verse-wide{margin:2rem 0;width:100%;max-width:1040px;padding:1.5rem 2rem;background:#fff;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);border-left:none;font-style:italic;font-size:1.15rem;text-align:center}
+blockquote.verse-wide cite{display:block;margin-top:.7rem;font-style:normal;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;text-align:center;color:var(--accent)}
+
+.key-point{margin:2.2rem 0;padding:1.4rem 1.6rem;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:3px}
+.key-point p{margin:0;font-size:1.05rem;color:var(--ink)}
+.key-point .key-label{display:block;font-family:'Marcellus',serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+
+figure.inline-img{display:block;width:100%;max-width:100%;margin:2rem auto;clear:both}
+figure.inline-img img{width:100%;border-radius:4px;display:block}
+figure.inline-img figcaption{font-size:.85rem;color:var(--ink-soft);text-align:center;margin-top:.5rem;font-style:italic}
+hr.section-divider{border:none;border-top:3px solid var(--gold);width:60px;margin:2.8rem auto}
+
+.soil-list{list-style:none;margin:30px 0 40px;padding:0;display:grid;gap:14px}
+.soil-list li{display:grid;grid-template-columns:1fr;gap:4px;padding:16px 18px;background:#fff;border-left:4px solid var(--gold);border-radius:3px}
+.soil-list .soil-name{font-family:'Marcellus',serif;font-size:15px;color:var(--accent);letter-spacing:.02em}
+.soil-list p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-soft)}
+
+.listen-box{background:var(--navy);color:#fff;border-radius:4px}
+.listen-box p{color:#fff}
+.listen-box .meta{color:#c4d2db}
+.listen-link{background:var(--gold);color:var(--navy)!important;font-weight:700}
+.listen-link:hover{background:#e8b444}
+
+section.author{max-width:720px;margin:40px auto 0;padding:40px 24px 0;border-top:3px solid var(--gold);border-bottom:0;text-align:left}
+.author-card{display:flex;gap:22px;align-items:flex-start}
+.author-card img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--gold)}
+.author-card .name{font-family:'Marcellus',serif;font-size:19px;margin:0 0 4px;color:var(--navy)}
+.author-card .role{font-size:14px;color:var(--accent);margin:0 0 10px}
+.author-card p.bio{margin:0;font-size:16px;color:var(--ink-soft);line-height:1.65}
+
+@media(max-width:640px){.article-head{margin-top:32px}.author-card{flex-direction:column}}
+
+/* End-of-article books block (Amazon affiliate) */
+section.books{max-width:720px;margin:48px auto 0;padding:0 24px}
+section.books h2{font-family:'Marcellus',serif;font-size:1.5rem;color:var(--navy);margin:0 0 6px}
+.books-intro{margin:0 0 18px;color:var(--ink-soft)}
+.book-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.book-list li{display:grid;gap:2px;padding:16px 18px;background:#fff;border-left:4px solid var(--gold);border-radius:3px;box-shadow:0 1px 3px rgba(20,30,40,.08)}
+.book-list a{font-family:'Marcellus',serif;font-size:1.1rem;color:var(--accent);text-decoration:none}
+.book-list a:hover{text-decoration:underline}
+.book-by{font-size:.9rem;color:var(--ink-soft)}
+.book-why{font-size:.98rem;color:var(--ink);line-height:1.55;margin-top:4px}
+.affiliate{margin:14px 0 0;font-size:.82rem;color:var(--ink-soft)}
