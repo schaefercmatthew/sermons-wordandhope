@@ -54,6 +54,12 @@ export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const path = url.pathname;
+
+  // The old articles subdomain is retired: send every request to the same
+  // path on www so search engines and readers land on one address.
+  if (url.hostname === "articles.wordandhope.com") {
+    return Response.redirect("https://www.wordandhope.com" + path + url.search, 301);
+  }
   if (path === "/pastors-planner-2027") return Response.redirect(url.origin + "/pastors-planner-2027/" + url.search, 301);
 
   if (Object.hasOwn(ROOT_FILES, path)) {
