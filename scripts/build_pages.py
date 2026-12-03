@@ -52,7 +52,7 @@ def head(title, desc, path, extra=""):
 HEADER = '''<header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">
-      <img src="/assets/logo-light.png" alt="Word and Hope" width="778" height="476">
+      <img src="/assets/logo-dark.png" alt="Word and Hope" width="778" height="476">
     </a>
     <nav class="primary" aria-label="Primary">
       <a href="/topics/anxiety-and-waiting">Topics</a>
@@ -73,7 +73,7 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="foot-logo" src="/assets/logo-light.png" alt="Word and Hope" width="778" height="476">
+        <img class="foot-logo" src="/assets/logo-dark.png" alt="Word and Hope" width="778" height="476">
         <p class="foot-desc">Bible-based articles and resources from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
         <p class="foot-contact"><a href="mailto:{C["site"]["email"]}">{C["site"]["email"]}</a></p>
       </div>

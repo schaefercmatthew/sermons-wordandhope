@@ -153,3 +153,16 @@ a{color:var(--accent)}
 footer.site{background:var(--navy)}
 footer.site .foot-bottom{border-top-color:#2c4150}
 .foot-list a,footer.site .foot-contact a{color:#f3dfae}
+
+/* ---- Light header and footer for the original blue-and-black logo ---- */
+header.site{background:#fffdf8;border-bottom:3px solid var(--gold);padding:10px 0;position:relative;z-index:2}
+header.site .brand img{height:56px}
+header.site nav.primary a{color:var(--navy)}
+header.site nav.primary a:hover{color:var(--accent);border-bottom-color:var(--gold)}
+header.site .nav-cta{background:var(--accent);color:#fff!important}
+header.site .nav-cta:hover{background:#17506f}
+footer.site{background:#eef1f2;color:#33434f;border-top:3px solid var(--gold)}
+footer.site .foot-desc{color:#4a5b68}
+footer.site .foot-h{color:var(--navy)}
+footer.site .foot-contact,footer.site .foot-contact a,.foot-list a{color:var(--accent)}
+footer.site .foot-bottom{border-top-color:#cfd8dd;color:#6a7b87}
