@@ -122,6 +122,21 @@ def page(path, title, desc, body, extra=""):
           head(title, desc, "/" + path.replace(".html", "").replace("home", "").lstrip("/"), extra) + HEADER + body + footer())
 
 # ---------------- Home ----------------
+def signup_block():
+    return '''<!-- wh-signup -->
+<link rel="stylesheet" href="/assets/signup.css">
+<section class="wh-signup" id="free-printable"><div class="wh-in">
+<p class="wh-kicker">Free printable</p>
+<h2>Anxiety and Philippians 4</h2>
+<p>One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send it to you.</p>
+<form><label for="wh-email" style="position:absolute;left:-9999px">Email address</label><input id="wh-email" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the printable</button></form>
+<p class="wh-msg" role="status" aria-live="polite"></p>
+<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>
+</div></section>
+<script src="/assets/signup.js" defer></script>
+<!-- /wh-signup -->
+'''
+
 def build_home():
     doors = "".join(
         f'<a class="door" href="/topics/{t["slug"]}" style="background-image:url(\'{ARTICLES[t["articles"][0]]["image"]}\')">'
@@ -172,6 +187,8 @@ def build_home():
   </div>
 </section>
 
+{signup_block()}
+
 <section class="block band-dark">
   <div class="wrap about">
     <img src="/assets/matthew.jpg" alt="Matthew Schaefer" width="200" height="200" loading="lazy">
@@ -210,6 +227,7 @@ def build_topic(t, planner=False):
 <section class="block">
   <div class="wrap"><div class="agrid">{"".join(card(a) for a in arts)}</div></div>
 </section>
+{signup_block() if t["slug"] == "anxiety-and-waiting" else ""}
 <section class="block alt">
   <div class="wrap narrow"><h2 class="block-h left">Other topics</h2><ul class="plain-list">{related}</ul></div>
 </section>
