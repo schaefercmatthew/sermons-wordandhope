@@ -106,6 +106,7 @@ def footer():
 
 def card(a):
     return f'''<a class="acard" href="/{a["slug"]}.html">
+  <span class="acard-img" style="background-image:url('{a["image"]}')"></span>
   <span class="acard-ref">{esc(a["scripture"])}</span>
   <span class="acard-title">{esc(a["title"])}</span>
   <span class="acard-excerpt">{esc(a["excerpt"])}</span>
@@ -127,13 +128,14 @@ def page(path, title, desc, body, extra=""):
 # ---------------- Home ----------------
 def build_home():
     doors = "".join(
-        f'<a class="door" href="/topics/{t["slug"]}"><span class="door-name">{esc(t["name"])}</span>'
-        f'<span class="door-short">{esc(t["short"])}</span>'
-        f'<span class="door-count">{len(t["articles"])} articles</span></a>'
+        f'<a class="door" href="/topics/{t["slug"]}" style="background-image:url(\'{ARTICLES[t["articles"][0]]["image"]}\')">'
+        f'<span class="door-in"><span class="door-count">{len(t["articles"])} articles</span>'
+        f'<span class="door-name">{esc(t["name"])}</span>'
+        f'<span class="door-short">{esc(t["short"])}</span></span></a>'
         for t in ALL_TOPICS)
     latest = sorted(ARTICLES.values(), key=lambda a: a["date"], reverse=True)[:6]
-    body = f'''<section class="hero-home">
-  <div class="wrap narrow">
+    body = f'''<section class="hero-home" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80')">
+  <div class="hero-in wrap">
     <p class="kicker">Word and Hope</p>
     <h1>Bible-based help for hard days.</h1>
     <p class="deck">Plain, Scripture-centered articles for people who are anxious, discouraged, struggling with sin, or trying to follow Christ in the middle of real life. Written by a pastor, free to read.</p>
@@ -148,7 +150,14 @@ def build_home():
   </div>
 </section>
 
-<section class="block alt">
+<section class="verse-band">
+  <div class="wrap narrow">
+    <p class="vb-text">&ldquo;Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.&rdquo;</p>
+    <p class="vb-ref">Philippians 4:6</p>
+  </div>
+</section>
+
+<section class="block band-red">
   <div class="wrap two">
     <div>
       <p class="kicker">For pastors</p>
@@ -167,9 +176,9 @@ def build_home():
   </div>
 </section>
 
-<section class="block alt">
+<section class="block band-dark">
   <div class="wrap about">
-    <img src="/assets/matthew.jpg" alt="Matthew Schaefer" width="160" height="160" loading="lazy">
+    <img src="/assets/matthew.jpg" alt="Matthew Schaefer" width="200" height="200" loading="lazy">
     <div>
       <h2 class="block-h left">About Matthew</h2>
       <p>Matthew Schaefer is a pastor at First Baptist Church of Wellston in Ohio, a husband, and a father of four. He holds a degree in Bible and Pastoral Studies and is completing his M.Div. at Covenant Baptist Theological Seminary. These articles grow out of sermons he has preached. He is also the author of <em>The Overlooked Spiritual Discipline: Fasting</em>.</p>
@@ -194,10 +203,12 @@ def build_topic(t, planner=False):
 <p><a class="btn" href="/pastors-planner-2027/">See the planner</a></p></div>'''
     ld = json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":t["name"],
         "url":f'{SITE}/topics/{t["slug"]}',"isPartOf":{"@type":"WebSite","name":"Word and Hope"}})
-    body = f'''<div class="wrap narrow topic-head">
-  <p class="kicker"><a href="/">Word and Hope</a> / Topic</p>
-  <h1>{esc(t["name"])}</h1>
-  <p class="deck">{esc(t["intro"])}</p>
+    body = f'''<div class="topic-banner" style="background-image:url('{arts[0]["image"].replace("w=900","w=2000")}')">
+  <div class="wrap narrow topic-head">
+    <p class="kicker"><a href="/">Word and Hope</a> / Topic</p>
+    <h1>{esc(t["name"])}</h1>
+    <p class="deck">{esc(t["intro"])}</p>
+  </div>
 </div>
 {extra_box and '<div class="wrap narrow">'+extra_box+'</div>'}
 <section class="block">

@@ -48,3 +48,63 @@ form input,form textarea{display:block;width:100%;margin-top:6px;padding:12px;fo
 .foot-list{list-style:none;margin:0;padding:0;font-size:15px}
 .foot-list li{margin-bottom:8px}.foot-list a{color:#e8b7a3}
 @media(max-width:700px){.foot-grid{grid-template-columns:1fr}.about{flex-direction:column}.hero-home{padding:48px 0 40px}}
+
+/* ---- Visual pass: dark header, photo hero, image cards, color bands ---- */
+body{background:#faf5ec}
+header.site{background:#1b1612;border-bottom:0;padding:18px 0}
+header.site .brand{color:#f6efe2}
+header.site .brand svg path{stroke:#e8b7a3}
+header.site nav.primary a{color:#d9cdb8}
+header.site nav.primary a:hover{color:#fff;border-bottom-color:#e8b7a3}
+header.site .nav-cta{background:#b4452f;color:#fff!important}
+header.site .nav-cta:hover{background:#cf5a42}
+
+.hero-home{position:relative;padding:0;border:0;min-height:68vh;display:flex;align-items:center;background-size:cover;background-position:center 35%;color:#fff}
+.hero-home::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,14,10,.88) 0%,rgba(20,14,10,.62) 55%,rgba(20,14,10,.25) 100%)}
+.hero-in{position:relative;padding-top:90px;padding-bottom:90px}
+.hero-home .kicker{color:#f0c4b2}
+.hero-home h1{color:#fff;font-size:clamp(2.8rem,6.4vw,5rem);max-width:15ch;line-height:1.05}
+.hero-home .deck{color:#eadfcc;max-width:52ch;font-size:22px}
+.hero-home .btn-link{color:#f6d9cc}
+.btn{background:#b4452f;box-shadow:0 2px 0 rgba(0,0,0,.15);border-radius:4px;padding:15px 28px;font-weight:700;letter-spacing:.01em}
+.btn:hover{background:#cf5a42}
+
+.block{padding:84px 0}
+.block-h{font-size:clamp(2rem,4vw,2.8rem)}
+
+.doors{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.door{position:relative;min-height:300px;padding:0;border:0;border-radius:6px;overflow:hidden;background-size:cover;background-position:center;display:flex;align-items:flex-end;color:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.door::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.1) 0%,rgba(20,14,10,.9) 100%)}
+.door:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(30,20,10,.28)}
+.door-in{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px}
+.door-name{font-family:'Marcellus',serif;font-size:1.6rem;line-height:1.2;color:#fff}
+.door-short{color:#e4d8c4;font-size:16px;line-height:1.5}
+.door-count{font-size:12px;color:#f0c4b2;text-transform:uppercase;letter-spacing:.12em}
+
+.verse-band{background:#8a3324;color:#fff;padding:84px 0;text-align:center}
+.vb-text{font-family:'Marcellus',serif;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.4;margin:0 0 20px;color:#fff}
+.vb-ref{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#f0c4b2;margin:0}
+
+.band-red{background:#2a1d17;color:#eadfcc}
+.band-red .block-h,.band-red .kicker{color:#fff}.band-red .kicker{color:#f0c4b2}
+.band-red a:not(.btn){color:#f6d9cc}
+.band-dark{background:#1b1612;color:#d9cdb8}
+.band-dark .block-h{color:#fff}.band-dark a{color:#f0c4b2}
+.band-dark .about img{border:3px solid #8a3324}
+.about img{width:200px;height:200px}
+
+.agrid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.acard{padding:0;overflow:hidden;border:0;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(40,25,10,.12);transition:transform .25s ease,box-shadow .25s ease}
+.acard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(40,25,10,.2)}
+.acard-img{display:block;height:170px;background-size:cover;background-position:center;margin-bottom:6px}
+.acard-ref,.acard-title,.acard-excerpt{padding:0 22px}
+.acard-ref{padding-top:12px}
+.acard-excerpt{padding-bottom:24px}
+
+.topic-banner{position:relative;background-size:cover;background-position:center;color:#fff;padding:30px 0 56px}
+.topic-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.7),rgba(20,14,10,.9))}
+.topic-banner .topic-head{position:relative;padding-top:56px}
+.topic-banner h1{color:#fff}.topic-banner .deck{color:#eadfcc}
+.topic-banner .kicker,.topic-banner .kicker a{color:#f0c4b2}
+.block.alt{background:#efe4d0}
+.callout{background:#f6e2d8}
