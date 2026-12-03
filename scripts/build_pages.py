@@ -56,7 +56,7 @@ HEADER = '''<header class="site">
     </a>
     <nav class="primary" aria-label="Primary">
       <a href="/topics/anxiety-and-waiting">Topics</a>
-      <a href="/">All Articles</a>
+      <a href="/library">All Articles</a>
       <a href="/topics/pastors">For Pastors</a>
       <a href="/counseling">Counseling</a>
       <a href="/contact" class="nav-cta">Contact</a>
@@ -84,7 +84,7 @@ def footer():
       <div>
         <h3 class="foot-h">More</h3>
         <ul class="foot-list">
-          <li><a href="/">All articles</a></li>
+          <li><a href="/library">All articles</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
@@ -183,7 +183,7 @@ def build_home():
   <div class="wrap">
     <h2 class="block-h">Latest articles</h2>
     <div class="agrid">{"".join(card(a) for a in latest)}</div>
-    <p class="more"><a href="/">See all {len(ARTICLES)} articles</a></p>
+    <p class="more"><a href="/library">See all {len(ARTICLES)} articles</a></p>
   </div>
 </section>
 
