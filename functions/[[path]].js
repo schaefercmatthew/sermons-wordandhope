@@ -69,6 +69,15 @@ export async function onRequest(context) {
     return fetchAsset(env, request, `/pages/${hub[1]}.html`);
   }
 
+  // The root is the new home page. The full article library (index.html)
+  // moves to /library; the old root address served the library directly.
+  if (path === "/") {
+    return fetchAsset(env, request, "/pages/home.html");
+  }
+  if (path === "/library" || path === "/library/") {
+    return fetchAsset(env, request, "/");
+  }
+
   if (path === "/vocabula-fidei" || path === "/vocabula-fidei.html" || path === "/vocabula-fidei/") {
     return fetchAsset(env, request, "/tools/vocabula-fidei.html");
   }
