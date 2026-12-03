@@ -21,23 +21,30 @@ def amazon_url(book):
     return url + "?tag=" + AMAZON_TAG if AMAZON_TAG else url
 
 
+def cover_url(book):
+    """Small cover straight from Amazon's own image server (about 160px tall)."""
+    return "https://m.media-amazon.com/images/P/" + book["asin"] + ".01._SL160_.jpg"
+
+
 def books_block(books):
-    """End-of-article 'Books worth reading' block. books: list of {title, author, why, asin}."""
+    """End-of-article 'Books Worth Reading' block: covers side by side, each linking to Amazon."""
     items = list(books)
     if not any(b["title"] == OWN_BOOK["title"] for b in items):
         items.append(OWN_BOOK)
-    lis = "".join(
-        '<li><a href="{u}" target="_blank" rel="sponsored noopener noreferrer">{t}</a>'
-        '<span class="book-by">{a}</span><span class="book-why">{w}</span></li>'.format(
-            u=amazon_url(b), t=html.escape(b["title"]), a=html.escape(b["author"]), w=html.escape(b["why"]))
+    cells = "".join(
+        '<li><a class="book-cover" href="{u}" target="_blank" rel="sponsored noopener noreferrer">'
+        '<img src="{img}" alt="{alt}" width="107" height="160" loading="lazy"></a>'
+        '<a class="book-title" href="{u}" target="_blank" rel="sponsored noopener noreferrer">{t}</a>'
+        '<span class="book-by">{a}</span></li>'.format(
+            u=amazon_url(b), img=cover_url(b), alt=html.escape("Cover of " + b["title"]),
+            t=html.escape(b["title"]), a=html.escape(b["author"]))
         for b in items)
     return ('<section class="books" aria-labelledby="books-h">\n'
             '    <h2 id="books-h">Books Worth Reading</h2>\n'
             '    <p class="books-intro">If this passage has stayed with you, these will take you further.</p>\n'
-            '    <ul class="book-list">' + lis + '</ul>\n'
+            '    <ul class="book-grid">' + cells + '</ul>\n'
             '    <p class="affiliate">As an Amazon Associate I earn from qualifying purchases.</p>\n'
             '  </section>')
-
 
 
 _DATA = json.load(open(os.path.join(os.path.dirname(__file__), "..", "pipeline", "books.json"), encoding="utf-8"))
