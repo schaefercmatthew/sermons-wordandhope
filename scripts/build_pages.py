@@ -21,6 +21,12 @@ TOPICS = load("pipeline/topics.json")
 C = load("pipeline/site-content.json")
 ALL_TOPICS = TOPICS["topics"]
 
+def ldjson(kind, name, path, extra_fields=None):
+    d = {"@context": "https://schema.org", "@type": kind, "name": name, "url": SITE + path,
+         "isPartOf": {"@type": "WebSite", "name": "Word and Hope", "url": SITE}}
+    if extra_fields: d.update(extra_fields)
+    return '<script type="application/ld+json">' + json.dumps(d) + '</script>'
+
 def head(title, desc, path, extra=""):
     url = SITE + path
     return f'''<!DOCTYPE html>
@@ -201,9 +207,22 @@ def build_home():
 </section>
 '''
     write("pages/home.html", head("Word and Hope | Bible-Based Help for Hard Days",
-        "Plain, Scripture-centered articles on anxiety, discouragement, sin, prayer, and knowing Christ. Written by pastor Matthew Schaefer.", "/") + HEADER + body + footer())
+        "Plain, Scripture-centered articles on anxiety, discouragement, sin, prayer, and knowing Christ. Written by pastor Matthew Schaefer.", "/",
+        ldjson("WebSite", "Word and Hope", "/", {"description": "Bible-based articles and biblical counseling from pastor Matthew Schaefer.",
+            "publisher": {"@type": "Person", "name": "Matthew Schaefer", "jobTitle": "Pastor", "affiliation": {"@type": "Organization", "name": "First Baptist Church of Wellston"}}})) + HEADER + body + footer())
 
 # ---------------- Topics ----------------
+# Search-facing titles and descriptions (the on-page H1 keeps the topic name).
+TOPIC_SEO = {
+    "anxiety-and-waiting": ("Bible Help for Anxiety and Discouragement", "Bible-based help when you are anxious, discouraged, or waiting on God. Articles on the Psalms and Philippians 4 from pastor Matthew Schaefer."),
+    "envy-and-contentment": ("Envy and Contentment: What the Bible Says", "What Scripture says about envy, comparison, and idols, and how contentment becomes possible. Articles from pastor Matthew Schaefer."),
+    "sin-and-repentance": ("Help with Sin and Repentance", "Honest, hopeful help when you know you have done wrong. Bible articles on confession, repentance, and obedience."),
+    "prayer-and-worship": ("Bible Teaching on Prayer and Worship", "How to pray the Psalms, give thanks, and worship God as he is. Plain Bible articles from pastor Matthew Schaefer."),
+    "knowing-christ": ("Knowing Christ, Identity, and Pressing On", "Who you are in Christ and how to keep going. Articles from a Philippians sermon series by pastor Matthew Schaefer."),
+    "marriage": ("Bible-Based Help for Marriage", "What God says about covenant faithfulness in marriage and about divorce. Articles from pastor Matthew Schaefer."),
+    "pastors": ("Articles for Pastors and Preachers", "Articles for pastors on how Scripture speaks to those who lead, plus the Pastor's Planner 2027 for planning a year of ministry."),
+}
+
 def build_topic(t, planner=False):
     arts = [ARTICLES[s] for s in t["articles"]]
     arts.sort(key=lambda a: a["date"], reverse=True)
@@ -232,7 +251,7 @@ def build_topic(t, planner=False):
   <div class="wrap narrow"><h2 class="block-h left">Other topics</h2><ul class="plain-list">{related}</ul></div>
 </section>
 '''
-    write(f'topics/{t["slug"]}.html', head(f'{t["name"]} | Word and Hope', t["short"] + " " + t["intro"][:110], f'/topics/{t["slug"]}',
+    write(f'topics/{t["slug"]}.html', head(TOPIC_SEO[t["slug"]][0] + " | Word and Hope", TOPIC_SEO[t["slug"]][1], f'/topics/{t["slug"]}',
         f'<script type="application/ld+json">{ld}</script>') + HEADER + body + footer())
 
 # ---------------- Counseling / Contact / Partner / Privacy ----------------
@@ -322,7 +341,9 @@ def build_counseling():
 </section>
 '''
     write("pages/counseling.html", head("Biblical Counseling | Word and Hope",
-        "Free biblical counseling with pastor Matthew Schaefer: what it is, what to expect, and how to reach out.", "/counseling") + HEADER + body + footer())
+        "Free biblical counseling with pastor Matthew Schaefer: what it is, what to expect, and how to reach out.", "/counseling",
+        ldjson("Service", "Biblical Counseling", "/counseling", {"serviceType": "Biblical counseling", "description": "Online biblical counseling offered on a donation basis by pastor Matthew Schaefer.",
+            "provider": {"@type": "Person", "name": "Matthew Schaefer", "jobTitle": "Pastor"}})) + HEADER + body + footer())
 
 def build_contact():
     em = C["site"]["email"]
@@ -353,7 +374,7 @@ document.getElementById('contact-form').addEventListener('submit', function(e){{
 }});
 </script>
 '''
-    write("pages/contact.html", head("Contact | Word and Hope", "Contact Matthew Schaefer at Word and Hope.", "/contact") + HEADER + body + footer())
+    write("pages/contact.html", head("Contact Matthew Schaefer | Word and Hope", "Contact Matthew Schaefer, pastor and biblical counselor, with a question or to ask about free biblical counseling at Word and Hope.", "/contact", ldjson("ContactPage", "Contact Matthew Schaefer", "/contact")) + HEADER + body + footer())
 
 def build_partner():
     p = C["partner"]
@@ -373,7 +394,7 @@ def build_partner():
   <h2>{esc(p["generosity"]["heading"])}</h2>{paras(p["generosity"]["body"])}<ul class="plain-list">{gen}</ul>
 </div></section>
 '''
-    write("pages/partner.html", head("Support This Ministry | Word and Hope", "Support the Word and Hope ministry on a donation basis.", "/partner") + HEADER + body + footer())
+    write("pages/partner.html", head("Support Word and Hope | Free Biblical Help Online", "Word and Hope offers biblical counseling and Bible articles on a donation basis. See how you can pray for and support this ministry.", "/partner", ldjson("WebPage", "Support Word and Hope", "/partner")) + HEADER + body + footer())
 
 def build_privacy():
     p = C["privacy"]
@@ -383,7 +404,7 @@ def build_privacy():
   <p>{esc(p["intro"])}</p><p>{esc(p["subIntro"])}</p><ol class="plain-list num">{pts}</ol><p>{esc(p["closing"])}</p>
 </div></section>
 '''
-    write("pages/privacy.html", head("Privacy Policy | Word and Hope", "Privacy and confidentiality policy for Word and Hope counseling.", "/privacy") + HEADER + body + footer())
+    write("pages/privacy.html", head("Privacy Policy | Word and Hope", "How Word and Hope handles your email address, counseling information, and site data, and what stays confidential.", "/privacy", ldjson("WebPage", "Privacy Policy", "/privacy")) + HEADER + body + footer())
 
 if __name__ == "__main__":
     build_home()
