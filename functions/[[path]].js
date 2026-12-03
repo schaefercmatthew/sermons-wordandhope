@@ -69,6 +69,10 @@ export async function onRequest(context) {
     return fetchAsset(env, request, `/pages/${hub[1]}.html`);
   }
 
+  if (path === "/vocabula-fidei" || path === "/vocabula-fidei.html" || path === "/vocabula-fidei/") {
+    return fetchAsset(env, request, "/tools/vocabula-fidei.html");
+  }
+
   if (path === "/chat") {
     return fetchAsset(env, request, "/tools/chat.html");
   }
