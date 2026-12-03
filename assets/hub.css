@@ -108,3 +108,8 @@ header.site .nav-cta:hover{background:#cf5a42}
 .topic-banner .kicker,.topic-banner .kicker a{color:#f0c4b2}
 .block.alt{background:#efe4d0}
 .callout{background:#f6e2d8}
+
+/* original Word and Hope logo */
+header.site .brand img{height:52px;width:auto}
+header.site{padding:12px 0}
+.foot-logo{height:64px;width:auto;margin-bottom:18px}
