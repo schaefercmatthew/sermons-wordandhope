@@ -4,7 +4,7 @@
 Usage: build_article.py META.json BODY.html OUT.html
 META keys: title, description, slug, image_base (or image_local: true for a generated verse card), date_iso, hero_alt, hero_caption, kicker, deck,
            sermon_title, scripture, sermon_date, sermonaudio_url,
-           books (optional list of {title, author, why, asin or query})
+           books (optional list of {title, author, why, asin})
 """
 import datetime
 import html

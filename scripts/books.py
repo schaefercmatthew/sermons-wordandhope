@@ -1,30 +1,28 @@
 """Amazon books block shared by build_article.py and add_books.py.
 
 Picks live in pipeline/books.json (drawn from the ACBC approved reading list and
-the biblicalcounseling.com recommended books page). Links use Amazon search with
-the Associates tracking ID, so they work without product IDs.
+the biblicalcounseling.com recommended books page). Every link goes to the exact book (verified on Amazon) with
+the Associates tracking ID.
 """
 import html
 import json
 import os
 
-# Amazon Associates tracking ID: set once Matthew has one (leave blank until then).
+# Amazon Associates tracking ID.
 AMAZON_TAG = "schaefer0e-20"
 OWN_BOOK = {"title": "The Overlooked Spiritual Discipline: Fasting", "author": "Matthew Schaefer",
             "why": "My own book on a discipline most of us skip, and what Scripture says it is for.",
-            "query": "The Overlooked Spiritual Discipline Fasting Matthew Schaefer"}
+            "asin": "B09KNCWZH7"}
 
 
 def amazon_url(book):
-    base = ("https://www.amazon.com/dp/" + book["asin"]) if book.get("asin") \
-        else "https://www.amazon.com/s?k=" + book["query"].replace(" ", "+")
-    if AMAZON_TAG:
-        base += ("&" if "?" in base else "?") + "tag=" + AMAZON_TAG
-    return base
+    """Link straight to the exact book. Every book must carry a verified ASIN."""
+    url = "https://www.amazon.com/dp/" + book["asin"]
+    return url + "?tag=" + AMAZON_TAG if AMAZON_TAG else url
 
 
 def books_block(books):
-    """End-of-article 'Books worth reading' block. books: list of {title, author, why, asin|query}."""
+    """End-of-article 'Books worth reading' block. books: list of {title, author, why, asin}."""
     items = list(books)
     if not any(b["title"] == OWN_BOOK["title"] for b in items):
         items.append(OWN_BOOK)
