@@ -1,0 +1,105 @@
+{
+  "topics": [
+    {
+      "slug": "anxiety-and-waiting",
+      "name": "Anxiety, Discouragement, and Waiting",
+      "short": "When you are worried, low, or waiting on God and nothing is changing.",
+      "intro": "Anxiety, discouragement, and long waits are some of the most common reasons people come looking for help. These articles do not offer quick fixes. They walk through what Scripture says to a worried or weary heart, mostly through the Psalms and Philippians, and where God points you to look instead.",
+      "articles": [
+        "congratulations-youre-very-good-at-being-miserable",
+        "philippians-4-6-9",
+        "philippians-4-6-9-part-2",
+        "psalm-13-1-6",
+        "psalm-42-43",
+        "psalm-23",
+        "psalm-63",
+        "1-samuel-23",
+        "psalm-147-pt-1"
+      ]
+    },
+    {
+      "slug": "envy-and-contentment",
+      "name": "Envy, Contentment, and Idols",
+      "short": "When you compare, want more, or trust something other than God.",
+      "intro": "Envy and discontent usually point to something we are trusting in place of God. These articles look at what Scripture says about comparison, owning versus stewarding, and the idols that quietly take God's place, and how contentment becomes possible.",
+      "articles": [
+        "psalm-73-1-28",
+        "philippians-4-10-23",
+        "psalm-29",
+        "luke-12-16-21",
+        "malachi-1-6-14",
+        "philippians"
+      ]
+    },
+    {
+      "slug": "sin-and-repentance",
+      "name": "Sin, Repentance, and Obedience",
+      "short": "When you know you have done wrong, or keep doing what you do not want to do.",
+      "intro": "Scripture speaks plainly about sin, and just as plainly about mercy. These articles cover confession, repentance, partial obedience, and what it looks like to actually do what God says, not only to hear it.",
+      "articles": [
+        "psalm-51",
+        "rehearsing-conversation",
+        "joel-1-when-communion-breaks",
+        "psalm-36-1-12",
+        "1-samuel-26",
+        "1-samuel-15-1-15-35",
+        "why-hearing-jesus-is-not-enough-mark-4",
+        "what-does-the-bible-say-about-the-parable-of-the-sower"
+      ]
+    },
+    {
+      "slug": "prayer-and-worship",
+      "name": "Prayer and Worship",
+      "short": "How to pray the Psalms, give thanks, and worship God as he is.",
+      "intro": "The Psalms are God's own prayer book. These articles help you pray what Scripture gives you to pray, including the hard and uncomfortable psalms, and understand what worship and thanksgiving are really for.",
+      "articles": [
+        "psalm-50",
+        "psalm-137",
+        "psalm-107",
+        "psalm-145",
+        "psalm-19",
+        "psalm-1",
+        "psalms-90-1-17"
+      ]
+    },
+    {
+      "slug": "knowing-christ",
+      "name": "Knowing Christ, Identity, and Pressing On",
+      "short": "Who you are in Christ, and how to keep going.",
+      "intro": "Knowing Christ is the center of the Christian life, and it changes who you are and how you keep going. Most of these articles come from a sermon series through Philippians, with others on finding Christ across the Bible.",
+      "articles": [
+        "preaching-christ-from-the-old-testament",
+        "malachi-1-gods-covenant-love",
+        "psalm-119-9-16",
+        "philippians-1-1-2",
+        "philippians-3-1-7",
+        "philippians-3-8-11",
+        "philippians-3-12-16",
+        "philippians-3-17-21",
+        "philippians-4-1-5",
+        "philippians-2-5-11",
+        "psalms-147-pt-2"
+      ]
+    },
+    {
+      "slug": "marriage",
+      "name": "Marriage",
+      "short": "What God says about covenant faithfulness and marriage.",
+      "intro": "Two articles for now, on faithfulness within marriage and on what God says about divorce. More will be added over time.",
+      "articles": [
+        "malachi-2-10-16",
+        "the-seventh-commandment"
+      ]
+    }
+  ],
+  "pastors": {
+    "slug": "pastors",
+    "name": "For Pastors",
+    "short": "Articles for pastors, and the Pastor's Planner 2027.",
+    "intro": "Resources for pastors and those who serve in ministry: how Scripture speaks to those who lead, and practical tools for planning a year of pastoral work.",
+    "articles": [
+      "malachi-2-1-9",
+      "philippians-2-19-24"
+    ]
+  }
+}

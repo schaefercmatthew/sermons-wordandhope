@@ -35,7 +35,7 @@ import { ROOT_FILES } from "./_root-files.js";
 
 const SLUGS = new Set(ARTICLE_SLUGS.articles.map((a) => a.slug));
 
-const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/api/", "/assets/", "/pastors-planner-2027/"];
+const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/api/", "/assets/", "/pastors-planner-2027/", "/topics/"];
 const PASSTHROUGH_EXACT = new Set([
   "/",
   "/articles-data.json",
@@ -44,6 +44,12 @@ const PASSTHROUGH_EXACT = new Set([
   "/_headers",
   "/_redirects",
   "/favicon.ico",
+  // Hub pages (built by scripts/build_pages.py)
+  "/home", "/home.html",
+  "/counseling", "/counseling.html",
+  "/contact", "/contact.html",
+  "/partner", "/partner.html",
+  "/privacy", "/privacy.html",
 ]);
 
 export async function onRequest(context) {

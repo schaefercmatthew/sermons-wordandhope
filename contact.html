@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Word and Hope</title>
+<meta name="description" content="Contact Matthew Schaefer at Word and Hope.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Word and Hope">
+<meta property="og:title" content="Contact | Word and Hope">
+<meta property="og:description" content="Contact Matthew Schaefer at Word and Hope.">
+<meta property="og:url" content="https://articles.wordandhope.com/contact">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://articles.wordandhope.com/contact">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/hub.css">
+
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">
+      <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Word and Hope open book mark">
+        <path d="M2 5.5c2.8-1.3 5.6-1.3 8 0v13c-2.4-1.3-5.2-1.3-8 0v-13Z" stroke="#8a3324" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M22 5.5c-2.8-1.3-5.6-1.3-8 0v13c2.4-1.3 5.2-1.3 8 0v-13Z" stroke="#8a3324" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      Word and Hope
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/topics/anxiety-and-waiting">Topics</a>
+      <a href="/">All Articles</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap narrow topic-head">
+  <p class="kicker">Contact</p>
+  <h1>Get in touch</h1>
+  <p class="deck">Questions about an article, about counseling availability, or anything else.</p>
+</div>
+<section class="block"><div class="wrap narrow prose">
+  <form id="contact-form" novalidate>
+    <label>Your name<input type="text" name="name" required></label>
+    <label>Your email<input type="email" name="email" required></label>
+    <label>Your message<textarea name="message" rows="6" required></textarea></label>
+    <p id="form-msg" role="status" class="form-msg"></p>
+    <button class="btn" type="submit">Send message</button>
+    <p class="fine">This form opens your email application with your message ready to send. Nothing is stored on this site. You can also email <a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a> directly.</p>
+  </form>
+</div></section>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f=e.target, m=document.getElementById('form-msg');
+  if(!f.name.value||!f.email.value||!f.message.value){ m.textContent='Please fill in your name, email, and a short message.'; return; }
+  var s=encodeURIComponent('Message from '+f.name.value);
+  var b=encodeURIComponent('Name: '+f.name.value+'\nEmail: '+f.email.value+'\n\n'+f.message.value);
+  window.location.href='mailto:matthew@wordandhope.com?subject='+s+'&body='+b;
+  m.textContent='Your email application should now be open with your message ready to send.';
+});
+</script>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Word and Hope</h2>
+        <p class="foot-desc">Bible-based articles and resources from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Topics</h3>
+        <ul class="foot-list"><li><a href="/topics/anxiety-and-waiting">Anxiety, Discouragement, and Waiting</a></li><li><a href="/topics/envy-and-contentment">Envy, Contentment, and Idols</a></li><li><a href="/topics/sin-and-repentance">Sin, Repentance, and Obedience</a></li><li><a href="/topics/prayer-and-worship">Prayer and Worship</a></li><li><a href="/topics/knowing-christ">Knowing Christ, Identity, and Pressing On</a></li><li><a href="/topics/marriage">Marriage</a></li><li><a href="/topics/pastors">For Pastors</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">More</h3>
+        <ul class="foot-list">
+          <li><a href="/">All articles</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/counseling">Counseling</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Matthew Schaefer</span></div>
+  </div>
+</footer>
+</body>
+</html>
