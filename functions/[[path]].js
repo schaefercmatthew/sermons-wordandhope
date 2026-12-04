@@ -88,6 +88,11 @@ export async function onRequest(context) {
     return fetchAsset(env, request, "/tools/vocabula-fidei.html");
   }
 
+  // Private travel map. Unlinked and noindex on purpose: keep it out of the sitemap.
+  if (path === "/countries" || path === "/countries.html" || path === "/countries/") {
+    return fetchAsset(env, request, "/tools/countries.html");
+  }
+
   if (path === "/chat") {
     return fetchAsset(env, request, "/tools/chat.html");
   }

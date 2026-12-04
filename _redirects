@@ -13,6 +13,9 @@
 # Vocabula Fidei (Greek vocabulary game), moved from Squarespace.
 /vocabula-fidei   /tools/vocabula-fidei.html   200
 
+# Private travel map (unlinked).
+/countries   /tools/countries.html   200
+
 # Published articles live in the /articles folder in this repository, but
 # should be reachable at a clean top-level address, e.g.
 # https://sermons.wordandhope.com/some-article.html instead of
