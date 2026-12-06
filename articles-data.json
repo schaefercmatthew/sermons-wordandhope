@@ -1,6 +1,20 @@
 {
   "articles": [
     {
+      "slug": "love-respect-and-being-alone",
+      "title": "Love, Respect, and Being Alone: A Biblical Answer to a Bad Question",
+      "scripture": "Ephesians 5:33",
+      "date": "2026-12-06",
+      "date_display": "December 6, 2026",
+      "sermonaudio_url": "",
+      "topic": "Marriage · Love and Respect",
+      "tags": "Christian Living",
+      "excerpt": "The slogan that men need respect and women need love rests on a survey that never asked women. Scripture gives both spouses one calling, rooted in Christ.",
+      "verse_quote": "let each one of you love his wife as himself, and let the wife see that she respects her husband.",
+      "verse_ref": "Ephesians 5:33 (ESV)",
+      "image": "https://images.unsplash.com/photo-1664398117643-723b32770af7?auto=format&fit=crop&w=900&q=80"
+    },
+    {
       "slug": "for-the-sake-of-your-prayers-part-1",
       "title": "The End Is Near. Now What? 1 Peter 4:7",
       "scripture": "1 Peter 4:7",
