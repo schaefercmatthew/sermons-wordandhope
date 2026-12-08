@@ -148,20 +148,30 @@ def page(path, title, desc, body, extra=""):
           head(title, desc, "/" + path.replace(".html", "").replace("home", "").lstrip("/"), extra) + HEADER + body + footer())
 
 # ---------------- Home ----------------
-def signup_block():
-    return '''<!-- wh-signup -->
+def signup_block(kicker="Free printable", title="Anxiety and Philippians 4",
+                 desc="One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send it to you.",
+                 endpoint=None, uid="wh-email"):
+    ep = f' data-endpoint="{endpoint}"' if endpoint else ""
+    return f'''<!-- wh-signup -->
 <link rel="stylesheet" href="/assets/signup.css">
-<section class="wh-signup" id="free-printable"><div class="wh-in">
-<p class="wh-kicker">Free printable</p>
-<h2>Anxiety and Philippians 4</h2>
-<p>One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send it to you.</p>
-<form><label for="wh-email" style="position:absolute;left:-9999px">Email address</label><input id="wh-email" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the printable</button></form>
+<section class="wh-signup" id="free-printable"{ep}><div class="wh-in">
+<p class="wh-kicker">{kicker}</p>
+<h2>{title}</h2>
+<p>{desc}</p>
+<form><label for="{uid}" style="position:absolute;left:-9999px">Email address</label><input id="{uid}" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the printable</button></form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
 <p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>
 </div></section>
 <script src="/assets/signup.js" defer></script>
 <!-- /wh-signup -->
 '''
+
+MARRIAGE_ENDPOINT = "https://assets.mailerlite.com/jsonp/2843084/forms/206322052989191866/subscribe"
+
+def marriage_signup():
+    return signup_block("Free printable", "Weekly Marriage Check-In",
+        "One page for the two of you, about 15 to 20 minutes a week. Enter your email and I will send it to you.",
+        MARRIAGE_ENDPOINT, "wh-email-marriage")
 
 def build_home():
     doors = "".join(
@@ -271,7 +281,7 @@ def build_topic(t, planner=False):
 <section class="block">
   <div class="wrap"><div class="agrid">{"".join(card(a) for a in arts)}</div></div>
 </section>
-{signup_block() if t["slug"] == "anxiety-and-waiting" else ""}
+{signup_block() if t["slug"] == "anxiety-and-waiting" else (marriage_signup() if t["slug"] == "marriage" else "")}
 <section class="block alt">
   <div class="wrap narrow"><h2 class="block-h left">Other topics</h2><ul class="plain-list">{related}</ul></div>
 </section>
@@ -431,9 +441,32 @@ def build_privacy():
 '''
     write("pages/privacy.html", head("Privacy Policy | Word and Hope", "How Word and Hope handles your email address, counseling information, and site data, and what stays confidential.", "/privacy", ldjson("WebPage", "Privacy Policy", "/privacy")) + HEADER + body + footer())
 
+def build_marriage_checkin():
+    body = f'''<div class="wrap narrow topic-head">
+  <p class="kicker">Free printable</p>
+  <h1>Weekly Marriage Check-In</h1>
+  <p class="deck">A simple page to fill in together once a week: thankful, honest, and ready to serve each other, with a few Scripture passages to keep the conversation on solid ground.</p>
+</div>
+<section class="block"><div class="wrap narrow prose">
+  <p><img src="/assets/marriage-checkin-preview.jpg" alt="Preview of the Weekly Marriage Check-In printable" width="600" height="776" style="max-width:100%;height:auto;border:1px solid #d9e0e4;display:block;margin:0 auto 1.5rem"></p>
+  <h2>What is on the page</h2>
+  <ul class="plain-list">
+    <li><strong>Thankful.</strong> Each of you names one specific thing you are grateful for in the other.</li>
+    <li><strong>Honest.</strong> Where you fell short, what to ask forgiveness for, and one thing to talk about gently.</li>
+    <li><strong>Forward.</strong> One way you will serve each other this week.</li>
+    <li><strong>Our rhythms.</strong> A quick look at prayer, Scripture, time together, intimacy, money, home, and church.</li>
+    <li><strong>This week.</strong> Plans, money decisions, and a time just for the two of you.</li>
+    <li><strong>Pray together.</strong> Close by praying for each other out loud.</li>
+  </ul>
+  <p>It takes about 15 to 20 minutes. Pick the same time each week, put the phones away, and begin with a short prayer.</p>
+</div></section>
+{marriage_signup()}
+'''
+    write("pages/marriage-checkin.html", head("Weekly Marriage Check-In (Free Printable) | Word and Hope", "A free one-page Weekly Marriage Check-In for Christian couples: thankful, honest, and forward, with Scripture and a short prayer time.", "/marriage-checkin", ldjson("WebPage", "Weekly Marriage Check-In", "/marriage-checkin")) + HEADER + body + footer())
+
 if __name__ == "__main__":
     build_home()
     for t in ALL_TOPICS: build_topic(t)
     build_topic(TOPICS["pastors"], planner=True)
-    build_counseling(); build_contact(); build_partner(); build_privacy()
+    build_counseling(); build_contact(); build_partner(); build_privacy(); build_marriage_checkin()
     print("built home, %d topic pages, counseling, contact, partner, privacy" % (len(ALL_TOPICS) + 1))

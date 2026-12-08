@@ -20,7 +20,7 @@ SITE = "https://www.wordandhope.com"
 TOPICS = "pipeline/topics.json"
 SERIES = "pipeline/series.json"
 # Real pages whose address has no .html. Every other top-level sitemap URL is an article.
-HUB_PAGES = ("library", "counseling", "contact", "partner", "privacy", "vocabula-fidei")
+HUB_PAGES = ("library", "counseling", "contact", "partner", "privacy", "vocabula-fidei", "marriage-checkin")
 today = datetime.date.today().isoformat()
 
 
