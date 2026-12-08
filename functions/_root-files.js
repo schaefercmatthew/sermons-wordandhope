@@ -407,6 +407,12 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.wordandhope.com/fasting-book/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
 `,
   },

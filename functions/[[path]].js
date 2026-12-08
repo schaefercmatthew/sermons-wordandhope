@@ -35,7 +35,7 @@ import { ROOT_FILES } from "./_root-files.js";
 
 const SLUGS = new Set(ARTICLE_SLUGS.articles.map((a) => a.slug));
 
-const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/api/", "/assets/", "/pastors-planner-2027/", "/topics/"];
+const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/api/", "/assets/", "/pastors-planner-2027/", "/fasting-book/", "/topics/"];
 const PASSTHROUGH_EXACT = new Set([
   "/",
   "/articles-data.json",
@@ -61,6 +61,7 @@ export async function onRequest(context) {
     return Response.redirect("https://www.wordandhope.com" + path + url.search, 301);
   }
   if (path === "/pastors-planner-2027") return Response.redirect(url.origin + "/pastors-planner-2027/" + url.search, 301);
+  if (path === "/fasting-book") return Response.redirect(url.origin + "/fasting-book/" + url.search, 301);
 
   if (Object.hasOwn(ROOT_FILES, path)) {
     const file = ROOT_FILES[path];
