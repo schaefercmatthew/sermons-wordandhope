@@ -10,5 +10,5 @@ Changes made while posting (everything else is his edited wording):
 - Not verified against the ESV text here: the Ephesians 4:30, 1 Thessalonians 5:19, Romans 8:9, 1 Corinthians 3:16 and Ephesians 2:22 references are paraphrases, not quotations. The Nicene Creed line is the common English wording, not ESV.
 
 check_article.py: all FAILs are sermon-only rules (6 h2 sections, no verse block in the opening, transcript overlap and first-person traceability, since there is no transcript). No banned phrases, no em-dashes.
-Hero: Unsplash "An open bible rests in the sunlight" by Aaron Burden (Unsplash License). Page confirms the title only; I could not view the image, so check it has no faces or text.
+Hero: Unsplash photo of an open Bible (Psalms) on a wooden table, by Tim Wildsmith (Unsplash License). Checked visually: no people, no readable text. Replaces an earlier photo that rendered as a blurry close-up.
 Tags: Christian Living. Topic page: Prayer and Worship. Books: the three prayer picks already used on the For the Sake of Your Prayers series.
