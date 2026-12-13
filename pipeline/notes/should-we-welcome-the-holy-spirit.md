@@ -1,4 +1,4 @@
-# Praying for the Spirit in the Words of Scripture (hand-posted essay, not a sermon)
+# Should We Welcome the Holy Spirit? What the New Testament Actually Prays (hand-posted essay, not a sermon)
 
 Source: Matthew's edited draft (Claude doc), posted Dec 13 2026. Not run through the transcript pipeline.
 

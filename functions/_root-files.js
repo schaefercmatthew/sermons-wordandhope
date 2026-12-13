@@ -420,7 +420,7 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wordandhope.com/praying-for-the-spirit-in-the-words-of-scripture.html</loc>
+    <loc>https://www.wordandhope.com/should-we-welcome-the-holy-spirit.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
