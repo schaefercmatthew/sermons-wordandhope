@@ -19,35 +19,36 @@ CSS = """
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:'Newsreader',Georgia,serif;color:#1c2b27;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sheet{width:8.5in;height:11in;padding:0.5in 0.6in 0.45in;display:flex;flex-direction:column;position:relative}
+.sheet{width:8.5in;height:11in;padding:0.42in 0.6in 0.36in;display:flex;flex-direction:column;position:relative}
 .sheet:before{content:"";position:absolute;left:0;right:0;top:0;height:0.16in;background:#1f3a34}
 .top{display:flex;justify-content:space-between;align-items:baseline;font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:#5b6a64;border-bottom:1px solid #cdc6b6;padding-bottom:5pt}
 .top .mark{color:#1f3a34;font-family:'Newsreader',serif;font-size:12.5pt;letter-spacing:0;text-transform:none;font-weight:600}
-h1{font-size:28pt;line-height:1.05;margin:12pt 0 2pt;color:#1f3a34;font-weight:500}
+h1{font-size:26pt;line-height:1.05;margin:9pt 0 1pt;color:#1f3a34;font-weight:500}
 .sub{font-style:italic;color:#5b6a64;font-size:10.5pt;margin:0 0 9pt}
-.verse{background:#dfe5da;border-left:3pt solid #a8532f;padding:7pt 11pt;font-style:italic;font-size:11pt;line-height:1.4;margin:0 0 9pt}
+.verse{background:#dfe5da;border-left:3pt solid #a8532f;padding:6pt 11pt;font-style:italic;font-size:11pt;line-height:1.4;margin:0 0 9pt}
 .verse b{font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;font-weight:600;color:#1f3a34;letter-spacing:.04em;white-space:nowrap}
-.intro{font-size:10.5pt;line-height:1.45;margin:0 0 6pt}
-.sec{margin-top:7pt}
+.intro{font-size:10.5pt;line-height:1.4;margin:0 0 4pt}
+.sec{margin-top:5pt}
 h2{font-size:14pt;color:#1f3a34;margin:0 0 1pt;font-weight:600;display:flex;align-items:baseline;gap:8pt}
 h2 .ref{font-family:'IBM Plex Sans',sans-serif;font-size:8pt;font-weight:500;color:#a8532f;letter-spacing:.06em;text-transform:uppercase}
 .q{font-size:9.5pt;font-style:italic;color:#3a4a45;margin:0 0 2pt;line-height:1.35}
 .p{font-size:10pt;line-height:1.4;margin:0 0 1pt}
-.ask{font-family:'IBM Plex Sans',sans-serif;font-size:8.6pt;font-weight:500;color:#1c2b27;margin:2pt 0 0;line-height:1.35}
+.ask{font-family:'IBM Plex Sans',sans-serif;font-size:9.6pt;font-weight:500;color:#1c2b27;margin:2pt 0 0;line-height:1.35}
 .lines{margin-top:2pt}
-.lines span{display:block;height:19pt;border-bottom:1px solid #a9b5a3}
+.lines span{display:block;height:18pt;border-bottom:1px solid #a9b5a3}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
 .box{border:1px solid #cdc6b6;background:#fff;padding:6pt 9pt}
 .box h3{margin:0 0 2pt;font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#a8532f;font-weight:600}
-.box p{margin:0;font-size:9.5pt;line-height:1.35}
+.box p{margin:0;font-size:9pt;line-height:1.3}
 .day{display:grid;grid-template-columns:1.15in 1fr;gap:10pt;border-top:1px solid #cdc6b6;padding:4pt 0 1pt}
 .day .d{font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;text-transform:uppercase;letter-spacing:.08em;color:#5b6a64;line-height:1.3}
 .day .d strong{display:block;font-family:'Newsreader',serif;text-transform:none;letter-spacing:0;font-size:12.5pt;color:#1f3a34;font-weight:600}
 .day .d em{display:block;font-family:'Newsreader',serif;text-transform:none;letter-spacing:0;font-size:9.5pt;color:#a8532f}
-.day .lines span{height:15.5pt}
+.day .lines span{height:17.5pt}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14pt}
 .colh{font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#a8532f;font-weight:600;border-bottom:1.5pt solid #1f3a34;padding-bottom:2pt}
-.close{margin-top:auto;padding-top:8pt}
+.close{margin-top:auto;padding-top:5pt}
+.pre{font-size:10pt;text-align:center;margin:0 0 3pt;color:#3a4a45}
 .closing{font-size:10.5pt;line-height:1.4;font-style:italic;text-align:center;color:#1f3a34;margin:0 0 7pt}
 .foot{display:flex;justify-content:space-between;font-family:'IBM Plex Sans',sans-serif;font-size:7.5pt;color:#5b6a64;border-top:1px solid #cdc6b6;padding-top:4pt}
 """
@@ -68,7 +69,7 @@ def section(title, ref, quote, text, ask, n):
             f'<p class="ask">{e(ask)}</p>{lines(n)}</div>')
 
 
-def sheet(title, sub, topic, topic_path, verse, verse_ref, intro, body, closing, closing_ref):
+def sheet(title, sub, topic, topic_path, verse, verse_ref, intro, body, closing, closing_ref, pre=""):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(title)}</title>
 <link rel="stylesheet" href="{FONTS}"><style>{CSS}</style></head><body><div class="sheet">
 <div class="top"><span class="mark">Word and Hope</span><span>Free printable &middot; {e(topic)}</span></div>
@@ -77,7 +78,7 @@ def sheet(title, sub, topic, topic_path, verse, verse_ref, intro, body, closing,
 <div class="verse">&ldquo;{e(verse)}&rdquo; <b>{e(verse_ref)}</b></div>
 <p class="intro">{e(intro)}</p>
 {body}
-<div class="close"><p class="closing">&ldquo;{e(closing)}&rdquo; <span style="font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:8pt;color:#a8532f;letter-spacing:.05em">{e(closing_ref)}</span></p>
+<div class="close">{'<p class="pre">'+e(pre)+'</p>' if pre else ''}<p class="closing">&ldquo;{e(closing)}&rdquo; <span style="font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:8pt;color:#a8532f;letter-spacing:.05em">{e(closing_ref)}</span></p>
 <div class="foot"><span>Free to print and share for personal and church use.</span><span>More on this topic: wordandhope.com{e(topic_path)}</span></div></div>
 </div></body></html>"""
 
@@ -88,25 +89,29 @@ def confession():
     body = "".join([
         section("Ask for mercy", "Psalm 51:1-2",
                 "Have mercy on me, O God, according to your steadfast love; according to your abundant mercy blot out my transgressions.",
-                "David starts with who God is before he says what he did. Confession rests on God's mercy, not on how sorry we manage to feel.",
+                "David starts with who God is before he says what he did.",
                 "What do you know about God's steadfast love that gives you courage to come to him now?", 2),
         section("Name it plainly", "Psalm 51:3-4",
                 "For I know my transgressions, and my sin is ever before me. Against you, you only, have I sinned.",
-                "We tend to soften our sin, explain it, or compare it to worse. David calls it what it is, and he sees that it is first against God.",
-                "Write what you did in plain words, with no excuse attached. Who else did it hurt?", 3),
+                "David uses three words: transgression, crossing a line on purpose; iniquity, a heart bent crooked; and sin, missing the mark. He does not soften it, and he sees that it is first against God.",
+                "Write what you did in plain words, with no excuse attached.", 3),
         section("Ask to be washed", "Psalm 51:7",
                 "Purge me with hyssop, and I shall be clean; wash me, and I shall be whiter than snow.",
                 "You cannot clean this yourself, and you do not have to. “If we confess our sins, he is faithful and just to forgive us” (1 John 1:9).",
                 "Write a short prayer asking God to wash you, and thank him that Christ has paid for this sin.", 2),
         section("Ask for a new heart", "Psalm 51:10-12",
-                "",
+                "Create in me a clean heart, O God, and renew a right spirit within me.",
                 "Forgiveness is not the end of it. David asks for a clean heart and a willing spirit so that he will walk differently.",
-                "What desire sits underneath this sin? What is one step of obedience you will take this week, and if you need to make it right with someone, who and when?", 3),
+                "What desire sits underneath this sin? What is one step of obedience you will take this week?", 2),
+        section("Make it right", "James 5:16",
+                "Therefore, confess your sins to one another and pray for one another, that you may be healed.",
+                "Sin against God often hurts people too. David's confession was sung before the congregation.",
+                "Is there someone you need to ask for forgiveness, or someone who should pray with you? Who, and when?", 2),
     ])
     return sheet("Coming Back to God", "Confession with Psalm 51. A guided page by Matthew Schaefer",
                  "Sin and Repentance", "/topics/sin-and-repentance",
-                 "Create in me a clean heart, O God, and renew a right spirit within me.", "Psalm 51:10",
-                 "David wrote this psalm after Nathan the prophet confronted him. He did not hide or argue. He came back to God and asked for mercy. Christians do not outgrow confession; we grow through it. Sit down alone with Psalm 51 open, go slowly, and be honest. No one else needs to read this page.",
+                 "A broken and contrite heart, O God, you will not despise.", "Psalm 51:17",
+                 "David wrote this psalm after Nathan the prophet confronted him. He did not hide or argue. He came back to God and asked for mercy. Sit down alone with Psalm 51 open, go slowly, and be honest. No one else needs to read this page.",
                  body,
                  "Restore to me the joy of your salvation, and uphold me with a willing spirit.", "Psalm 51:12")
 
@@ -131,36 +136,41 @@ def psalms_week():
     return sheet("Praying the Psalms for a Week", "Seven psalms, two ways to pray them. A guided page by Matthew Schaefer",
                  "Prayer and Worship", "/topics/prayer-and-worship",
                  "I will extol you, my God and King, and bless your name forever and ever.", "Psalm 145:1",
-                 "A child learns to talk by hearing a parent's words and saying them back. We learn to pray the same way. The Psalms are the prayer book God gave his people. Take a few minutes each day, start with praise, and write down one line you prayed.",
+                 "A child learns to talk by hearing a parent's words and saying them back, and we learn to pray the same way. Take a few minutes each day, start with praise, and write down one line you prayed.",
                  body,
-                 "Lord, teach us to pray.", "Luke 11:1")
+                 "Lord, teach us to pray.", "Luke 11:1",
+                 pre="This week, also find a time to pray with others, even if all you do is listen.")
 
 
 def portion():
     body = "".join([
         section("Say what you see", "Psalm 73:2-3",
                 "But as for me, my feet had almost stumbled... For I was envious of the arrogant when I saw the prosperity of the wicked.",
-                "Asaph is honest about what he sees, and much of it is true. Envy grows quietly when we measure our life against someone else's.",
-                "Whose life, or what in it, have you been measuring yours against lately?", 3),
+                "Asaph is honest, and much of what he sees is true. Envy grows when we measure our life against someone else's.",
+                "Whose life, or what in it, have you been measuring yours against lately?", 2),
         section("Name the expectation", "Psalm 73:13",
                 "All in vain have I kept my heart clean and washed my hands in innocence.",
                 "Underneath envy is often a belief that God owes us a good life for our obedience.",
-                "What did you expect following God would get you? Where do you feel he has not come through?", 3),
+                "What did you expect following God would get you? Where do you feel he has not come through?", 2),
         section("Go into the sanctuary", "Psalm 73:16-17",
                 "Until I went into the sanctuary of God; then I discerned their end.",
-                "Nothing changed about the wicked. Asaph's view changed when he came before God, among God's people, with God's word open. He saw the end of the story instead of only the middle.",
+                "Nothing changed about the wicked. Asaph's view changed when he came before God, among God's people, with God's word open.",
                 "Bring this to God before you bring it to anyone else. What does his word say about how this story ends?", 2),
+        section("Look at your own heart", "Psalm 73:21-22",
+                "When my soul was embittered, when I was pricked in heart, I was brutish and ignorant; I was like a beast toward you.",
+                "Envy made Asaph like a goat with its head stuck through the fence, reaching for the grass on the other side and forgetting the farmer who fed it.",
+                "What has envy made you forget about what God has already given you?", 2),
         section("Claim your portion", "Psalm 73:23-26",
                 "Nevertheless, I am continually with you; you hold my right hand... God is the strength of my heart and my portion forever.",
-                "Asaph does not get out by making his list of blessings longer. He gets out by seeing that God himself is his portion, and that God has been holding him the whole time.",
-                "Write what you have in God that the people you envy cannot take and do not have.", 4),
+                "Asaph does not get out by making his list of blessings longer. He sees that God himself is his portion, and has been holding him all along.",
+                "Write what you have in God that the people you envy cannot take and do not have.", 3),
     ])
     return sheet("My Portion", "Envy and contentment in Psalm 73. A guided page by Matthew Schaefer",
                  "Envy and Contentment", "/topics/envy-and-contentment",
                  "Whom have I in heaven but you? And there is nothing on earth that I desire besides you.", "Psalm 73:25",
-                 "Comparison is the thief of joy, and it nearly stole Asaph's faith. When envy makes you doubt that God is good, you do not first need better circumstances. You need God. Read Psalm 73 slowly, then work through it with a pen.",
+                 "When envy makes you doubt that God is good, you do not first need better circumstances. You need God. Read Psalm 73 slowly, then work through it with a pen.",
                  body,
-                 "I have learned in whatever situation I am to be content.", "Philippians 4:11")
+                 "But for me it is good to be near God; I have made the Lord GOD my refuge.", "Psalm 73:28")
 
 
 def gain_loss():
@@ -170,13 +180,13 @@ def gain_loss():
                 "But whatever gain I had, I counted as loss for the sake of Christ.",
                 "Paul had a long list: pedigree, training, a blameless record. List what you lean on to feel secure or worth something. Some of it may be good things, like family, work, reputation, or a record of serving.",
                 "", 0),
-        f'<div class="cols" style="margin-top:3pt">{col("What I count as gain")}{col("Next to knowing Christ, it is")}</div>',
+        f'<div class="cols" style="margin-top:3pt">{col("What I count as gain")}{col("What it is worth next to Christ")}</div>',
         section("Keep counting", "Philippians 3:8",
                 "I count everything as loss because of the surpassing worth of knowing Christ Jesus my Lord.",
-                "Paul says “I count,” present tense, thirty years after the Damascus road. This is a decision he keeps making. A candle helps you see, but not at noon.",
+                "Paul says “I count,” present tense, thirty years after the Damascus road. This is a decision he keeps making. John Chrysostom put it this way: \u201cWhen the sun hath appeared, it is lost to sit by a candle.\u201d",
                 "Which of these is hardest to count as loss right now, and why?", 2),
-        section("Know him", "Philippians 3:10",
-                "That I may know him and the power of his resurrection, and may share his sufferings.",
+        section("Know him", "Philippians 3:9-10",
+                "And be found in him, not having a righteousness of my own that comes from the law, but that which comes through faith in Christ.",
                 "This is knowing Christ, not only knowing about him.",
                 "What will you do this week to know him better: in his word, in prayer, among his people?", 2),
         section("Press on", "Philippians 3:13-14",
@@ -186,7 +196,7 @@ def gain_loss():
     ])
     return sheet("Gain and Loss", "Knowing Christ in Philippians 3. A guided page by Matthew Schaefer",
                  "Knowing Christ", "/topics/knowing-christ",
-                 "For his sake I have suffered the loss of all things and count them as rubbish, in order that I may gain Christ.", "Philippians 3:8",
+                 "That I may know him and the power of his resurrection, and may share his sufferings, becoming like him in his death.", "Philippians 3:10",
                  "Paul had built a fortune of religious privilege, and when he met Christ he saw that all of it was loss next to knowing him. This page helps you do the same counting. Read Philippians 3:1-14 first.",
                  body,
                  "I press on to make it my own, because Christ Jesus has made me his own.", "Philippians 3:12")
