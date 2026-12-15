@@ -517,7 +517,7 @@ def build_marriage_checkin():
   <p class="deck">A simple page to fill in together once a week: thankful, honest, and ready to serve each other, with a few Scripture passages to keep the conversation on solid ground.</p>
 </div>
 <section class="block"><div class="wrap narrow prose">
-  <p><img src="/assets/marriage-checkin-preview.jpg" alt="Preview of the Weekly Marriage Check-In printable" width="600" height="776" style="max-width:100%;height:auto;border:1px solid var(--rule);display:block;margin:0 auto 1.5rem"></p>
+  <p><img src="/assets/marriage-checkin-photo.jpg" alt="A printed Weekly Marriage Check-In on a table between two coffee mugs" width="600" height="800" style="max-width:100%;height:auto;border:1px solid var(--rule);display:block;margin:0 auto 1.5rem"></p>
   <h2>What is on the page</h2>
   <ul class="plain-list">
     <li><strong>Thankful.</strong> Each of you names one specific thing you are grateful for in the other.</li>
@@ -541,7 +541,7 @@ LANDING_PAGES = [
     dict(path="anxiety-printable", topic="anxiety-and-waiting", printable="Anxiety and Philippians 4",
         h1="Anxiety and Philippians 4: a free Bible study worksheet",
         deck="A guided worksheet through Philippians 4:6-9 for anxious days. Five short steps, room to write, and about 20 minutes with your Bible open.",
-        preview="anxiety-and-philippians-4-preview.jpg", pages="One sheet, front and back.",
+        preview="anxiety-and-philippians-4-photo.jpg", pages="One sheet, front and back.",
         points=[("Name it", "what is weighing on you, and what you are trying to control about it"),
                 ("Lean in on thanksgiving", "turn vague worry into a specific ask, and complaints into thanks"),
                 ("Receive a peace that does not wait", "the peace that guards you before anything changes"),
@@ -588,7 +588,7 @@ def landing_meta(lp):
     """Fill in the printable title, preview image and signup for a landing page."""
     tp = TOPIC_PRINTABLES.get(lp["topic"])
     title = lp.get("printable") or tp["title"]
-    preview = lp.get("preview") or tp["slug"] + "-preview.jpg"
+    preview = lp.get("preview") or tp["slug"] + "-photo.jpg"
     signup = lp["signup"]() if "signup" in lp else topic_signup(lp["topic"])
     return title, preview, signup
 
@@ -609,7 +609,7 @@ def build_landing(lp):
 {signup}
 <section class="block">
   <div class="wrap printable">
-    <div class="printable-media"><img src="/assets/{preview}" alt="Preview of the {esc(title)} printable" width="600" height="776"></div>
+    <div class="printable-media"><img src="/assets/{preview}" alt="A printed copy of the {esc(title)} printable on a desk" width="600" height="800"></div>
     <div class="printable-text prose">
       <p class="kicker">What is on the page</p>
       <h2 class="block-h">{esc(title)}</h2>
@@ -639,7 +639,7 @@ def printable_card(topic_slug):
     t = next(x for x in ALL_TOPICS if x["slug"] == topic_slug)
     return f'''<section class="block">
   <div class="wrap printable">
-    <div class="printable-media"><img src="/assets/{p["slug"]}-preview.jpg" alt="Preview of the {esc(p["title"])} printable" width="600" height="776" loading="lazy"></div>
+    <div class="printable-media"><img src="/assets/{p["slug"]}-photo.jpg" alt="A printed copy of the {esc(p["title"])} printable on a desk" width="600" height="800" loading="lazy"></div>
     <div class="printable-text">
       <p class="kicker">{p["kicker"]}</p>
       <h2 class="block-h">{esc(p["title"])}</h2>
@@ -659,7 +659,7 @@ def build_printables():
 {signup_block("For anxious days", "Anxiety and Philippians 4", "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href=\"/topics/anxiety-and-waiting\" style=\"color:inherit\">anxiety and waiting</a>. <a href=\"/anxiety-printable\" style=\"color:inherit\">See what is on the page</a>.")}
 <section class="block">
   <div class="wrap printable">
-    <div class="printable-media"><a href="/marriage-checkin"><img src="/assets/marriage-checkin-preview.jpg" alt="Preview of the Weekly Marriage Check-In printable" width="600" height="776" loading="lazy"></a></div>
+    <div class="printable-media"><a href="/marriage-checkin"><img src="/assets/marriage-checkin-photo.jpg" alt="A printed Weekly Marriage Check-In on a table between two coffee mugs" width="600" height="800" loading="lazy"></a></div>
     <div class="printable-text">
       <p class="kicker">For couples</p>
       <h2 class="block-h">Weekly Marriage Check-In</h2>
