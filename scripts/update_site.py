@@ -20,7 +20,7 @@ SITE = "https://www.wordandhope.com"
 TOPICS = "pipeline/topics.json"
 SERIES = "pipeline/series.json"
 # Real pages whose address has no .html. Every other top-level sitemap URL is an article.
-HUB_PAGES = ("library", "counseling", "contact", "partner", "privacy", "vocabula-fidei", "marriage-checkin")
+HUB_PAGES = ("library", "counseling", "contact", "partner", "privacy", "vocabula-fidei", "marriage-checkin", "printables")
 today = datetime.date.today().isoformat()
 
 
@@ -56,7 +56,7 @@ def card_html(m):
             <p class="card-topic">{m["kicker"]}</p>
             <h3>{e(m["title"], quote=False)}</h3>
             <p class="card-excerpt">{e(m["deck"], quote=False)}</p>
-            <p class="card-verse">&#8220;{e(m["verse_quote"], quote=False)}&#8221; &mdash; {e(m["verse_ref"], quote=False)}</p>
+            <p class="card-verse">&#8220;{e(m["verse_quote"], quote=False)}&#8221; <cite>{e(m["verse_ref"], quote=False)}</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>

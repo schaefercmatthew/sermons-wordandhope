@@ -48,7 +48,7 @@ const PASSTHROUGH_EXACT = new Set([
 
 // Hub pages (built by scripts/build_pages.py into pages/). Root-level assets
 // can't be fetched from this Function, so these paths map to pages/*.html.
-const HUB_PAGES = ["home", "counseling", "contact", "partner", "privacy", "marriage-checkin"];
+const HUB_PAGES = ["home", "counseling", "contact", "partner", "privacy", "marriage-checkin", "printables"];
 
 export async function onRequest(context) {
   const { request, env } = context;
