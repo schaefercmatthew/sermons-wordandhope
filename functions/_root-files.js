@@ -336,6 +336,36 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.wordandhope.com/anxiety-printable</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/psalm-51-printable</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/praying-the-psalms-printable</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/psalm-73-printable</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/philippians-3-printable</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.wordandhope.com/vocabula-fidei</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
