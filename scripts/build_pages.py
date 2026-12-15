@@ -13,6 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
+# Workbook direction (Dec 2026): Newsreader + IBM Plex Sans. Bump CSS_V when the stylesheets change.
+CSS_V = "wb1"
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
+
 def load(p):
     return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
@@ -48,9 +52,9 @@ def head(title, desc, path, extra=""):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css">
-<link rel="stylesheet" href="/assets/hub.css">
+{FONTS}
+<link rel="stylesheet" href="/assets/base.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/hub.css?v={CSS_V}">
 {extra}
 </head>
 <body>
@@ -58,15 +62,14 @@ def head(title, desc, path, extra=""):
 
 HEADER = '''<header class="site">
   <div class="wrap site-head-row">
-    <a class="brand" href="/" aria-label="Word and Hope home">
-      <img src="/assets/logo-dark.png" alt="Word and Hope" width="778" height="476">
-    </a>
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
     <nav class="primary" aria-label="Primary">
-      <a href="/topics/anxiety-and-waiting">Topics</a>
-      <a href="/library">All Articles</a>
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/printables">Printables</a>
       <a href="/topics/pastors">For Pastors</a>
       <a href="/counseling">Counseling</a>
-      <a href="/contact" class="nav-cta">Contact</a>
+      <a href="/contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -80,8 +83,8 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="foot-logo" src="/assets/logo-dark.png" alt="Word and Hope" width="778" height="476">
-        <p class="foot-desc">Bible-based articles and resources from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
         <p class="foot-contact"><a href="mailto:{C["site"]["email"]}">{C["site"]["email"]}</a></p>
       </div>
       <div>
@@ -92,7 +95,9 @@ def footer():
         <h3 class="foot-h">More</h3>
         <ul class="foot-list">
           <li><a href="/library">All articles</a></li>
+          <li><a href="/printables">Free printables</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
           <li><a href="/privacy">Privacy policy</a></li>
@@ -100,7 +105,7 @@ def footer():
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Matthew Schaefer</span></div>
+    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
   </div>
 </footer>
 </body>
@@ -109,7 +114,7 @@ def footer():
 
 def card(a):
     return f'''<a class="acard" href="/{a["slug"]}.html">
-  <span class="acard-img" style="background-image:url('{a["image"]}')"></span>
+  <span class="acard-img" style="background-image:url('{a["image"]}')" role="presentation"></span>
   <span class="acard-ref">{esc(a["scripture"])}</span>
   <span class="acard-title">{esc(a["title"])}</span>
   <span class="acard-excerpt">{esc(a["excerpt"])}</span>
@@ -122,18 +127,39 @@ def series_card(key, parts):
     return card(dict(first, title=s["title"], excerpt=s["excerpt"],
                      scripture=f'{len(parts)}-part series \u00b7 {first["scripture"]}'))
 
-def latest_cards(n=6):
-    """Newest first. A series takes one slot, however many parts it has."""
-    cards, seen = [], set()
+def latest_items(n=6):
+    """Newest first, as dicts. A series takes one slot, however many parts it has."""
+    items, seen = [], set()
     for a in sorted(ARTICLES.values(), key=lambda a: a["date"], reverse=True):
         key = a.get("series")
         if not key:
-            cards.append(card(a))
+            items.append(a)
         elif key not in seen:
             seen.add(key)
             parts = sorted((x for x in ARTICLES.values() if x.get("series") == key), key=lambda x: x["series_part"])
-            cards.append(series_card(key, parts) if len(parts) > 1 else card(a))
-    return "".join(cards[:n])
+            if len(parts) > 1:
+                first, sr = parts[0], SERIES[key]
+                items.append(dict(first, title=sr["title"], excerpt=sr["excerpt"],
+                                  scripture=f'{len(parts)}-part series \u00b7 {first["scripture"]}'))
+            else:
+                items.append(a)
+    return items[:n]
+
+def latest_cards(n=6):
+    return "".join(card(a) for a in latest_items(n))
+
+def big(url, w=1400):
+    """Same Unsplash photo, larger crop."""
+    return url.replace("w=900", f"w={w}")
+
+def topic_cards(topics, small=False):
+    return f'<div class="tcards{" small" if small else ""}">' + "".join(
+        f'<a class="tcard" href="/topics/{t["slug"]}">'
+        f'<img src="{ARTICLES[t["articles"][0]]["image"]}" alt="" loading="lazy" width="900" height="600">'
+        f'<span class="tcard-in"><span class="tcard-count">{len(t["articles"])} articles</span>'
+        f'<span class="tcard-name">{esc(t["name"])}</span>'
+        f'<span class="tcard-short">{esc(t["short"])}</span></span></a>'
+        for t in topics) + "</div>"
 
 def write(path, content):
     full = os.path.join(ROOT, path)
@@ -150,90 +176,95 @@ def page(path, title, desc, body, extra=""):
 # ---------------- Home ----------------
 def signup_block(kicker="Free printable", title="Anxiety and Philippians 4",
                  desc="One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send it to you.",
-                 endpoint=None, uid="wh-email"):
+                 endpoint=None, uid="wh-email", also="", sid="free-printable"):
     ep = f' data-endpoint="{endpoint}"' if endpoint else ""
     return f'''<!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css">
-<section class="wh-signup" id="free-printable"{ep}><div class="wh-in">
+<link rel="stylesheet" href="/assets/signup.css?v={CSS_V}">
+<section class="wh-signup" id="{sid}"{ep}><div class="wh-in">
+<div class="wh-copy">
 <p class="wh-kicker">{kicker}</p>
 <h2>{title}</h2>
 <p>{desc}</p>
-<form><label for="{uid}" style="position:absolute;left:-9999px">Email address</label><input id="{uid}" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the printable</button></form>
+</div>
+<div class="wh-act">
+<form><label for="{uid}" style="position:absolute;left:-9999px">Email address</label><input id="{uid}" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send it to me</button></form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>
+<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>{also}
+</div>
 </div></section>
-<script src="/assets/signup.js" defer></script>
+<script src="/assets/signup.js?v={CSS_V}" defer></script>
 <!-- /wh-signup -->
 '''
 
 MARRIAGE_ENDPOINT = "https://assets.mailerlite.com/jsonp/2843084/forms/206322052989191866/subscribe"
 
-def marriage_signup():
+def marriage_signup(sid="free-printable"):
     return signup_block("Free printable", "Weekly Marriage Check-In",
         "One page for the two of you, about 15 to 20 minutes a week. Enter your email and I will send it to you.",
-        MARRIAGE_ENDPOINT, "wh-email-marriage")
+        MARRIAGE_ENDPOINT, "wh-email-marriage", sid=sid)
+
+HOME_HERO = "https://images.unsplash.com/photo-1624753366058-882c02233174?auto=format&fit=crop&w=1200&q=80"
 
 def build_home():
-    doors = "".join(
-        f'<a class="door" href="/topics/{t["slug"]}" style="background-image:url(\'{ARTICLES[t["articles"][0]]["image"]}\')">'
-        f'<span class="door-in"><span class="door-count">{len(t["articles"])} articles</span>'
-        f'<span class="door-name">{esc(t["name"])}</span>'
-        f'<span class="door-short">{esc(t["short"])}</span></span></a>'
-        for t in ALL_TOPICS)
-    body = f'''<section class="hero-home" style="background-image:url('https://images.unsplash.com/photo-1624753366058-882c02233174?auto=format&fit=crop&w=2000&q=80')">
-  <div class="hero-in wrap">
-    <p class="kicker">Word and Hope</p>
-    <h1>Bible-based help for hard days.</h1>
-    <p class="deck">Plain, Scripture-centered articles for people who are anxious, discouraged, struggling with sin, or trying to follow Christ in the middle of real life. Written by a pastor, free to read.</p>
-    <p class="hero-actions"><a class="btn" href="/topics/anxiety-and-waiting">Start with anxiety and waiting</a> <a class="btn-link" href="#topics">Browse all topics</a></p>
-  </div>
-</section>
-
-<section class="block" id="topics">
+    items = latest_items(4)
+    top, rest = items[0], items[1:]
+    rows = "".join(f'<a class="row" href="/{a["slug"]}.html"><span>{esc(a["title"])}</span>'
+                   f'<span class="row-ref">{esc(a["scripture"])}</span></a>' for a in rest)
+    also = '<p class="wh-also">Also free: <a href="/marriage-checkin">the Weekly Marriage Check-In</a></p>'
+    body = f'''<section class="page-hero">
   <div class="wrap">
-    <h2 class="block-h">Find what you are facing</h2>
-    <div class="doors">{doors}</div>
+    <div class="ph-text">
+      <p class="kicker">Sermons, printables, pastoral answers</p>
+      <h1>Start with what you are facing.</h1>
+      <p class="deck">Bible-based help from sermons by Matthew Schaefer, pastor. Choose the place that sounds most like this week.</p>
+      <p class="hero-actions"><a class="btn" href="#topics">Browse by topic</a> <a class="btn-link" href="/library">All {len(ARTICLES)} articles</a></p>
+    </div>
+    <figure class="ph-photo"><img src="{HOME_HERO}" alt="An open Bible on a light wooden table beside a potted plant" width="1200" height="1500"></figure>
   </div>
 </section>
 
-<section class="verse-band">
-  <div class="wrap narrow">
-    <p class="vb-text">&ldquo;Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.&rdquo;</p>
-    <p class="vb-ref">Philippians 4:6</p>
+<section class="block band-forest" id="topics">
+  <div class="wrap">
+    <p class="kicker">Browse by topic</p>
+    {topic_cards(ALL_TOPICS)}
+    <p class="more"><a href="/topics/pastors">For pastors</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
   </div>
 </section>
 
-<section class="block band-red">
-  <div class="wrap two">
-    <div>
-      <p class="kicker">For pastors</p>
-      <h2 class="block-h left">Planning a year of ministry?</h2>
-      <p>The Pastor&rsquo;s Planner 2027 is a digital planner built for pastors, with sermon planning, pastoral care, and calendar pages. A free sample is on its page.</p>
-      <p><a class="btn" href="/pastors-planner-2027/">See the Pastor&rsquo;s Planner</a> <a class="btn-link" href="/topics/pastors">Articles for pastors</a></p>
+<section class="block band-sage">
+  <div class="wrap latest">
+    <div class="latest-media">
+      <p class="kicker">Latest</p>
+      <a href="/{top["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="{big(top["image"], 1200)}" alt="" loading="lazy" width="1200" height="900"></a>
+    </div>
+    <div class="latest-text">
+      <p class="latest-ref">{esc(top["scripture"])}</p>
+      <a class="latest-title" href="/{top["slug"]}.html">{esc(top["title"])}</a>
+      <p class="latest-excerpt">{esc(top["excerpt"])}</p>
+      <div class="rows">{rows}</div>
+      <p class="more"><a href="/library">See all {len(ARTICLES)} articles</a></p>
     </div>
   </div>
 </section>
 
 <section class="block">
-  <div class="wrap">
-    <h2 class="block-h">Latest articles</h2>
-    <div class="agrid">{latest_cards()}</div>
-    <p class="more"><a href="/library">See all {len(ARTICLES)} articles</a></p>
-  </div>
-</section>
-
-{signup_block()}
-
-<section class="block band-dark">
-  <div class="wrap about">
-    <img src="/assets/matthew.jpg" alt="Matthew Schaefer" width="200" height="200" loading="lazy">
-    <div>
-      <h2 class="block-h left">About Matthew</h2>
-      <p>Matthew Schaefer is a pastor at First Baptist Church of Wellston in Ohio, a husband, and a father of four. He holds a degree in Bible and Pastoral Studies and is completing his M.Div. at Covenant Baptist Theological Seminary. These articles grow out of sermons he has preached. He is also the author of <em>The Overlooked Spiritual Discipline: Fasting</em>.</p>
-      <p><a href="/counseling">About biblical counseling and availability</a></p>
+  <div class="wrap feature">
+    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="" loading="lazy" width="1600" height="1200"></a></div>
+    <div class="feature-text">
+      <p class="kicker">For pastors</p>
+      <h2 class="block-h">Planning a year of ministry?</h2>
+      <p>The Pastor&rsquo;s Planner 2027 is a digital planner built for pastors, with sermon prep, pastoral care, and calendar pages in one linked PDF.</p>
+      <p class="hero-actions"><a class="btn" href="/pastors-planner-2027/">See the Pastor&rsquo;s Planner</a> <a class="btn-link" href="/topics/pastors">Articles for pastors</a></p>
     </div>
   </div>
 </section>
+
+{signup_block(also=also)}
+
+<div class="wrap closing">
+  <p>I am Matthew Schaefer, pastor at First Baptist Church of Wellston. These articles grow out of sermons I have preached. If you need to talk with someone, I offer biblical counseling online on a donation basis.</p>
+  <p class="hero-actions" style="margin:0;font-size:inherit"><a class="btn-link" href="/counseling">About counseling</a> <a class="btn-link" href="/fasting-book/">My book on fasting</a></p>
+</div>
 '''
     write("pages/home.html", head("Word and Hope | Bible-Based Help for Hard Days",
         "Plain, Scripture-centered articles on anxiety, discouragement, sin, prayer, and knowing Christ. Written by pastor Matthew Schaefer.", "/",
@@ -262,7 +293,6 @@ def build_topic(t, planner=False):
     arts.sort(key=lambda a: a.get("series_part", 0))
     arts.sort(key=lambda a: (newest.get(a.get("series"), a["date"]), a.get("series", "")), reverse=True)
     others = [x for x in ALL_TOPICS if x["slug"] != t["slug"]]
-    related = "".join(f'<li><a href="/topics/{x["slug"]}">{esc(x["name"])}</a></li>' for x in others)
     extra_box = ""
     if planner:
         extra_box = '''<div class="callout"><h2>Pastor&rsquo;s Planner 2027</h2>
@@ -270,20 +300,29 @@ def build_topic(t, planner=False):
 <p><a class="btn" href="/pastors-planner-2027/">See the planner</a></p></div>'''
     ld = json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":t["name"],
         "url":f'{SITE}/topics/{t["slug"]}',"isPartOf":{"@type":"WebSite","name":"Word and Hope"}})
-    body = f'''<div class="topic-banner" style="background-image:url('{arts[0]["image"].replace("w=900","w=2000")}')">
-  <div class="wrap narrow topic-head">
-    <p class="kicker"><a href="/">Word and Hope</a> / Topic</p>
-    <h1>{esc(t["name"])}</h1>
-    <p class="deck">{esc(t["intro"])}</p>
+    body = f'''<section class="page-hero short">
+  <div class="wrap">
+    <div class="ph-text">
+      <p class="kicker"><a href="/#topics">Topics</a></p>
+      <h1>{esc(t["name"])}</h1>
+      <p class="deck">{esc(t["intro"])}</p>
+    </div>
+    <figure class="ph-photo"><img src="{big(arts[0]["image"], 1200)}" alt="" width="1200" height="900"></figure>
   </div>
-</div>
-{extra_box and '<div class="wrap narrow">'+extra_box+'</div>'}
-<section class="block">
-  <div class="wrap"><div class="agrid">{"".join(card(a) for a in arts)}</div></div>
 </section>
-{signup_block() if t["slug"] == "anxiety-and-waiting" else (marriage_signup() if t["slug"] == "marriage" else "")}
-<section class="block alt">
-  <div class="wrap narrow"><h2 class="block-h left">Other topics</h2><ul class="plain-list">{related}</ul></div>
+{extra_box and '<div class="wrap">'+extra_box+'</div>'}
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">{len(arts)} articles</p>
+    <div class="agrid">{"".join(card(a) for a in arts)}</div>
+  </div>
+</section>
+{signup_block(also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>') if t["slug"] == "anxiety-and-waiting" else (marriage_signup() if t["slug"] == "marriage" else "")}
+<section class="block band-forest">
+  <div class="wrap">
+    <p class="kicker">Other topics</p>
+    {topic_cards(others, small=True)}
+  </div>
 </section>
 '''
     write(f'topics/{t["slug"]}.html', head(TOPIC_SEO[t["slug"]][0] + " | Word and Hope", TOPIC_SEO[t["slug"]][1], f'/topics/{t["slug"]}',
@@ -294,15 +333,18 @@ def build_counseling():
     c = C
     faq = "".join(f'<details><summary>{esc(f["q"])}</summary>{paras(f["a"])}</details>' for f in c["faqs"])
     issues = "".join(f'<div class="issue"><h3>{esc(i["label"])}</h3><p>{esc(i["detail"])}</p></div>' for i in c["issues"])
-    expect = "".join(f'<div class="exp"><span class="exp-n">{n:02d}</span><h3>{esc(i["label"])}</h3><p>{esc(i["detail"])}</p></div>'
-                     for n, i in enumerate(c["whatToExpect"]["items"], 1))
+    expect = "".join(f'<div class="exp"><h3>{esc(i["label"])}</h3><p>{esc(i["detail"])}</p></div>'
+                     for i in c["whatToExpect"]["items"])
     steps = "".join(f'<div class="step"><span class="step-n">{esc(x["step"])}</span><p>{esc(x["detail"])}</p></div>' for x in c["schedule"]["steps"])
-    body = f'''<section class="cx-hero" style="background-image:url('/assets/counseling-hero.jpg')">
-  <div class="wrap cx-hero-in">
-    <p class="kicker">Biblical counseling</p>
-    <h1>There is hope.</h1>
-    <p class="deck">{esc(c["hero"]["body"][0])}</p>
-    <p class="hero-actions"><a class="btn" href="/contact">Reach out</a> <a class="btn-link" href="#availability">A note on availability</a></p>
+    body = f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="ph-text">
+      <p class="kicker">Biblical counseling</p>
+      <h1>There is hope.</h1>
+      <p class="deck">{esc(c["hero"]["body"][0])}</p>
+      <p class="hero-actions"><a class="btn" href="/contact">Reach out</a> <a class="btn-link" href="#availability">A note on availability</a></p>
+    </div>
+    <figure class="ph-photo"><img src="/assets/counseling-hero.jpg" alt="" width="1200" height="1500"></figure>
   </div>
 </section>
 
@@ -313,7 +355,7 @@ def build_counseling():
   </div>
 </section>
 
-<section class="block alt">
+<section class="block band-sage">
   <div class="wrap">
     <p class="kicker">What it covers</p>
     <h2 class="block-h left">Struggles biblical counseling addresses</h2>
@@ -334,7 +376,7 @@ def build_counseling():
   </div>
 </section>
 
-<section class="block band-dark">
+<section class="block band-forest">
   <div class="wrap">
     <p class="kicker">{esc(c["whatToExpect"]["heading"])}</p>
     <h2 class="block-h left">{esc(c["whatToExpect"]["subheading"])}</h2>
@@ -350,7 +392,7 @@ def build_counseling():
   </div>
 </section>
 
-<section class="block alt">
+<section class="block band-sage">
   <div class="wrap split">
     <div><p class="kicker">Common questions</p><h2 class="block-h left">Questions people ask</h2></div>
     <div class="faq">{faq}</div>
@@ -448,7 +490,7 @@ def build_marriage_checkin():
   <p class="deck">A simple page to fill in together once a week: thankful, honest, and ready to serve each other, with a few Scripture passages to keep the conversation on solid ground.</p>
 </div>
 <section class="block"><div class="wrap narrow prose">
-  <p><img src="/assets/marriage-checkin-preview.jpg" alt="Preview of the Weekly Marriage Check-In printable" width="600" height="776" style="max-width:100%;height:auto;border:1px solid #d9e0e4;display:block;margin:0 auto 1.5rem"></p>
+  <p><img src="/assets/marriage-checkin-preview.jpg" alt="Preview of the Weekly Marriage Check-In printable" width="600" height="776" style="max-width:100%;height:auto;border:1px solid var(--rule);display:block;margin:0 auto 1.5rem"></p>
   <h2>What is on the page</h2>
   <ul class="plain-list">
     <li><strong>Thankful.</strong> Each of you names one specific thing you are grateful for in the other.</li>
@@ -464,9 +506,70 @@ def build_marriage_checkin():
 '''
     write("pages/marriage-checkin.html", head("Weekly Marriage Check-In (Free Printable) | Word and Hope", "A free one-page Weekly Marriage Check-In for Christian couples: thankful, honest, and forward, with Scripture and a short prayer time.", "/marriage-checkin", ldjson("WebPage", "Weekly Marriage Check-In", "/marriage-checkin")) + HEADER + body + footer())
 
+def build_printables():
+    body = f'''<div class="wrap topic-head">
+  <p class="kicker">Free printables</p>
+  <h1>Printables for the week</h1>
+  <p class="deck">One-page sheets to use with your Bible open. Enter your email under either one and I will send it to you.</p>
+</div>
+{signup_block("For anxious days", "Anxiety and Philippians 4", "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href=\"/topics/anxiety-and-waiting\" style=\"color:inherit\">anxiety and waiting</a>.")}
+<section class="block">
+  <div class="wrap printable">
+    <div class="printable-media"><a href="/marriage-checkin"><img src="/assets/marriage-checkin-preview.jpg" alt="Preview of the Weekly Marriage Check-In printable" width="600" height="776" loading="lazy"></a></div>
+    <div class="printable-text">
+      <p class="kicker">For couples</p>
+      <h2 class="block-h">Weekly Marriage Check-In</h2>
+      <p class="deck">A page to fill in together once a week: thankful, honest, and ready to serve each other, with Scripture to keep the conversation on solid ground. It takes about 15 to 20 minutes.</p>
+      <p><a class="btn-link" href="/marriage-checkin">See what is on the page</a></p>
+    </div>
+  </div>
+</section>
+{marriage_signup("marriage-printable")}
+'''
+    write("pages/printables.html", head("Free Christian Printables | Word and Hope",
+        "Free one-page printables from pastor Matthew Schaefer: Anxiety and Philippians 4, and a Weekly Marriage Check-In for couples.", "/printables",
+        ldjson("CollectionPage", "Free printables", "/printables")) + HEADER + body + footer())
+
+def build_404():
+    page = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found | Word and Hope</title>
+<meta name="description" content="This page doesn't exist. Nothing works perfectly this side of glory.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{FONTS}
+<link rel="stylesheet" href="/assets/base.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/hub.css?v={CSS_V}">
+</head>
+<body>
+''' + HEADER + f'''<section class="page-hero short">
+  <div class="wrap">
+    <div class="ph-text">
+      <p class="kicker">Page not found</p>
+      <h1>This link is broken.</h1>
+      <p class="deck">Which, honestly, is on-brand for a world under the curse. Nothing works perfectly this side of glory.</p>
+      <p class="hero-actions"><a class="btn" href="/">Go somewhere that works</a> <a class="btn-link" href="/library">Browse all articles</a></p>
+      <p class="fine" style="margin-top:32px">If you followed a link from elsewhere on the site, let me know at <a href="mailto:{C["site"]["email"]}">{C["site"]["email"]}</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="block band-forest">
+  <div class="wrap">
+    <p class="kicker">Or start with a topic</p>
+    {topic_cards(ALL_TOPICS, small=True)}
+  </div>
+</section>
+''' + footer()
+    write("404.html", page)
+
 if __name__ == "__main__":
     build_home()
     for t in ALL_TOPICS: build_topic(t)
     build_topic(TOPICS["pastors"], planner=True)
-    build_counseling(); build_contact(); build_partner(); build_privacy(); build_marriage_checkin()
-    print("built home, %d topic pages, counseling, contact, partner, privacy" % (len(ALL_TOPICS) + 1))
+    build_counseling(); build_contact(); build_partner(); build_privacy(); build_marriage_checkin(); build_printables(); build_404()
+    print("built home, %d topic pages, counseling, contact, partner, privacy, marriage check-in, printables" % (len(ALL_TOPICS) + 1))

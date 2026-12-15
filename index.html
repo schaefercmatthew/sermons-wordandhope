@@ -243,514 +243,23 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
-<style>
-  :root{
-    --ink: #241f1a;
-    --ink-soft: #52483e;
-    --paper: #fbf7f0;
-    --paper-raised: #f3ecdf;
-    --rule: #ddd2bd;
-    --accent: #8a3324;
-    --accent-soft: #f6e6de;
-  }
-
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'PT Serif', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: var(--accent); text-decoration-thickness: 1px; }
-  a:hover{ text-decoration-thickness: 2px; }
-  a:focus-visible, button:focus-visible{
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  img{ max-width:100%; display:block; }
-
-  .wrap{
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* ---------- Header ---------- */
-  header.site{
-    padding: 22px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .site-head-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .brand{
-    font-family:'Marcellus', serif;
-    font-size: 22px;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    text-decoration:none;
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .brand svg{ width:26px; height:26px; flex-shrink:0; }
-  nav.primary{
-    display:flex;
-    gap: 28px;
-    font-size: 15px;
-    font-family: 'PT Serif', serif;
-    align-items: center;
-  }
-  nav.primary a{
-    color: var(--ink-soft);
-    text-decoration:none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-  nav.primary a:hover{ color: var(--accent); border-bottom-color: var(--accent); }
-
-  /* ---------- Hero ---------- */
-  .hero{
-    padding: 84px 0 64px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-grid{
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 56px;
-    align-items: end;
-  }
-  .hero-kicker{
-    font-family:'PT Serif', serif;
-    font-style: italic;
-    color: var(--accent);
-    font-size: 15px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin: 0 0 18px;
-  }
-  .hero h1{
-    font-family:'Marcellus', serif;
-    font-weight: 400;
-    font-size: clamp(2.6rem, 5.6vw, 4.2rem);
-    line-height: 1.08;
-    margin: 0 0 26px;
-    color: var(--ink);
-    max-width: 15ch;
-  }
-  .hero h1 em{
-    font-style: normal;
-    color: var(--accent);
-  }
-  .hero-lede{
-    font-size: 21px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin: 0 0 30px;
-    max-width: 52ch;
-  }
-  .hero-actions{
-    display:flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding: 13px 26px;
-    border-radius: 3px;
-    font-size: 15px;
-    text-decoration:none;
-    font-family:'PT Serif', serif;
-  }
-  .btn-primary{
-    background: var(--accent);
-    color:#fff !important;
-  }
-  .btn-primary:hover{ background:#a2402e; }
-  .btn-ghost{
-    color: var(--ink) !important;
-    border: 1px solid var(--rule);
-  }
-  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent) !important; }
-
-  .hero-panel{
-    background: var(--paper-raised);
-    border-radius: 4px;
-    padding: 32px 30px;
-    border-left: 3px solid var(--accent);
-  }
-  .hero-panel p.eyebrow{
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 14px;
-  }
-  .hero-panel h2{
-    font-family:'Marcellus', serif;
-    font-weight:400;
-    font-size: 1.5rem;
-    margin: 0 0 14px;
-    color: var(--ink);
-  }
-  .hero-panel p{
-    font-size: 16px;
-    color: var(--ink-soft);
-    margin: 0 0 18px;
-  }
-  .hero-panel p:last-child{ margin-bottom: 0; }
-  .hero-panel .pastor-line{
-    display:flex;
-    align-items:center;
-    gap: 12px;
-    font-size: 14px;
-    color: var(--ink-soft);
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-  }
-  .hero-panel .pastor-line strong{ color: var(--ink); }
-
-  /* ---------- Section headers ---------- */
-  .section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap: 24px;
-    flex-wrap:wrap;
-    margin-bottom: 40px;
-  }
-  .section-head h2{
-    font-family:'Marcellus', serif;
-    font-weight:400;
-    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
-    margin:0;
-    color: var(--ink);
-  }
-  .section-head p{
-    font-size: 16px;
-    color: var(--ink-soft);
-    max-width: 42ch;
-    margin:0;
-    text-align: right;
-  }
-
-  /* ---------- Article library ---------- */
-  .library{
-    padding: 72px 0 8px;
-  }
-
-  .article-grid{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-
-  .article-card{
-    display:flex;
-    flex-direction:column;
-    background: #fff;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    overflow:hidden;
-    text-decoration:none;
-    color: inherit;
-    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-  }
-  .article-card:hover{
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px -18px rgba(36,31,26,0.35);
-    border-color: var(--accent);
-  }
-  .article-card:focus-visible{
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  .article-card .card-media{
-    aspect-ratio: 16/10;
-    overflow:hidden;
-    background: var(--paper-raised);
-  }
-  .article-card .card-media img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition: transform 400ms ease;
-  }
-  .article-card:hover .card-media img{ transform: scale(1.045); }
-  .article-card .card-body{
-    padding: 22px 24px 26px;
-    display:flex;
-    flex-direction:column;
-    flex:1;
-  }
-  .card-topic{
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 10px;
-  }
-  .article-card h3{
-    font-family:'Marcellus', serif;
-    font-weight:400;
-    font-size: 1.28rem;
-    line-height:1.32;
-    margin: 0 0 12px;
-    color: var(--ink);
-  }
-  .card-excerpt{
-    font-size: 15.5px;
-    line-height:1.6;
-    color: var(--ink-soft);
-    margin: 0 0 16px;
-    flex:1;
-  }
-  .card-verse{
-    font-size: 13.5px;
-    font-style: italic;
-    color: var(--ink-soft);
-    margin: 0 0 16px;
-    padding-left: 12px;
-    border-left: 2px solid var(--rule);
-  }
-  .card-meta{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    font-size: 13px;
-    color: var(--ink-soft);
-    padding-top: 14px;
-    border-top: 1px solid var(--rule);
-  }
-  .card-readmore{
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  /* Coming-soon placeholders so the grid reads as a growing library, not one lonely card */
-  .article-card.is-placeholder{
-    background: var(--paper-raised);
-    border-style: dashed;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding: 40px 28px;
-    color: var(--ink-soft);
-  }
-  .article-card.is-placeholder:hover{
-    transform:none;
-    box-shadow:none;
-    border-color: var(--rule);
-  }
-  .article-card.is-placeholder .ph-mark{
-    font-family:'Marcellus', serif;
-    font-size: 1.05rem;
-    color: var(--ink-soft);
-    margin: 0 0 8px;
-  }
-  .article-card.is-placeholder p{
-    font-size: 14.5px;
-    margin:0;
-    max-width: 26ch;
-  }
-
-  /* ---------- Topic strip ---------- */
-  .topics{
-    margin-top: 88px;
-    background: var(--ink);
-    padding: 56px 0;
-  }
-  .topics .section-head h2{ color: var(--paper); }
-  .topics .section-head p{ color: #b8ac99; }
-  .topic-list{
-    display:flex;
-    flex-wrap:wrap;
-    gap: 12px;
-  }
-  .topic-chip{
-    font-size: 14px;
-    color: #e8dccb;
-    background: transparent;
-    border: 1px solid #45392e;
-    padding: 10px 18px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  .topic-chip:hover{
-    border-color: #8a3324;
-  }
-  .topic-chip.is-active{
-    background: #8a3324;
-    border-color: #8a3324;
-    color: #fff;
-  }
-
-  /* ---------- Newsletter / CTA band ---------- */
-  .cta-band{
-    padding: 80px 0;
-  }
-  .cta-inner{
-    display:grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 48px;
-    align-items:center;
-    background: var(--paper-raised);
-    border-radius: 6px;
-    padding: 48px 52px;
-  }
-  .cta-inner h2{
-    font-family:'Marcellus', serif;
-    font-weight:400;
-    font-size: clamp(1.7rem, 3vw, 2.1rem);
-    margin: 0 0 14px;
-    color: var(--ink);
-  }
-  .cta-inner p{
-    font-size: 16px;
-    color: var(--ink-soft);
-    margin:0;
-    max-width: 46ch;
-  }
-  .cta-actions{
-    display:flex;
-    flex-direction:column;
-    gap: 12px;
-    align-items:flex-end;
-    text-align:right;
-  }
-  .cta-actions .btn{ width: max-content; }
-  .cta-actions span{
-    font-size: 13.5px;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- Footer ---------- */
-  footer.site{
-    margin-top: 20px;
-    background: var(--ink);
-    color: #cfc6b8;
-    padding: 56px 0 40px;
-  }
-  .foot-grid{
-    display:grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 40px;
-  }
-  footer.site h2{
-    font-family:'Marcellus', serif;
-    color: var(--paper);
-    font-size: 1.6rem;
-    margin: 0 0 8px;
-  }
-  footer.site .foot-desc{
-    max-width: 44ch;
-    color:#b8ac99;
-    margin: 0 0 20px;
-    font-size:15px;
-  }
-  footer.site .foot-contact{
-    font-size: 15px;
-    color: var(--paper);
-  }
-  footer.site .foot-contact a{ color: #e8b7a3; }
-  .foot-col h3{
-    font-family:'PT Serif', serif;
-    font-size: 14px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #8a7c68;
-    margin: 0 0 16px;
-  }
-  .foot-col ul{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:flex;
-    flex-direction:column;
-    gap: 10px;
-  }
-  .foot-col a{
-    color: #cfc6b8;
-    text-decoration:none;
-    font-size: 15px;
-  }
-  .foot-col a:hover{ color: var(--paper); text-decoration:underline; }
-  .foot-bottom{
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid #45392e;
-    font-size: 13px;
-    color: #8a7c68;
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap: 10px;
-  }
-
-  @media (max-width: 900px){
-    .hero-grid{ grid-template-columns: 1fr; gap: 40px; }
-    .hero-panel{ order: -1; }
-    .article-grid{ grid-template-columns: repeat(2, 1fr); }
-    .cta-inner{ grid-template-columns: 1fr; padding: 40px; }
-    .cta-actions{ align-items:flex-start; text-align:left; }
-    .foot-grid{ grid-template-columns: 1fr; gap: 32px; }
-    .section-head p{ text-align:left; }
-  }
-
-  @media (max-width: 640px){
-    body{ font-size: 16.5px; }
-    nav.primary{ gap: 14px; font-size: 13.5px; flex-wrap: wrap; }
-    .hero{ padding: 56px 0 44px; }
-    .hero h1{ max-width: none; }
-    .article-grid{ grid-template-columns: 1fr; }
-    .topics{ padding: 44px 0; }
-    .cta-inner{ padding: 32px 24px; }
-  }
-
-  @media (prefers-reduced-motion: no-preference){
-    .reveal{
-      opacity:0;
-      transform: translateY(14px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
-    .reveal.is-visible{ opacity:1; transform:none; }
-  }
-</style>
+<link rel="stylesheet" href="/assets/base.css?v=wb1">
+<link rel="stylesheet" href="/assets/library.css?v=wb1">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap site-head-row">
-    <a class="brand" href="/" aria-label="Word and Hope home">
-      <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Word and Hope open book mark">
-        <path d="M2 5.5c2.8-1.3 5.6-1.3 8 0v13c-2.4-1.3-5.2-1.3-8 0v-13Z" stroke="#8a3324" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M22 5.5c-2.8-1.3-5.6-1.3-8 0v13c2.4-1.3 5.2-1.3 8 0v-13Z" stroke="#8a3324" stroke-width="1.4" stroke-linejoin="round"/>
-      </svg>
-      Word and Hope
-    </a>
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
     <nav class="primary" aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/#library">Articles</a>
-      <a href="https://www.wordandhope.com" target="_blank" rel="noopener noreferrer">Counseling</a>
-      <a href="/pastors-planner-2027/">Pastor&rsquo;s Planner</a>
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -820,7 +329,7 @@
             <p class="card-topic">Prayer &middot; The Holy Spirit</p>
             <h3>Should We Welcome the Holy Spirit? What the New Testament Actually Prays</h3>
             <p class="card-excerpt">The Spirit already lives in every believer, so the New Testament never welcomes him in. It does give us many prayers about him, and we can pray them today.</p>
-            <p class="card-verse">&#8220;strengthened with power through his Spirit in your inner being&#8221; &mdash; Ephesians 3:16-17</p>
+            <p class="card-verse">&#8220;strengthened with power through his Spirit in your inner being&#8221; <cite>Ephesians 3:16-17</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -836,7 +345,7 @@
             <p class="card-topic">Marriage &middot; Love and Respect</p>
             <h3>Love, Respect, and Being Alone: A Biblical Answer to a Bad Question</h3>
             <p class="card-excerpt">The slogan that men need respect and women need love rests on a survey that never asked women. Scripture gives both spouses one calling, rooted in Christ.</p>
-            <p class="card-verse">&#8220;let each one of you love his wife as himself, and let the wife see that she respects her husband.&#8221; &mdash; Ephesians 5:33</p>
+            <p class="card-verse">&#8220;let each one of you love his wife as himself, and let the wife see that she respects her husband.&#8221; <cite>Ephesians 5:33</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -852,7 +361,7 @@
             <p class="card-topic">For the Sake of Your Prayers &middot; Part 1 of 5</p>
             <h3>The End Is Near. Now What? 1 Peter 4:7</h3>
             <p class="card-excerpt">The end of all things is at hand. We can numb our minds to it, or we can wake up and pray.</p>
-            <p class="card-verse">&#8220;The end of all things is at hand; therefore be self-controlled and sober-minded for the sake of your prayers.&#8221; &mdash; 1 Peter 4:7</p>
+            <p class="card-verse">&#8220;The end of all things is at hand; therefore be self-controlled and sober-minded for the sake of your prayers.&#8221; <cite>1 Peter 4:7</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -868,7 +377,7 @@
             <p class="card-topic">For the Sake of Your Prayers &middot; Part 2 of 5</p>
             <h3>Be Sober for the Sake of Your Prayers: 1 Peter 4:7</h3>
             <p class="card-excerpt">Sobriety is not the companion to prayer. It is the precondition of prayer.</p>
-            <p class="card-verse">&#8220;Be self-controlled and sober-minded for the sake of your prayers.&#8221; &mdash; 1 Peter 4:7</p>
+            <p class="card-verse">&#8220;Be self-controlled and sober-minded for the sake of your prayers.&#8221; <cite>1 Peter 4:7</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -884,7 +393,7 @@
             <p class="card-topic">For the Sake of Your Prayers &middot; Part 3 of 5</p>
             <h3>Can Your Prayers Be Hindered? 1 Peter 3:7–12</h3>
             <p class="card-excerpt">The way we live affects our prayers, and Peter is not the only one who says so.</p>
-            <p class="card-verse">&#8220;The eyes of the Lord are on the righteous, and his ears are open to their prayer.&#8221; &mdash; 1 Peter 3:12</p>
+            <p class="card-verse">&#8220;The eyes of the Lord are on the righteous, and his ears are open to their prayer.&#8221; <cite>1 Peter 3:12</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -900,7 +409,7 @@
             <p class="card-topic">For the Sake of Your Prayers &middot; Part 4 of 5</p>
             <h3>The Divided Heart: Revelation 3 and James 1</h3>
             <p class="card-excerpt">The one who is coming knows your works, and he knocks because he loves you.</p>
-            <p class="card-verse">&#8220;Draw near to God, and he will draw near to you.&#8221; &mdash; James 4:8</p>
+            <p class="card-verse">&#8220;Draw near to God, and he will draw near to you.&#8221; <cite>James 4:8</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -916,7 +425,7 @@
             <p class="card-topic">For the Sake of Your Prayers &middot; Part 5 of 5</p>
             <h3>When Prayer Is Hindered: Gospel Hope from 1 Peter</h3>
             <p class="card-excerpt">We come to God on the strength of a crucified Savior. Four questions and a prayer.</p>
-            <p class="card-verse">&#8220;Unite my heart to fear your name.&#8221; &mdash; Psalm 86:11</p>
+            <p class="card-verse">&#8220;Unite my heart to fear your name.&#8221; <cite>Psalm 86:11</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -932,7 +441,7 @@
             <p class="card-topic">Psalms &middot; Envy, Comparison, and Contentment</p>
             <h3>Why Do the Wicked Have It So Easy? Psalm 73 and the Portion That Outlasts Envy</h3>
             <p class="card-excerpt">When envy makes you doubt that God is good, Psalm 73 points past better circumstances to God himself, the portion that outlasts everything you have ever envied.</p>
-            <p class="card-verse">&#8220;Whom have I in heaven but you? And there is nothing on earth that I desire besides you.&#8221; &mdash; Psalm 73:25</p>
+            <p class="card-verse">&#8220;Whom have I in heaven but you? And there is nothing on earth that I desire besides you.&#8221; <cite>Psalm 73:25</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -962,7 +471,7 @@
             <p class="card-topic">Psalms · Worship and Thanksgiving</p>
             <h3>Does God Need Your Worship?</h3>
             <p class="card-excerpt">Psalm 50 exposes worship offered as payment and words of faith without obedience. God calls his people to thanksgiving, repentance, and the salvation he gives.</p>
-            <p class="card-verse">&#8220;The Mighty One, God the LORD, speaks and summons the earth from the rising of the sun to its setting. Out of Zion, the perfection of beauty, God shines forth. Our God comes; he doe&#8221; &mdash; Psalm 50:1–23 (ESV)</p>
+            <p class="card-verse">&#8220;The Mighty One, God the LORD, speaks and summons the earth from the rising of the sun to its setting. Out of Zion, the perfection of beauty, God shines forth. Our God comes; he doe&#8221; <cite>Psalm 50:1–23 (ESV)</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -978,7 +487,7 @@
             <p class="card-topic">Joel</p>
             <h3>Joel 1: When You Can&#x27;t Fix What&#x27;s Broken Between You and God</h3>
             <p class="card-excerpt">You could read Joel 1 as a bad harvest report. The real loss is the shut table in the temple, the grain and drink offering that kept communion with God open. Israel cannot reopen it, and the chapter points forward to the one who can.</p>
-            <p class="card-verse">&#8220;The grain offering and the drink offering are cut off from the house of the LORD. The priests mourn, the ministers of the LORD.&#8221; &mdash; Joel 1:9</p>
+            <p class="card-verse">&#8220;The grain offering and the drink offering are cut off from the house of the LORD. The priests mourn, the ministers of the LORD.&#8221; <cite>Joel 1:9</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -994,7 +503,7 @@
             <p class="card-topic">Malachi</p>
             <h3>Why God Calls Divorce &quot;Covering Your Garment with Violence&quot;</h3>
             <p class="card-excerpt">Malachi 2:10-16 names faithlessness between neighbors, intermarriage with pagan gods, and divorce as the same sin. Here&#x27;s how a marriage metaphor ties all three together, and what it asks of you.</p>
-            <p class="card-verse">&#8220;For the man who does not love his wife but divorces her, says the LORD, the God of Israel, covers his garment with violence, says the LORD of hosts.&#8221; &mdash; Malachi 2:16</p>
+            <p class="card-verse">&#8220;For the man who does not love his wife but divorces her, says the LORD, the God of Israel, covers his garment with violence, says the LORD of hosts.&#8221; <cite>Malachi 2:16</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1010,7 +519,7 @@
             <p class="card-topic">Malachi</p>
             <h3>Why Pastors Get Judged Harder Than Everyone Else</h3>
             <p class="card-excerpt">Malachi 2 catches God cursing the very priests who were supposed to represent him. The reason he comes down so hard on them is the same reason your pastor is held to a standard you aren&#x27;t.</p>
-            <p class="card-verse">&#8220;And now, O priests, this command is for you. If you will not listen, if you will not take it to heart to give honor to my name, says the LORD of hosts, then I will send the curse upon you and I will curse your blessings.&#8221; &mdash; Malachi 2:1-2</p>
+            <p class="card-verse">&#8220;And now, O priests, this command is for you. If you will not listen, if you will not take it to heart to give honor to my name, says the LORD of hosts, then I will send the curse upon you and I will curse your blessings.&#8221; <cite>Malachi 2:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1026,7 +535,7 @@
             <p class="card-topic">Psalms</p>
             <h3>You&#x27;re Not a Tenant of God. You&#x27;re His Child.</h3>
             <p class="card-excerpt">Psalm 147:12-20 moves from a God who provides for every creature to a God who claims a people as his own. Here&#x27;s the difference, and why it now includes you.</p>
-            <p class="card-verse">&#8220;He has not dealt thus with any other nation.&#8221; &mdash; Psalm 147:20</p>
+            <p class="card-verse">&#8220;He has not dealt thus with any other nation.&#8221; <cite>Psalm 147:20</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1042,7 +551,7 @@
             <p class="card-topic">Malachi</p>
             <h3>Would You Give the President Your Sickest Cow? Malachi&#x27;s Question for Your Worship</h3>
             <p class="card-excerpt">Malachi 1:6-14 catches Israel&#x27;s priests handing God their blind, lame, and diseased animals while keeping the healthy ones for themselves. God&#x27;s response is a comparison you won&#x27;t forget.</p>
-            <p class="card-verse">&#8220;A son honors his father, and a servant his master. If then I am a father, where is my honor? And if I am a master, where is my fear? says the LORD of hosts to you, O priests, who despise my name. You say, &#x27;How have we despised your name?&#x27; By offering polluted food upon my altar.&#8221; &mdash; Malachi 1:6-7</p>
+            <p class="card-verse">&#8220;A son honors his father, and a servant his master. If then I am a father, where is my honor? And if I am a master, where is my fear? says the LORD of hosts to you, O priests, who despise my name. You say, &#x27;How have we despised your name?&#x27; By offering polluted food upon my altar.&#8221; <cite>Malachi 1:6-7</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1058,7 +567,7 @@
             <p class="card-topic">Psalms</p>
             <h3>The God Who Counts Every Star Also Heals Every Broken Heart</h3>
             <p class="card-excerpt">Psalm 147 puts God&#x27;s cosmic power and his tenderness toward the brokenhearted in the same breath. Here&#x27;s why one is the reason you can trust the other.</p>
-            <p class="card-verse">&#8220;He determines the number of the stars; he gives to all of them their names.&#8221; &mdash; Psalm 147:4</p>
+            <p class="card-verse">&#8220;He determines the number of the stars; he gives to all of them their names.&#8221; <cite>Psalm 147:4</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1074,7 +583,7 @@
             <p class="card-topic">Knowing Christ</p>
             <h3>Did the Prophets Know They Were Writing About Jesus?</h3>
             <p class="card-excerpt">Matthew quotes Hosea 11:1, &quot;Out of Egypt I called my son,&quot; and applies it to the child Jesus, a verse that was originally about Israel&#x27;s past, not a future messiah. Either Matthew is stretching the text, or something is actually there.</p>
-            <p class="card-verse">&#8220;When Israel was a child, I loved him, and out of Egypt I called my son.&#8221; &mdash; Hosea 11:1</p>
+            <p class="card-verse">&#8220;When Israel was a child, I loved him, and out of Egypt I called my son.&#8221; <cite>Hosea 11:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1090,7 +599,7 @@
             <p class="card-topic">Malachi</p>
             <h3>Why Did God Say He Hated Esau? What Malachi 1 Actually Means</h3>
             <p class="card-excerpt">Malachi 1 opens with God saying &quot;I have loved you&quot; and Israel demanding proof. The Jacob and Esau line that follows isn&#x27;t about two brothers. It&#x27;s about what covenant love costs, and who it was always for.</p>
-            <p class="card-verse">&#8220;A pronouncement: the word of the Lord to Israel through Malachi. &quot;I have loved you,&quot; says the Lord. But you ask, &quot;How have you loved us?&quot;&#8221; &mdash; Malachi 1:1-2</p>
+            <p class="card-verse">&#8220;A pronouncement: the word of the Lord to Israel through Malachi. &quot;I have loved you,&quot; says the Lord. But you ask, &quot;How have you loved us?&quot;&#8221; <cite>Malachi 1:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1106,7 +615,7 @@
             <p class="card-topic">Idols &amp; God&#x27;s Glory</p>
             <h3>What Is Your Baal? Psalm 29 on Idols and God&#x27;s Glory</h3>
             <p class="card-excerpt">Psalm 29 takes every claim the ancient world gave to a storm god and hands it back to the true one. It leaves us asking: what have we been crediting to our own idols?</p>
-            <p class="card-verse">&#8220;Ascribe to the Lord, O heavenly beings, ascribe to the Lord glory and strength. Ascribe to the Lord the glory due his name. Worship the Lord in the splendor of holiness.&#8221; &mdash; Psalm 29:1-2</p>
+            <p class="card-verse">&#8220;Ascribe to the Lord, O heavenly beings, ascribe to the Lord glory and strength. Ascribe to the Lord the glory due his name. Worship the Lord in the splendor of holiness.&#8221; <cite>Psalm 29:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1122,7 +631,7 @@
             <p class="card-topic">Anxiety &amp; Peace</p>
             <h3>Congratulations, You&#x27;re Very Good at Being Miserable</h3>
             <p class="card-excerpt">A tongue-in-cheek look at the habits that quietly keep Christians anxious, isolated, and stuck, sharp, honest, and pointed toward real hope.</p>
-            <p class="card-verse">&#8220;Come to me, all who labor and are heavy laden, and I will give you rest.&#8221; &mdash; Matthew 11:28</p>
+            <p class="card-verse">&#8220;Come to me, all who labor and are heavy laden, and I will give you rest.&#8221; <cite>Matthew 11:28</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1138,7 +647,7 @@
             <p class="card-topic">Confession &amp; Repentance</p>
             <h3>The Conversation You Keep Rehearsing</h3>
             <p class="card-excerpt">You know you need to have the conversation. Here&#x27;s why Christians stall anyway, and what Jesus actually calls us to do about it.</p>
-            <p class="card-verse">&#8220;If your brother sins against you, go and tell him his fault, between you and him alone. If he listens to you, you have gained your brother.&#8221; &mdash; Matthew 18:15</p>
+            <p class="card-verse">&#8220;If your brother sins against you, go and tell him his fault, between you and him alone. If he listens to you, you have gained your brother.&#8221; <cite>Matthew 18:15</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1154,7 +663,7 @@
             <p class="card-topic">Mortality &amp; Eternity</p>
             <h3>Teach Us to Number Our Days: Moses&#x27;s Prayer in Psalm 90</h3>
             <p class="card-excerpt">Moses prays from the gap between God&#x27;s eternity and our few, hard years, asking not for information about death, but for a different heart altogether.</p>
-            <p class="card-verse">&#8220;Lord, you have been our dwelling place in all generations. Before the mountains were brought forth, or ever you had formed the earth and the world, from everlasting to everlasting, you are God.&#8221; &mdash; Psalm 90:1-2</p>
+            <p class="card-verse">&#8220;Lord, you have been our dwelling place in all generations. Before the mountains were brought forth, or ever you had formed the earth and the world, from everlasting to everlasting, you are God.&#8221; <cite>Psalm 90:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1170,7 +679,7 @@
             <p class="card-topic">Waiting on God</p>
             <h3>Psalm 23 Doesn&#x27;t Promise an Easy Life. It Promises a Shepherd.</h3>
             <p class="card-excerpt">Psalm 23 doesn&#x27;t promise an easy life. It promises something better: a shepherd who is with you in the green pastures and in the darkest valley alike.</p>
-            <p class="card-verse">&#8220;The Lord is my shepherd; I shall not want.&#8221; &mdash; Psalm 23:1</p>
+            <p class="card-verse">&#8220;The Lord is my shepherd; I shall not want.&#8221; <cite>Psalm 23:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1186,7 +695,7 @@
             <p class="card-topic">Confession &amp; Repentance</p>
             <h3>Two Hearts, Side by Side: Psalm 36 on Deceit and Steadfast Love</h3>
             <p class="card-excerpt">Psalm 36 shows two pictures side by side: the deceitful darkness of the human heart, and a love from God so vast it fills the heavens. We&#x27;re asked which one we&#x27;ll live by.</p>
-            <p class="card-verse">&#8220;Transgression speaks to the wicked deep in his heart; there is no fear of God before his eyes. For he flatters himself in his own eyes that his iniquity cannot be found out and hated.&#8221; &mdash; Psalm 36:1-2</p>
+            <p class="card-verse">&#8220;Transgression speaks to the wicked deep in his heart; there is no fear of God before his eyes. For he flatters himself in his own eyes that his iniquity cannot be found out and hated.&#8221; <cite>Psalm 36:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1202,7 +711,7 @@
             <p class="card-topic">Walking by Faith</p>
             <h3>Two Witnesses, One Verdict: Psalm 19 on Creation and Scripture</h3>
             <p class="card-excerpt">Creation and Scripture are two witnesses telling the same story, and both leave us needing more than admiration. They leave us needing a Redeemer.</p>
-            <p class="card-verse">&#8220;The heavens declare the glory of God, and the sky above proclaims his handiwork. Day to day pours out speech, and night to night reveals knowledge.&#8221; &mdash; Psalm 19:1-2</p>
+            <p class="card-verse">&#8220;The heavens declare the glory of God, and the sky above proclaims his handiwork. Day to day pours out speech, and night to night reveals knowledge.&#8221; <cite>Psalm 19:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1218,7 +727,7 @@
             <p class="card-topic">Praying the Psalms</p>
             <h3>How Long, O Lord? What Psalm 13 Teaches About Waiting on God</h3>
             <p class="card-excerpt">Psalm 13 is built to slow you down. Its structure hides the point until the very end, and the point is how a believer responds to God in the middle of unresolved pain.</p>
-            <p class="card-verse">&#8220;How long, O Lord? Will you forget me forever? How long will you hide your face from me?&#8221; &mdash; Psalm 13:1</p>
+            <p class="card-verse">&#8220;How long, O Lord? Will you forget me forever? How long will you hide your face from me?&#8221; <cite>Psalm 13:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1234,7 +743,7 @@
             <p class="card-topic">The Parables of Jesus</p>
             <h3>The Rich Fool&#x27;s Real Sin: Luke 12 on Owning vs. Stewarding</h3>
             <p class="card-excerpt">The rich fool wasn&#x27;t condemned for his wealth, but for believing it was his own. Everything we have belongs to God; the only question is whether we live like owners or stewards.</p>
-            <p class="card-verse">&#8220;The land of a rich man produced plentifully, and he thought to himself, &#x27;What shall I do, for I have nowhere to store my crops?&#x27;&#8221; &mdash; Luke 12:16-17</p>
+            <p class="card-verse">&#8220;The land of a rich man produced plentifully, and he thought to himself, &#x27;What shall I do, for I have nowhere to store my crops?&#x27;&#8221; <cite>Luke 12:16-17</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1250,7 +759,7 @@
             <p class="card-topic">Praying the Psalms</p>
             <h3>Better Than Life: Praying Psalm 63 in a Spiritual Wilderness</h3>
             <p class="card-excerpt">Written in the wilderness, Psalm 63 shows us how to pray when God feels distant, moving from thirst, to remembrance, to the settled confession that he is better than life itself.</p>
-            <p class="card-verse">&#8220;O God, you are my God; earnestly I seek you; my soul thirsts for you.&#8221; &mdash; Psalm 63:1</p>
+            <p class="card-verse">&#8220;O God, you are my God; earnestly I seek you; my soul thirsts for you.&#8221; <cite>Psalm 63:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1266,7 +775,7 @@
             <p class="card-topic">Knowing Christ</p>
             <h3>Psalm 119:9-16 Isn&#x27;t About You. It&#x27;s About Christ.</h3>
             <p class="card-excerpt">Psalm 119 isn&#x27;t first a portrait of you. It&#x27;s a portrait of Christ, who kept his way perfectly pure. Only because of that can this psalm become our prayer too.</p>
-            <p class="card-verse">&#8220;How can a young man keep his way pure? By guarding it according to your word.&#8221; &mdash; Psalm 119:9</p>
+            <p class="card-verse">&#8220;How can a young man keep his way pure? By guarding it according to your word.&#8221; <cite>Psalm 119:9</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1282,7 +791,7 @@
             <p class="card-topic">Praying the Psalms</p>
             <h3>The Most Shocking Prayer in the Bible: Psalm 137</h3>
             <p class="card-excerpt">Psalm 137 ends with one of Scripture&#x27;s most shocking prayers. It&#x27;s meant to be a comfort, teaching us to bring our grief over injustice to God rather than take it into our own hands.</p>
-            <p class="card-verse">&#8220;O daughter of Babylon, doomed to be destroyed, blessed shall he be who repays you with what you have done to us. Blessed shall he be who takes your little ones and dashes them against the rock.&#8221; &mdash; Psalm 137:8-9</p>
+            <p class="card-verse">&#8220;O daughter of Babylon, doomed to be destroyed, blessed shall he be who repays you with what you have done to us. Blessed shall he be who takes your little ones and dashes them against the rock.&#8221; <cite>Psalm 137:8-9</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1298,7 +807,7 @@
             <p class="card-topic">Praying the Psalms</p>
             <h3>Thankful for the Gifts, or the Giver? Psalm 107 on Giving Thanks</h3>
             <p class="card-excerpt">Psalm 107 traces one pattern four times over: crisis, crying out, rescue, and thanksgiving. It&#x27;s the rhythm of everyone God has redeemed, and it&#x27;s ours to pray.</p>
-            <p class="card-verse">&#8220;O give thanks to the Lord, for he is good, for his steadfast love endures forever. Let the redeemed of the Lord say so.&#8221; &mdash; Psalm 107:1-2</p>
+            <p class="card-verse">&#8220;O give thanks to the Lord, for he is good, for his steadfast love endures forever. Let the redeemed of the Lord say so.&#8221; <cite>Psalm 107:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1314,7 +823,7 @@
             <p class="card-topic">Praying the Psalms</p>
             <h3>Why Are You Cast Down, O My Soul? Praying Psalm 42-43</h3>
             <p class="card-excerpt">When your soul is cast down and God feels far away, these two psalms teach you how to pray honestly, preach truth to yourself, and anchor your hope in Christ.</p>
-            <p class="card-verse">&#8220;As a deer pants for flowing streams, so pants my soul for you, O God. My soul thirsts for God, for the living God. When shall I come and appear before my God?&#8221; &mdash; Psalm 42:1-2</p>
+            <p class="card-verse">&#8220;As a deer pants for flowing streams, so pants my soul for you, O God. My soul thirsts for God, for the living God. When shall I come and appear before my God?&#8221; <cite>Psalm 42:1-2</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1330,7 +839,7 @@
             <p class="card-topic">Confession &amp; Repentance</p>
             <h3>David Needed to Be Confronted First: Psalm 51 on Confession</h3>
             <p class="card-excerpt">David didn&#x27;t see the problem with his own behavior until Nathan the prophet confronted him. Psalm 51 and what it looks like to pray when we&#x27;ve fallen.</p>
-            <p class="card-verse">&#8220;Have mercy on me, O God, according to your steadfast love; according to your abundant mercy blot out my transgressions.&#8221; &mdash; Psalm 51:1</p>
+            <p class="card-verse">&#8220;Have mercy on me, O God, according to your steadfast love; according to your abundant mercy blot out my transgressions.&#8221; <cite>Psalm 51:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1346,7 +855,7 @@
             <p class="card-topic">Praying the Psalms</p>
             <h3>Two Ways to Pray a Psalm Back to God</h3>
             <p class="card-excerpt">If prayer is learning to speak with God, we should begin the same way Jesus began: with adoration, not requests. Psalm 145 and two simple ways to pray Scripture back to God.</p>
-            <p class="card-verse">&#8220;I will extol you, my God and King, and bless your name forever and ever... Great is the Lord, and greatly to be praised, and his greatness is unsearchable.&#8221; &mdash; Psalm 145:1, 3</p>
+            <p class="card-verse">&#8220;I will extol you, my God and King, and bless your name forever and ever... Great is the Lord, and greatly to be praised, and his greatness is unsearchable.&#8221; <cite>Psalm 145:1, 3</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1362,7 +871,7 @@
             <p class="card-topic">Joy in Suffering</p>
             <h3>Joy from a Jail Cell: Reading Philippians</h3>
             <p class="card-excerpt">Stepping back from the phrase-by-phrase study to hear Philippians the way its first readers did: as one letter, read straight through, from a man in chains who could not stop rejoicing.</p>
-            <p class="card-verse">&#8220;Rejoice in the Lord always; again I will say, rejoice.&#8221; &mdash; Philippians 4:4</p>
+            <p class="card-verse">&#8220;Rejoice in the Lord always; again I will say, rejoice.&#8221; <cite>Philippians 4:4</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1378,7 +887,7 @@
             <p class="card-topic">Contentment</p>
             <h3>Contentment Isn&#x27;t Self-Made: Philippians 4:10-23</h3>
             <p class="card-excerpt">Paul learned to be content whether in plenty or in need, and he tells us plainly where that strength came from. Philippians 4:10-23 on contentment, gospel partnership, and God&#x27;s promise to...</p>
-            <p class="card-verse">&#8220;I have learned, in whatever situation I am, to be content. I know how to be brought low, and I know how to abound. In any and every circumstance, I have learned the secret of facing plenty and hunger, abundance and need.&#8221; &mdash; Philippians 4:11-12</p>
+            <p class="card-verse">&#8220;I have learned, in whatever situation I am, to be content. I know how to be brought low, and I know how to abound. In any and every circumstance, I have learned the secret of facing plenty and hunger, abundance and need.&#8221; <cite>Philippians 4:11-12</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1394,7 +903,7 @@
             <p class="card-topic">Anxiety &amp; Peace</p>
             <h3>What You Feed Your Mind, You Become: Philippians 4:8-9</h3>
             <p class="card-excerpt">What fills your mind shapes your life, the same way food shapes your body. Philippians 4:8-9 and the eight &quot;whatevers&quot; that describe the mind of Christ.</p>
-            <p class="card-verse">&#8220;Finally, brothers, whatever is true, whatever is honorable, whatever is just, whatever is pure, whatever is lovely, whatever is commendable, if there is any excellence, if there is anything worthy of praise, think about these things.&#8221; &mdash; Philippians 4:8</p>
+            <p class="card-verse">&#8220;Finally, brothers, whatever is true, whatever is honorable, whatever is just, whatever is pure, whatever is lovely, whatever is commendable, if there is any excellence, if there is anything worthy of praise, think about these things.&#8221; <cite>Philippians 4:8</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1410,7 +919,7 @@
             <p class="card-topic">Anxiety &amp; Peace</p>
             <h3>Anxiety Isn&#x27;t Removed, It&#x27;s Replaced: Philippians 4:6-7</h3>
             <p class="card-excerpt">Anxiety isn&#x27;t dealt with by force of will alone. It has to be replaced. Philippians 4:6-7 on prayer, supplication, thanksgiving, and the peace that surpasses understanding.</p>
-            <p class="card-verse">&#8220;Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.&#8221; &mdash; Philippians 4:6</p>
+            <p class="card-verse">&#8220;Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.&#8221; <cite>Philippians 4:6</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1426,7 +935,7 @@
             <p class="card-topic">Perseverance</p>
             <h3>Why Standing Firm in Philippians 4 Starts With &#x27;The Lord Is Near&#x27;</h3>
             <p class="card-excerpt">Unity, joy, gentleness, and hope don&#x27;t come from circumstances. Philippians 4:1-5 grounds all four in a single fact: the Lord is near.</p>
-            <p class="card-verse">&#8220;Therefore, my brothers, whom I love and long for, my joy and crown, stand firm thus in the Lord, my beloved.&#8221; &mdash; Philippians 4:1</p>
+            <p class="card-verse">&#8220;Therefore, my brothers, whom I love and long for, my joy and crown, stand firm thus in the Lord, my beloved.&#8221; <cite>Philippians 4:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1442,7 +951,7 @@
             <p class="card-topic">Perseverance</p>
             <h3>Who Are You Actually Imitating? Philippians 3:17-21</h3>
             <p class="card-excerpt">You are imitating someone right now, whether you&#x27;ve noticed it or not. Philippians 3:17-21 on godly examples, enemies of the cross, and the citizenship that shapes how we live.</p>
-            <p class="card-verse">&#8220;Brothers, join in imitating me, and keep your eyes on those who walk according to the example you have in us.&#8221; &mdash; Philippians 3:17</p>
+            <p class="card-verse">&#8220;Brothers, join in imitating me, and keep your eyes on those who walk according to the example you have in us.&#8221; <cite>Philippians 3:17</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1458,7 +967,7 @@
             <p class="card-topic">Perseverance</p>
             <h3>Not There Yet: Pressing On in Philippians 3:12-16</h3>
             <p class="card-excerpt">Paul, the apostle who wrote half the New Testament, flatly refuses to say he has arrived. Philippians 3:12-16 on why the Christian life is a race run to the very end.</p>
-            <p class="card-verse">&#8220;Not that I have already obtained this or am already perfect, but I press on to make it my own, because Christ Jesus has made me his own.&#8221; &mdash; Philippians 3:12</p>
+            <p class="card-verse">&#8220;Not that I have already obtained this or am already perfect, but I press on to make it my own, because Christ Jesus has made me his own.&#8221; <cite>Philippians 3:12</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1474,7 +983,7 @@
             <p class="card-topic">Knowing Christ</p>
             <h3>Everything Else Is Rubbish: Why Knowing Christ Outweighs Everything You&#x27;ve Built</h3>
             <p class="card-excerpt">Thirty years after his conversion, in a Roman prison, Paul still says the same thing he said on the Damascus road: everything else is rubbish compared to Christ.</p>
-            <p class="card-verse">&#8220;Indeed, I count everything as loss because of the surpassing worth of knowing Christ Jesus my Lord.&#8221; &mdash; Philippians 3:8</p>
+            <p class="card-verse">&#8220;Indeed, I count everything as loss because of the surpassing worth of knowing Christ Jesus my Lord.&#8221; <cite>Philippians 3:8</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1490,7 +999,7 @@
             <p class="card-topic">Knowing Christ</p>
             <h3>Paul&#x27;s Impressive Resume, and Why He Threw It Away</h3>
             <p class="card-excerpt">Paul had every credential a first-century Jew could want, and he moved every single one of them from the gain column to the loss column. What made him do the accounting that way?</p>
-            <p class="card-verse">&#8220;Finally, my brothers, rejoice in the Lord. To write the same things to you is no trouble to me and is safe for you.&#8221; &mdash; Philippians 3:1</p>
+            <p class="card-verse">&#8220;Finally, my brothers, rejoice in the Lord. To write the same things to you is no trouble to me and is safe for you.&#8221; <cite>Philippians 3:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1506,7 +1015,7 @@
             <p class="card-topic">Humility</p>
             <h3>Timothy, the Man Who Didn&#x27;t Look Out for Himself</h3>
             <p class="card-excerpt">Paul had just handed the Philippians an impossible standard: have the mind of Christ. Now he shows them a real, ordinary, imperfect man who is actually living it, and asks whether our lives...</p>
-            <p class="card-verse">&#8220;I hope in the Lord Jesus to send Timothy to you soon so that I too may be cheered by news of you.&#8221; &mdash; Philippians 2:19</p>
+            <p class="card-verse">&#8220;I hope in the Lord Jesus to send Timothy to you soon so that I too may be cheered by news of you.&#8221; <cite>Philippians 2:19</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1522,7 +1031,7 @@
             <p class="card-topic">Humility</p>
             <h3>He Didn&#x27;t Grasp for Glory: The Humility of Christ</h3>
             <p class="card-excerpt">An ancient hymn about a God who refused to grasp at His own glory, and was lifted higher than anyone in history because of it.</p>
-            <p class="card-verse">&#8220;He did not count equality with God a thing to be grasped.&#8221; &mdash; Philippians 2:6</p>
+            <p class="card-verse">&#8220;He did not count equality with God a thing to be grasped.&#8221; <cite>Philippians 2:6</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1538,7 +1047,7 @@
             <p class="card-topic">Identity in Christ</p>
             <h3>What Philippians 1:1-2 Packs Into a Greeting</h3>
             <p class="card-excerpt">It&#x27;s easy to read past a letter&#x27;s opening greeting. Paul packs four load-bearing truths about identity and the church into just two verses.</p>
-            <p class="card-verse">&#8220;Paul and Timothy, servants of Christ Jesus, to all the saints in Christ Jesus who are at Philippi.&#8221; &mdash; Philippians 1:1</p>
+            <p class="card-verse">&#8220;Paul and Timothy, servants of Christ Jesus, to all the saints in Christ Jesus who are at Philippi.&#8221; <cite>Philippians 1:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1554,7 +1063,7 @@
             <p class="card-topic">Saul &amp; Obedience</p>
             <h3>Which Saul Are You? 1 Samuel 26 on Mercy and Repeated Sin</h3>
             <p class="card-excerpt">David spares Saul&#x27;s life for the second time. Saul says &quot;I have sinned&quot; for at least the third time. Same words, same tears, and it still leads nowhere.</p>
-            <p class="card-verse">&#8220;Do not destroy him, for who can put out his hand against the Lord&#x27;s anointed?&#8221; &mdash; 1 Samuel 26:9</p>
+            <p class="card-verse">&#8220;Do not destroy him, for who can put out his hand against the Lord&#x27;s anointed?&#8221; <cite>1 Samuel 26:9</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1570,7 +1079,7 @@
             <p class="card-topic">David &amp; Rejection</p>
             <h3>When Those You Saved Turn on You (1 Samuel 23)</h3>
             <p class="card-excerpt">David saves an entire city from ruin. The moment danger turns his way, that same city is ready to hand him over. A hard story about what it costs to do good.</p>
-            <p class="card-verse">&#8220;And David and his men went to Keilah and fought with the Philistines.&#8221; &mdash; 1 Samuel 23:5</p>
+            <p class="card-verse">&#8220;And David and his men went to Keilah and fought with the Philistines.&#8221; <cite>1 Samuel 23:5</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1586,7 +1095,7 @@
             <p class="card-topic">Saul &amp; Obedience</p>
             <h3>Saul&#x27;s Lesson: Partial Obedience Is Disobedience</h3>
             <p class="card-excerpt">King Saul comes back from battle certain he&#x27;s done well. He obeyed almost everything God commanded, and that &quot;almost&quot; cost him the kingdom.</p>
-            <p class="card-verse">&#8220;To obey is better than sacrifice.&#8221; &mdash; 1 Samuel 15:22</p>
+            <p class="card-verse">&#8220;To obey is better than sacrifice.&#8221; <cite>1 Samuel 15:22</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1602,7 +1111,7 @@
             <p class="card-topic">Walking by Faith</p>
             <h3>Psalm 1: The Blessed Man, the Wicked Man, and You</h3>
             <p class="card-excerpt">Psalm 1 describes a blessed man who never sins and a wicked man who perishes, with no third option offered. If that doesn&#x27;t sound like you yet, that&#x27;s not the end of the story.</p>
-            <p class="card-verse">&#8220;Blessed is the man who walks not in the counsel of the wicked.&#8221; &mdash; Psalm 1:1</p>
+            <p class="card-verse">&#8220;Blessed is the man who walks not in the counsel of the wicked.&#8221; <cite>Psalm 1:1</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1618,7 +1127,7 @@
             <p class="card-topic">The Parables of Jesus</p>
             <h3>One Seed, Four Soils: What the Parable of the Sower Reveals</h3>
             <p class="card-excerpt">Jesus told a story about a farmer, some seed, and four kinds of ground. It&#x27;s also one of the most searching questions he ever put to a crowd: when the word of God lands on you, what kind of soil are you?</p>
-            <p class="card-verse">&#8220;A sower went out to sow.&#8221; &mdash; Mark 4:3</p>
+            <p class="card-verse">&#8220;A sower went out to sow.&#8221; <cite>Mark 4:3</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1634,7 +1143,7 @@
             <p class="card-topic">The Ten Commandments</p>
             <h3>More Than Someone Else&#x27;s Marriage: The Seventh Commandment</h3>
             <p class="card-excerpt">Adultery has touched nearly every family in some way. Jesus says the seventh commandment was never just about the act itself. It starts in the heart, long before it reaches the hand.</p>
-            <p class="card-verse">&#8220;You have heard that it was said, ‘You shall not commit adultery.’&#8221; &mdash; Matthew 5:27</p>
+            <p class="card-verse">&#8220;You have heard that it was said, ‘You shall not commit adultery.’&#8221; <cite>Matthew 5:27</cite></p>
             <div class="card-meta">
               <span>Matthew Schaefer</span>
               <span class="card-readmore">Read article &rarr;</span>
@@ -1666,29 +1175,29 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h2>Word and Hope</h2>
-        <p class="foot-desc">Free biblical counseling and a growing library of Bible articles, written to be read slowly and lived out even more slowly.</p>
-        <p class="foot-contact">Questions? Email: <a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
       </div>
-      <div class="foot-col">
-        <h3>Library</h3>
-        <ul>
-          <li><a href="/#library">All articles</a></li>
-          <li><a href="/what-does-the-bible-say-about-the-parable-of-the-sower.html">The Parable of the Sower</a></li>
-        </ul>
+      <div>
+        <h3 class="foot-h">Topics</h3>
+        <ul class="foot-list"><li><a href="/topics/anxiety-and-waiting">Anxiety, Discouragement, and Waiting</a></li><li><a href="/topics/envy-and-contentment">Envy, Contentment, and Idols</a></li><li><a href="/topics/sin-and-repentance">Sin, Repentance, and Obedience</a></li><li><a href="/topics/prayer-and-worship">Prayer and Worship</a></li><li><a href="/topics/knowing-christ">Knowing Christ, Identity, and Pressing On</a></li><li><a href="/topics/marriage">Marriage</a></li><li><a href="/topics/pastors">For Pastors</a></li></ul>
       </div>
-      <div class="foot-col">
-        <h3>Word and Hope</h3>
-        <ul>
-          <li><a href="https://www.wordandhope.com" target="_blank" rel="noopener noreferrer">Biblical counseling</a></li>
-          <li><a href="mailto:matthew@wordandhope.com">Contact Matthew</a></li>
+      <div>
+        <h3 class="foot-h">More</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/printables">Free printables</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/counseling">Counseling</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>&copy; 2026 Word and Hope &middot; Matthew Schaefer, First Baptist Church of Wellston</span>
-      <span>Scripture quotations from the ESV&reg;</span>
-    </div>
+    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
   </div>
 </footer>
 

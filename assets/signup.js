@@ -1,6 +1,8 @@
 (function(){
   var DEFAULT_ENDPOINT='https://assets.mailerlite.com/jsonp/2843084/forms/205810899063145954/subscribe';
   document.querySelectorAll('.wh-signup form').forEach(function(f){
+    if(f.getAttribute('data-wh-bound')){return;}
+    f.setAttribute('data-wh-bound','1');
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var ENDPOINT=(f.closest('.wh-signup')||{}).getAttribute&&f.closest('.wh-signup').getAttribute('data-endpoint')||DEFAULT_ENDPOINT;

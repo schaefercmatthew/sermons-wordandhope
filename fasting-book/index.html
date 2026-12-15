@@ -16,45 +16,46 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css">
-<link rel="stylesheet" href="/assets/hub.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css?v=wb1">
+<link rel="stylesheet" href="/assets/hub.css?v=wb1">
 <style>
-.book-hero{text-align:center}
-.book-hero .deck{margin-left:auto;margin-right:auto;max-width:56ch}
-.book-cover{width:220px;height:auto;margin:8px auto 32px;border-radius:3px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
-.book-body{padding-top:48px}
-.book-body h2{margin:44px 0 18px}
-.book-body section:first-of-type h2{margin-top:0}
-.book-cta{text-align:center;margin:48px 0 20px}
-.book-note{text-align:center}
-.book-body .book-cta,.book-body .book-note{max-width:none}
+.book-hero{padding:clamp(48px,7vw,80px) 0}
+.book-hero .wrap{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center}
+.book-hero .book-media{flex:0 1 260px;min-width:0;margin:0 auto}
+.book-hero .book-cover{width:100%;max-width:260px;height:auto;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.book-hero .book-text{flex:1 1 420px;min-width:0}
+.book-hero h1{font-size:clamp(2.2rem,5vw,3.6rem);color:var(--on-dark)}
+.book-hero .deck{color:var(--on-dark-soft)}
+.book-body{padding-top:clamp(48px,7vw,72px);padding-bottom:clamp(56px,8vw,88px)}
+.book-cta{margin:48px 0 16px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Overlooked Spiritual Discipline: Fasting", "url": "https://www.wordandhope.com/fasting-book/", "isPartOf": {"@type": "WebSite", "name": "Word and Hope", "url": "https://www.wordandhope.com"}}</script>
 </head>
 <body>
 <header class="site">
   <div class="wrap site-head-row">
-    <a class="brand" href="/" aria-label="Word and Hope home">
-      <img src="/assets/logo-dark.png" alt="Word and Hope" width="778" height="476">
-    </a>
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
     <nav class="primary" aria-label="Primary">
-      <a href="/topics/anxiety-and-waiting">Topics</a>
-      <a href="/library">All Articles</a>
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/printables">Printables</a>
       <a href="/topics/pastors">For Pastors</a>
       <a href="/counseling">Counseling</a>
-      <a href="/contact" class="nav-cta">Contact</a>
+      <a href="/contact">Contact</a>
     </nav>
   </div>
 </header>
 <main>
-<section class="topic-banner book-hero">
-  <div class="narrow topic-head">
-    <p class="kicker">A primer on a neglected discipline</p>
-    <img class="book-cover" src="https://m.media-amazon.com/images/P/B09KNCWZH7.01._SCLZZZZZZZ_.jpg" alt="Cover of The Overlooked Spiritual Discipline: Fasting">
-    <h1>The Overlooked Spiritual Discipline: Fasting</h1>
-    <p class="deck">Jesus said "when you fast," not "if." This short introduction is for Christians who have never been taught what Scripture says about going without food to seek God.</p>
-    <p><a class="btn" href="https://link.amazon/B0apbS2l6" rel="sponsored noopener">Get the book on Amazon</a></p>
+<section class="book-hero band-forest">
+  <div class="wrap">
+    <div class="book-media"><img class="book-cover" src="https://m.media-amazon.com/images/P/B09KNCWZH7.01._SCLZZZZZZZ_.jpg" alt="Cover of The Overlooked Spiritual Discipline: Fasting"></div>
+    <div class="book-text">
+      <p class="kicker">A primer on a neglected discipline</p>
+      <h1>The Overlooked Spiritual Discipline: Fasting</h1>
+      <p class="deck">Jesus said "when you fast," not "if." This short introduction is for Christians who have never been taught what Scripture says about going without food to seek God.</p>
+      <p class="hero-actions"><a class="btn" href="https://link.amazon/B0apbS2l6" rel="sponsored noopener">Get the book on Amazon</a></p>
+    </div>
   </div>
 </section>
 <div class="narrow prose book-body">
@@ -93,8 +94,8 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="foot-logo" src="/assets/logo-dark.png" alt="Word and Hope" width="778" height="476">
-        <p class="foot-desc">Bible-based articles and resources from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
         <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
       </div>
       <div>
@@ -105,7 +106,9 @@
         <h3 class="foot-h">More</h3>
         <ul class="foot-list">
           <li><a href="/library">All articles</a></li>
+          <li><a href="/printables">Free printables</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
           <li><a href="/privacy">Privacy policy</a></li>
@@ -113,7 +116,7 @@
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Matthew Schaefer</span></div>
+    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
   </div>
 </footer>
 </body>

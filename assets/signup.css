@@ -1,14 +1,22 @@
-.wh-signup{background:#faf5ec;border-top:4px solid #d9a02b;border-bottom:1px solid #e3d9c6;padding:44px 20px;text-align:center;font-family:'PT Serif',Georgia,serif;color:#14212b}
-.wh-signup .wh-in{max-width:620px;margin:0 auto}
-.wh-signup .wh-kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#b57e10;margin:0 0 8px}
-.wh-signup h2{font-family:'Marcellus',Georgia,serif;font-weight:400;color:#1d5f86;font-size:clamp(1.6rem,3.5vw,2.1rem);line-height:1.2;margin:0 0 12px}
-.wh-signup p{margin:0 0 18px;line-height:1.6}
-.wh-signup form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.wh-signup input[type=email]{flex:1 1 260px;min-width:0;padding:13px 14px;font:inherit;border:1px solid #9fb0bb;border-radius:4px;background:#fff;color:#14212b}
-.wh-signup input[type=email]:focus{outline:2px solid #1d5f86;outline-offset:1px}
-.wh-signup button{padding:13px 26px;font:inherit;background:#1d5f86;color:#fff;border:0;border-radius:4px;cursor:pointer}
-.wh-signup button:hover{background:#14212b}
-.wh-signup button[disabled]{opacity:.6;cursor:wait}
-.wh-signup .wh-fine{font-size:.85rem;color:#5a6a76;margin:12px 0 0}
-.wh-signup .wh-msg{margin:14px 0 0;font-weight:bold;min-height:1.2em}
-.wh-signup .wh-msg.ok{color:#1d5f86}.wh-signup .wh-msg.err{color:#a33}
+/* Free printable signup band (MailerLite). Clay band, words left, form right. */
+.wh-signup{background:#a8532f;color:#f7f1e6;padding:clamp(52px,7vw,72px) clamp(20px,4vw,40px);font-family:'Newsreader',Georgia,serif;clear:both}
+.wh-signup .wh-in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center}
+.wh-signup .wh-copy{flex:1.2 1 340px;min-width:0}
+.wh-signup .wh-act{flex:1 1 300px;min-width:0}
+.wh-signup .wh-kicker{font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#f7f1e6;margin:0 0 14px}
+.wh-signup h2{font-family:'Newsreader',Georgia,serif;font-weight:500;color:#f7f1e6;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px}
+.wh-signup p{margin:0;font-size:1.1rem;line-height:1.55}
+.wh-signup form{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.wh-signup input[type=email]{flex:1 1 220px;min-width:0;margin:0;padding:16px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;border:0;border-radius:0;background:#f7f1e6;color:#1c2b27}
+.wh-signup input[type=email]:focus{outline:2px solid #1c2b27;outline-offset:2px}
+.wh-signup button{flex:0 0 auto;padding:16px 24px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:15px;background:#1c2b27;color:#f7f1e6;border:0;border-radius:0;cursor:pointer}
+.wh-signup button:hover{background:#12241f}
+.wh-signup button[disabled]{opacity:.65;cursor:wait}
+.wh-signup .wh-fine{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13.5px;color:#f3e2d6;margin:12px 0 0}
+.wh-signup .wh-msg{margin:12px 0 0;font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:15px;min-height:1.2em}
+.wh-signup .wh-msg.ok,.wh-signup .wh-msg.err{color:#fff}
+.wh-signup .wh-also{margin-top:16px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px}
+.wh-signup .wh-also a{color:#f7f1e6}
+@media (max-width:520px){.wh-signup button{width:100%}}
+/* Inside an article column, keep the band to the reading width */
+article.body .wh-signup,.prose .wh-signup{margin:40px 0}
