@@ -36,7 +36,7 @@ vals = {
     "SERMONAUDIO_URL": meta["sermonaudio_url"],
     "CURRENT_YEAR": str(datetime.date.today().year),
 }
-out = tpl.replace("{{ARTICLE_BODY_HTML}}", body).replace("{{BOOKS_BLOCK}}", books_block(meta["books"] if meta.get("books") else books_for(meta["slug"], meta.get("tags", ""))))
+out = tpl.replace("{{ARTICLE_BODY_HTML}}", body).replace("{{BOOKS_BLOCK}}", books_block(meta["books"] if meta.get("books") else books_for(meta["slug"], ", ".join(meta["tags"]) if isinstance(meta.get("tags"), list) else meta.get("tags", ""))))
 for k, v in vals.items():
     out = out.replace("{{" + k + "}}", v)
 if not meta.get("sermonaudio_url"):
