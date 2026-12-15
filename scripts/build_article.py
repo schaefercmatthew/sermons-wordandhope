@@ -39,6 +39,9 @@ vals = {
 out = tpl.replace("{{ARTICLE_BODY_HTML}}", body).replace("{{BOOKS_BLOCK}}", books_block(meta["books"] if meta.get("books") else books_for(meta["slug"], meta.get("tags", ""))))
 for k, v in vals.items():
     out = out.replace("{{" + k + "}}", v)
+if not meta.get("sermonaudio_url"):
+    # Not drawn from a recorded sermon: drop the "Rather Listen?" box instead of showing an empty one.
+    out = __import__("re").sub(r'\n\s*<hr class="rule">\s*<section>\s*<h2>Rather Listen\?</h2>.*?</section>', "", out, count=1, flags=__import__("re").S)
 left = [x for x in __import__("re").findall(r"\{\{[A-Z_]+\}\}", out)]
 if left:
     sys.exit(f"unfilled placeholders: {left}")

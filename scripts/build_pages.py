@@ -14,7 +14,7 @@ SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
 # Workbook direction (Dec 2026): Newsreader + IBM Plex Sans. Bump CSS_V when the stylesheets change.
-CSS_V = "wb1"
+CSS_V = "wb2"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
 
 def load(p):

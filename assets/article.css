@@ -65,8 +65,9 @@ figure.inline-img figcaption{font-family:var(--sans);font-size:13.5px;color:var(
   background:var(--sage);color:var(--ink);
 }
 article.body .listen-box{margin:40px 0}
-.listen-box p{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
-.listen-box .meta{font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);margin-top:6px}
+.listen-box>div{flex:1 1 300px;min-width:0}
+.listen-box p,article.body .listen-box p{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
+.listen-box .meta,article.body .listen-box .meta{font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);margin-top:8px}
 .listen-box a,.listen-link{
   flex-shrink:1;max-width:100%;font-family:var(--sans);font-weight:600;font-size:14.5px;text-decoration:none;
   background:var(--forest);color:var(--on-dark)!important;padding:13px 20px;
