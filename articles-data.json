@@ -1,6 +1,20 @@
 {
   "articles": [
     {
+      "slug": "jesus-assumes-you-will-fast",
+      "title": "Jesus Assumes You Will Fast",
+      "scripture": "Matthew 6:16-18",
+      "date": "2026-12-15",
+      "date_display": "December 15, 2026",
+      "sermonaudio_url": "",
+      "topic": "Christian Living · Fasting",
+      "tags": "Christian Living",
+      "excerpt": "When Jesus taught about fasting, he did not ask whether his followers would do it. He told them how to do it well.",
+      "verse_quote": "And your Father who sees in secret will reward you.",
+      "verse_ref": "Matthew 6:18 (ESV)",
+      "image": "https://www.wordandhope.com/assets/heroes/jesus-assumes-you-will-fast-card.png"
+    },
+    {
       "slug": "should-we-welcome-the-holy-spirit",
       "title": "Should We Welcome the Holy Spirit? What the New Testament Actually Prays",
       "scripture": "Ephesians 3:16-17",

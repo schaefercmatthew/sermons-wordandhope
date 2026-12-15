@@ -19,7 +19,7 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.wordandhope.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -428,6 +428,12 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
   <url>
     <loc>https://www.wordandhope.com/should-we-welcome-the-holy-spirit.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/jesus-assumes-you-will-fast.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
