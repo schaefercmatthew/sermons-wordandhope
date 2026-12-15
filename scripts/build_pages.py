@@ -533,6 +533,107 @@ def build_marriage_checkin():
 '''
     write("pages/marriage-checkin.html", head("Weekly Marriage Check-In (Free Printable) | Word and Hope", "A free one-page Weekly Marriage Check-In for Christian couples: thankful, honest, and forward, with Scripture and a short prayer time.", "/marriage-checkin", ldjson("WebPage", "Weekly Marriage Check-In", "/marriage-checkin")) + HEADER + body + footer())
 
+
+# One landing page per printable, for Pinterest and other links that promise one sheet.
+# The marriage check-in already has its own page at /marriage-checkin.
+
+LANDING_PAGES = [
+    dict(path="anxiety-printable", topic="anxiety-and-waiting", printable="Anxiety and Philippians 4",
+        h1="Anxiety and Philippians 4: a free Bible study worksheet",
+        deck="A guided worksheet through Philippians 4:6-9 for anxious days. Five short steps, room to write, and about 20 minutes with your Bible open.",
+        preview="anxiety-and-philippians-4-preview.jpg", pages="One sheet, front and back.",
+        points=[("Name it", "what is weighing on you, and what you are trying to control about it"),
+                ("Lean in on thanksgiving", "turn vague worry into a specific ask, and complaints into thanks"),
+                ("Receive a peace that does not wait", "the peace that guards you before anything changes"),
+                ("Feed your mind what is true", "Philippians 4:8 as a filter for your thoughts"),
+                ("Practice it", "one thing to put into practice this week")],
+        signup=lambda: signup_block(also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')),
+    dict(path="psalm-51-printable", topic="sin-and-repentance",
+        h1="Psalm 51 prayer of repentance: a free guided page for confession",
+        deck="Coming Back to God walks you through Psalm 51, the prayer David wrote after Nathan confronted him. One page to work through alone, slowly and honestly.",
+        pages="One page.",
+        points=[("Ask for mercy", "Psalm 51:1-2, starting with who God is"),
+                ("Name it plainly", "Psalm 51:3-4, writing what you did with no excuse attached"),
+                ("Ask to be washed", "Psalm 51:7, a short prayer of thanks that Christ has paid for it"),
+                ("Ask for a new heart", "Psalm 51:10-12, and one step of obedience this week"),
+                ("Make it right", "James 5:16, anyone you need to ask for forgiveness")]),
+    dict(path="praying-the-psalms-printable", topic="prayer-and-worship",
+        h1="How to pray the Psalms: a free 7-day prayer guide",
+        deck="Praying the Psalms for a Week gives you one psalm for each day and two simple ways to pray it back to God. A few minutes a day, with a line to write what you prayed.",
+        pages="One page.",
+        points=[("Two ways to pray", "as it is written, or in your own words"),
+                ("Sunday to Wednesday", "Psalm 145 adoration, Psalm 51 confession, Psalm 107 thanksgiving, Psalm 23 trust"),
+                ("Thursday to Saturday", "Psalm 42 when you are downcast, Psalm 63 longing for God, Psalm 90 numbering our days"),
+                ("Each day", "a short prompt and a line to write down what you prayed")]),
+    dict(path="psalm-73-printable", topic="envy-and-contentment",
+        h1="Psalm 73 Bible study on envy and contentment",
+        deck="My Portion is a free guided page through Psalm 73, from envying people who seem to have it easy to seeing that God himself is your portion.",
+        pages="One page.",
+        points=[("Say what you see", "Psalm 73:2-3, whose life you have been measuring yours against"),
+                ("Name the expectation", "Psalm 73:13, what you thought following God would get you"),
+                ("Go into the sanctuary", "Psalm 73:16-17, bringing it to God first"),
+                ("Look at your own heart", "Psalm 73:21-22, what envy has made you forget"),
+                ("Claim your portion", "Psalm 73:23-26, what you have in God that no one can take")]),
+    dict(path="philippians-3-printable", topic="knowing-christ",
+        h1="Philippians 3 Bible study: counting everything loss to know Christ",
+        deck="Gain and Loss is a free guided page through Philippians 3. List what you count as gain, set it next to the surpassing worth of knowing Christ, and write one step forward.",
+        pages="One page.",
+        points=[("Count what you have", "Philippians 3:4-7, in two columns: what I count as gain, and what it is worth next to Christ"),
+                ("Keep counting", "Philippians 3:8, which is hardest to let go of right now"),
+                ("Know him", "Philippians 3:9-10, one way to know him better this week"),
+                ("Press on", "Philippians 3:13-14, what to leave behind and one step forward")]),
+]
+
+def landing_meta(lp):
+    """Fill in the printable title, preview image and signup for a landing page."""
+    tp = TOPIC_PRINTABLES.get(lp["topic"])
+    title = lp.get("printable") or tp["title"]
+    preview = lp.get("preview") or tp["slug"] + "-preview.jpg"
+    signup = lp["signup"]() if "signup" in lp else topic_signup(lp["topic"])
+    return title, preview, signup
+
+def topic_articles(topic_slug, n=3):
+    t = next(x for x in ALL_TOPICS if x["slug"] == topic_slug)
+    arts = sorted((ARTICLES[s] for s in t["articles"]), key=lambda a: a["date"], reverse=True)
+    return t, arts[:n]
+
+def build_landing(lp):
+    title, preview, signup = landing_meta(lp)
+    t, arts = topic_articles(lp["topic"])
+    pts = "".join(f"<li><strong>{esc(a)}.</strong> {esc(b[0].upper() + b[1:])}.</li>" for a, b in lp["points"])
+    body = f'''<div class="wrap narrow topic-head">
+  <p class="kicker">Free printable</p>
+  <h1>{esc(lp["h1"])}</h1>
+  <p class="deck">{esc(lp["deck"])}</p>
+</div>
+{signup}
+<section class="block">
+  <div class="wrap printable">
+    <div class="printable-media"><img src="/assets/{preview}" alt="Preview of the {esc(title)} printable" width="600" height="776"></div>
+    <div class="printable-text prose">
+      <p class="kicker">What is on the page</p>
+      <h2 class="block-h">{esc(title)}</h2>
+      <ul class="plain-list">{pts}</ul>
+      <p>{esc(lp["pages"])} Free to print and share for personal and church use.</p>
+    </div>
+  </div>
+</section>
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Read more on {esc(t["name"].lower())}</p>
+    <div class="agrid">{"".join(card(a) for a in arts)}</div>
+    <p class="more"><a href="/topics/{t["slug"]}">All articles on {esc(t["name"].lower())}</a> &nbsp;&middot;&nbsp; <a href="/printables">All free printables</a></p>
+  </div>
+</section>
+'''
+    desc = lp["deck"] if len(lp["deck"]) <= 160 else lp["deck"][:lp["deck"].rfind(" ", 0, 157)] + "..."
+    write(f"pages/{lp['path']}.html", head(f"{lp['h1']} | Word and Hope", desc, "/" + lp["path"],
+        ldjson("WebPage", title, "/" + lp["path"])) + HEADER + body + footer())
+
+def landing_link(topic_slug):
+    lp = next((x for x in LANDING_PAGES if x["topic"] == topic_slug), None)
+    return f'<p><a class="btn-link" href="/{lp["path"]}">See what is on the page</a></p>' if lp else ""
+
 def printable_card(topic_slug):
     p = TOPIC_PRINTABLES[topic_slug]
     t = next(x for x in ALL_TOPICS if x["slug"] == topic_slug)
@@ -543,6 +644,7 @@ def printable_card(topic_slug):
       <p class="kicker">{p["kicker"]}</p>
       <h2 class="block-h">{esc(p["title"])}</h2>
       <p class="deck">{esc(p["desc"])} It goes with the articles on <a href="/topics/{topic_slug}">{esc(t["name"].lower())}</a>.</p>
+      {landing_link(topic_slug)}
     </div>
   </div>
 </section>
@@ -554,7 +656,7 @@ def build_printables():
   <h1>Printables for the week</h1>
   <p class="deck">One-page sheets to use with your Bible open, one for each topic. Enter your email under the one you want and I will send it to you.</p>
 </div>
-{signup_block("For anxious days", "Anxiety and Philippians 4", "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href=\"/topics/anxiety-and-waiting\" style=\"color:inherit\">anxiety and waiting</a>.")}
+{signup_block("For anxious days", "Anxiety and Philippians 4", "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href=\"/topics/anxiety-and-waiting\" style=\"color:inherit\">anxiety and waiting</a>. <a href=\"/anxiety-printable\" style=\"color:inherit\">See what is on the page</a>.")}
 <section class="block">
   <div class="wrap printable">
     <div class="printable-media"><a href="/marriage-checkin"><img src="/assets/marriage-checkin-preview.jpg" alt="Preview of the Weekly Marriage Check-In printable" width="600" height="776" loading="lazy"></a></div>
@@ -614,4 +716,5 @@ if __name__ == "__main__":
     for t in ALL_TOPICS: build_topic(t)
     build_topic(TOPICS["pastors"], planner=True)
     build_counseling(); build_contact(); build_partner(); build_privacy(); build_marriage_checkin(); build_printables(); build_404()
+    for lp in LANDING_PAGES: build_landing(lp)
     print("built home, %d topic pages, counseling, contact, partner, privacy, marriage check-in, printables" % (len(ALL_TOPICS) + 1))
