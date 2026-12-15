@@ -203,6 +203,33 @@ def marriage_signup(sid="free-printable"):
         "One page for the two of you, about 15 to 20 minutes a week. Enter your email and I will send it to you.",
         MARRIAGE_ENDPOINT, "wh-email-marriage", sid=sid)
 
+# One free printable per topic (besides anxiety and marriage above). PDFs come from scripts/make_printables.py.
+TOPIC_PRINTABLES = {
+    "sin-and-repentance": dict(slug="psalm-51-confession", title="Coming Back to God", kicker="For coming back",
+        endpoint="https://assets.mailerlite.com/jsonp/2843084/forms/206941442126382211/subscribe",
+        short="Confession with Psalm 51. One page to work through alone with your Bible open.",
+        desc="A guided page for confession with Psalm 51: asking for mercy, naming sin plainly, asking to be washed, and asking for a clean heart, with room to write under each."),
+    "prayer-and-worship": dict(slug="praying-the-psalms-for-a-week", title="Praying the Psalms for a Week", kicker="For your prayers",
+        endpoint="https://assets.mailerlite.com/jsonp/2843084/forms/206941442684224800/subscribe",
+        short="Seven psalms, one for each day, and two simple ways to pray them back to God.",
+        desc="A psalm for each day of the week, from praise in Psalm 145 to numbering our days in Psalm 90, with two simple ways to pray them and a line to write what you prayed."),
+    "envy-and-contentment": dict(slug="psalm-73-my-portion", title="My Portion", kicker="For envious days",
+        endpoint="https://assets.mailerlite.com/jsonp/2843084/forms/206941443187541502/subscribe",
+        short="Envy and contentment in Psalm 73. One page with room to write.",
+        desc="A guided page through Psalm 73, from envying those who seem to have it easy to seeing that God himself is your portion, with room to write your answers."),
+    "knowing-christ": dict(slug="philippians-3-gain-and-loss", title="Gain and Loss", kicker="For pressing on",
+        endpoint="https://assets.mailerlite.com/jsonp/2843084/forms/206941443689809596/subscribe",
+        short="Knowing Christ in Philippians 3. One page with room to write.",
+        desc="A guided page through Philippians 3: list what you count as gain, set it next to the surpassing worth of knowing Christ, and write one step forward."),
+}
+
+def topic_signup(topic_slug, sid="free-printable"):
+    p = TOPIC_PRINTABLES[topic_slug]
+    return signup_block("Free printable", p["title"],
+        p["short"] + " Enter your email and I will send it to you.",
+        p["endpoint"], "wh-email-" + p["slug"], sid=sid,
+        also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')
+
 HOME_HERO = "https://images.unsplash.com/photo-1624753366058-882c02233174?auto=format&fit=crop&w=1200&q=80"
 
 def build_home():
@@ -317,7 +344,7 @@ def build_topic(t, planner=False):
     <div class="agrid">{"".join(card(a) for a in arts)}</div>
   </div>
 </section>
-{signup_block(also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>') if t["slug"] == "anxiety-and-waiting" else (marriage_signup() if t["slug"] == "marriage" else "")}
+{signup_block(also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>') if t["slug"] == "anxiety-and-waiting" else (marriage_signup() if t["slug"] == "marriage" else (topic_signup(t["slug"]) if t["slug"] in TOPIC_PRINTABLES else ""))}
 <section class="block band-forest">
   <div class="wrap">
     <p class="kicker">Other topics</p>
@@ -506,11 +533,26 @@ def build_marriage_checkin():
 '''
     write("pages/marriage-checkin.html", head("Weekly Marriage Check-In (Free Printable) | Word and Hope", "A free one-page Weekly Marriage Check-In for Christian couples: thankful, honest, and forward, with Scripture and a short prayer time.", "/marriage-checkin", ldjson("WebPage", "Weekly Marriage Check-In", "/marriage-checkin")) + HEADER + body + footer())
 
+def printable_card(topic_slug):
+    p = TOPIC_PRINTABLES[topic_slug]
+    t = next(x for x in ALL_TOPICS if x["slug"] == topic_slug)
+    return f'''<section class="block">
+  <div class="wrap printable">
+    <div class="printable-media"><img src="/assets/{p["slug"]}-preview.jpg" alt="Preview of the {esc(p["title"])} printable" width="600" height="776" loading="lazy"></div>
+    <div class="printable-text">
+      <p class="kicker">{p["kicker"]}</p>
+      <h2 class="block-h">{esc(p["title"])}</h2>
+      <p class="deck">{esc(p["desc"])} It goes with the articles on <a href="/topics/{topic_slug}">{esc(t["name"].lower())}</a>.</p>
+    </div>
+  </div>
+</section>
+{topic_signup(topic_slug, p["slug"])}'''
+
 def build_printables():
     body = f'''<div class="wrap topic-head">
   <p class="kicker">Free printables</p>
   <h1>Printables for the week</h1>
-  <p class="deck">One-page sheets to use with your Bible open. Enter your email under either one and I will send it to you.</p>
+  <p class="deck">One-page sheets to use with your Bible open, one for each topic. Enter your email under the one you want and I will send it to you.</p>
 </div>
 {signup_block("For anxious days", "Anxiety and Philippians 4", "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href=\"/topics/anxiety-and-waiting\" style=\"color:inherit\">anxiety and waiting</a>.")}
 <section class="block">
@@ -525,9 +567,9 @@ def build_printables():
   </div>
 </section>
 {marriage_signup("marriage-printable")}
-'''
+{"".join(printable_card(k) for k in TOPIC_PRINTABLES)}'''
     write("pages/printables.html", head("Free Christian Printables | Word and Hope",
-        "Free one-page printables from pastor Matthew Schaefer: Anxiety and Philippians 4, and a Weekly Marriage Check-In for couples.", "/printables",
+        "Free one-page Bible printables from pastor Matthew Schaefer on anxiety, marriage, confession, praying the Psalms, envy and contentment, and knowing Christ.", "/printables",
         ldjson("CollectionPage", "Free printables", "/printables")) + HEADER + body + footer())
 
 def build_404():

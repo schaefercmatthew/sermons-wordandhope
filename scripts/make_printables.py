@@ -1,0 +1,232 @@
+"""Build the one-page topic printables (PDF + preview JPG) in the Workbook style.
+
+Usage: python3 scripts/make_printables.py [slug ...]
+Writes assets/<slug>.pdf and assets/<slug>-preview.jpg.
+Needs node with playwright (Chromium) and pdftoppm.
+"""
+import html
+import os
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600"
+         "&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap")
+
+CSS = """
+@page{size:Letter;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Newsreader',Georgia,serif;color:#1c2b27;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;padding:0.5in 0.6in 0.45in;display:flex;flex-direction:column;position:relative}
+.sheet:before{content:"";position:absolute;left:0;right:0;top:0;height:0.16in;background:#1f3a34}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:#5b6a64;border-bottom:1px solid #cdc6b6;padding-bottom:5pt}
+.top .mark{color:#1f3a34;font-family:'Newsreader',serif;font-size:12.5pt;letter-spacing:0;text-transform:none;font-weight:600}
+h1{font-size:28pt;line-height:1.05;margin:12pt 0 2pt;color:#1f3a34;font-weight:500}
+.sub{font-style:italic;color:#5b6a64;font-size:10.5pt;margin:0 0 9pt}
+.verse{background:#dfe5da;border-left:3pt solid #a8532f;padding:7pt 11pt;font-style:italic;font-size:11pt;line-height:1.4;margin:0 0 9pt}
+.verse b{font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;font-weight:600;color:#1f3a34;letter-spacing:.04em;white-space:nowrap}
+.intro{font-size:10.5pt;line-height:1.45;margin:0 0 6pt}
+.sec{margin-top:7pt}
+h2{font-size:14pt;color:#1f3a34;margin:0 0 1pt;font-weight:600;display:flex;align-items:baseline;gap:8pt}
+h2 .ref{font-family:'IBM Plex Sans',sans-serif;font-size:8pt;font-weight:500;color:#a8532f;letter-spacing:.06em;text-transform:uppercase}
+.q{font-size:9.5pt;font-style:italic;color:#3a4a45;margin:0 0 2pt;line-height:1.35}
+.p{font-size:10pt;line-height:1.4;margin:0 0 1pt}
+.ask{font-family:'IBM Plex Sans',sans-serif;font-size:8.6pt;font-weight:500;color:#1c2b27;margin:2pt 0 0;line-height:1.35}
+.lines{margin-top:2pt}
+.lines span{display:block;height:19pt;border-bottom:1px solid #a9b5a3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
+.box{border:1px solid #cdc6b6;background:#fff;padding:6pt 9pt}
+.box h3{margin:0 0 2pt;font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#a8532f;font-weight:600}
+.box p{margin:0;font-size:9.5pt;line-height:1.35}
+.day{display:grid;grid-template-columns:1.15in 1fr;gap:10pt;border-top:1px solid #cdc6b6;padding:4pt 0 1pt}
+.day .d{font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;text-transform:uppercase;letter-spacing:.08em;color:#5b6a64;line-height:1.3}
+.day .d strong{display:block;font-family:'Newsreader',serif;text-transform:none;letter-spacing:0;font-size:12.5pt;color:#1f3a34;font-weight:600}
+.day .d em{display:block;font-family:'Newsreader',serif;text-transform:none;letter-spacing:0;font-size:9.5pt;color:#a8532f}
+.day .lines span{height:15.5pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14pt}
+.colh{font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#a8532f;font-weight:600;border-bottom:1.5pt solid #1f3a34;padding-bottom:2pt}
+.close{margin-top:auto;padding-top:8pt}
+.closing{font-size:10.5pt;line-height:1.4;font-style:italic;text-align:center;color:#1f3a34;margin:0 0 7pt}
+.foot{display:flex;justify-content:space-between;font-family:'IBM Plex Sans',sans-serif;font-size:7.5pt;color:#5b6a64;border-top:1px solid #cdc6b6;padding-top:4pt}
+"""
+
+
+def e(s):
+    return html.escape(s, quote=False)
+
+
+def lines(n):
+    return '<div class="lines">' + "<span></span>" * n + "</div>"
+
+
+def section(title, ref, quote, text, ask, n):
+    q = f'<p class="q">&ldquo;{e(quote)}&rdquo;</p>' if quote else ""
+    t = f'<p class="p">{e(text)}</p>' if text else ""
+    return (f'<div class="sec"><h2>{e(title)}<span class="ref">{e(ref)}</span></h2>{q}{t}'
+            f'<p class="ask">{e(ask)}</p>{lines(n)}</div>')
+
+
+def sheet(title, sub, topic, topic_path, verse, verse_ref, intro, body, closing, closing_ref):
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(title)}</title>
+<link rel="stylesheet" href="{FONTS}"><style>{CSS}</style></head><body><div class="sheet">
+<div class="top"><span class="mark">Word and Hope</span><span>Free printable &middot; {e(topic)}</span></div>
+<h1>{e(title)}</h1>
+<p class="sub">{e(sub)}</p>
+<div class="verse">&ldquo;{e(verse)}&rdquo; <b>{e(verse_ref)}</b></div>
+<p class="intro">{e(intro)}</p>
+{body}
+<div class="close"><p class="closing">&ldquo;{e(closing)}&rdquo; <span style="font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:8pt;color:#a8532f;letter-spacing:.05em">{e(closing_ref)}</span></p>
+<div class="foot"><span>Free to print and share for personal and church use.</span><span>More on this topic: wordandhope.com{e(topic_path)}</span></div></div>
+</div></body></html>"""
+
+
+# ---------------------------------------------------------------- content
+
+def confession():
+    body = "".join([
+        section("Ask for mercy", "Psalm 51:1-2",
+                "Have mercy on me, O God, according to your steadfast love; according to your abundant mercy blot out my transgressions.",
+                "David starts with who God is before he says what he did. Confession rests on God's mercy, not on how sorry we manage to feel.",
+                "What do you know about God's steadfast love that gives you courage to come to him now?", 2),
+        section("Name it plainly", "Psalm 51:3-4",
+                "For I know my transgressions, and my sin is ever before me. Against you, you only, have I sinned.",
+                "We tend to soften our sin, explain it, or compare it to worse. David calls it what it is, and he sees that it is first against God.",
+                "Write what you did in plain words, with no excuse attached. Who else did it hurt?", 3),
+        section("Ask to be washed", "Psalm 51:7",
+                "Purge me with hyssop, and I shall be clean; wash me, and I shall be whiter than snow.",
+                "You cannot clean this yourself, and you do not have to. “If we confess our sins, he is faithful and just to forgive us” (1 John 1:9).",
+                "Write a short prayer asking God to wash you, and thank him that Christ has paid for this sin.", 2),
+        section("Ask for a new heart", "Psalm 51:10-12",
+                "",
+                "Forgiveness is not the end of it. David asks for a clean heart and a willing spirit so that he will walk differently.",
+                "What desire sits underneath this sin? What is one step of obedience you will take this week, and if you need to make it right with someone, who and when?", 3),
+    ])
+    return sheet("Coming Back to God", "Confession with Psalm 51. A guided page by Matthew Schaefer",
+                 "Sin and Repentance", "/topics/sin-and-repentance",
+                 "Create in me a clean heart, O God, and renew a right spirit within me.", "Psalm 51:10",
+                 "David wrote this psalm after Nathan the prophet confronted him. He did not hide or argue. He came back to God and asked for mercy. Christians do not outgrow confession; we grow through it. Sit down alone with Psalm 51 open, go slowly, and be honest. No one else needs to read this page.",
+                 body,
+                 "Restore to me the joy of your salvation, and uphold me with a willing spirit.", "Psalm 51:12")
+
+
+def psalms_week():
+    days = [
+        ("Sunday", "Psalm 145", "Adoration", "Pray verses 1 to 9 as written. Then name one thing about God's greatness you have seen this week."),
+        ("Monday", "Psalm 51", "Confession", "Pray verses 1 to 12. Tell God plainly what you need to confess, and thank him that he does not despise a contrite heart."),
+        ("Tuesday", "Psalm 107", "Thanksgiving", "Read it as a list of rescues. Write down one way God has rescued you, and thank the Giver, not only the gift."),
+        ("Wednesday", "Psalm 23", "Trust", "Pray it line by line in your own words. Where do you need the Shepherd to lead you right now?"),
+        ("Thursday", "Psalm 42", "When you are downcast", "Pray verse 5 to your own soul. What have you been telling yourself, and what does hope in God say back?"),
+        ("Friday", "Psalm 63", "Longing for God", "Pray verses 1 to 8. What would it look like today to believe that his steadfast love is better than life?"),
+        ("Saturday", "Psalm 90", "Numbering our days", "Pray verse 12. What would a heart of wisdom do with the week ahead?"),
+    ]
+    rows = "".join(
+        f'<div class="day"><div class="d">{d}<strong>{ps}</strong><em>{e(theme)}</em></div>'
+        f'<div><p class="p">{e(txt)}</p>{lines(2)}</div></div>' for d, ps, theme, txt in days)
+    body = f"""<div class="two" style="margin:2pt 0 8pt">
+<div class="box"><h3>As it is written</h3><p>Pray the psalm almost word for word, changing only the pronouns so you are speaking to God. On days you have no words of your own, you are praying words he has already given.</p></div>
+<div class="box"><h3>In your own words</h3><p>Pray the psalm's themes in your own words. Bring in your own life and other Scripture. This is slower, and it makes the same truths personal.</p></div>
+</div>{rows}"""
+    return sheet("Praying the Psalms for a Week", "Seven psalms, two ways to pray them. A guided page by Matthew Schaefer",
+                 "Prayer and Worship", "/topics/prayer-and-worship",
+                 "I will extol you, my God and King, and bless your name forever and ever.", "Psalm 145:1",
+                 "A child learns to talk by hearing a parent's words and saying them back. We learn to pray the same way. The Psalms are the prayer book God gave his people. Take a few minutes each day, start with praise, and write down one line you prayed.",
+                 body,
+                 "Lord, teach us to pray.", "Luke 11:1")
+
+
+def portion():
+    body = "".join([
+        section("Say what you see", "Psalm 73:2-3",
+                "But as for me, my feet had almost stumbled... For I was envious of the arrogant when I saw the prosperity of the wicked.",
+                "Asaph is honest about what he sees, and much of it is true. Envy grows quietly when we measure our life against someone else's.",
+                "Whose life, or what in it, have you been measuring yours against lately?", 3),
+        section("Name the expectation", "Psalm 73:13",
+                "All in vain have I kept my heart clean and washed my hands in innocence.",
+                "Underneath envy is often a belief that God owes us a good life for our obedience.",
+                "What did you expect following God would get you? Where do you feel he has not come through?", 3),
+        section("Go into the sanctuary", "Psalm 73:16-17",
+                "Until I went into the sanctuary of God; then I discerned their end.",
+                "Nothing changed about the wicked. Asaph's view changed when he came before God, among God's people, with God's word open. He saw the end of the story instead of only the middle.",
+                "Bring this to God before you bring it to anyone else. What does his word say about how this story ends?", 2),
+        section("Claim your portion", "Psalm 73:23-26",
+                "Nevertheless, I am continually with you; you hold my right hand... God is the strength of my heart and my portion forever.",
+                "Asaph does not get out by making his list of blessings longer. He gets out by seeing that God himself is his portion, and that God has been holding him the whole time.",
+                "Write what you have in God that the people you envy cannot take and do not have.", 4),
+    ])
+    return sheet("My Portion", "Envy and contentment in Psalm 73. A guided page by Matthew Schaefer",
+                 "Envy and Contentment", "/topics/envy-and-contentment",
+                 "Whom have I in heaven but you? And there is nothing on earth that I desire besides you.", "Psalm 73:25",
+                 "Comparison is the thief of joy, and it nearly stole Asaph's faith. When envy makes you doubt that God is good, you do not first need better circumstances. You need God. Read Psalm 73 slowly, then work through it with a pen.",
+                 body,
+                 "I have learned in whatever situation I am to be content.", "Philippians 4:11")
+
+
+def gain_loss():
+    col = lambda h: f'<div><div class="colh">{h}</div>{lines(5)}</div>'
+    body = "".join([
+        section("Count what you have", "Philippians 3:4-7",
+                "But whatever gain I had, I counted as loss for the sake of Christ.",
+                "Paul had a long list: pedigree, training, a blameless record. List what you lean on to feel secure or worth something. Some of it may be good things, like family, work, reputation, or a record of serving.",
+                "", 0),
+        f'<div class="cols" style="margin-top:3pt">{col("What I count as gain")}{col("Next to knowing Christ, it is")}</div>',
+        section("Keep counting", "Philippians 3:8",
+                "I count everything as loss because of the surpassing worth of knowing Christ Jesus my Lord.",
+                "Paul says “I count,” present tense, thirty years after the Damascus road. This is a decision he keeps making. A candle helps you see, but not at noon.",
+                "Which of these is hardest to count as loss right now, and why?", 2),
+        section("Know him", "Philippians 3:10",
+                "That I may know him and the power of his resurrection, and may share his sufferings.",
+                "This is knowing Christ, not only knowing about him.",
+                "What will you do this week to know him better: in his word, in prayer, among his people?", 2),
+        section("Press on", "Philippians 3:13-14",
+                "One thing I do: forgetting what lies behind and straining forward to what lies ahead, I press on.",
+                "You are not there yet, and neither was Paul. Christ Jesus has made you his own (3:12).",
+                "What do you need to leave behind, and what is one step forward?", 2),
+    ])
+    return sheet("Gain and Loss", "Knowing Christ in Philippians 3. A guided page by Matthew Schaefer",
+                 "Knowing Christ", "/topics/knowing-christ",
+                 "For his sake I have suffered the loss of all things and count them as rubbish, in order that I may gain Christ.", "Philippians 3:8",
+                 "Paul had built a fortune of religious privilege, and when he met Christ he saw that all of it was loss next to knowing him. This page helps you do the same counting. Read Philippians 3:1-14 first.",
+                 body,
+                 "I press on to make it my own, because Christ Jesus has made me his own.", "Philippians 3:12")
+
+
+SHEETS = {
+    "psalm-51-confession": confession,
+    "praying-the-psalms-for-a-week": psalms_week,
+    "psalm-73-my-portion": portion,
+    "philippians-3-gain-and-loss": gain_loss,
+}
+
+PRINT_JS = r"""
+const {chromium}=require('playwright');
+(async()=>{const [src,out]=process.argv.slice(2);
+const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://'+src,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
+const h=await p.evaluate(()=>document.querySelector('.sheet').scrollHeight);
+if(h>1057){console.error('OVERFLOW '+h);}
+await p.pdf({path:out,format:'Letter',printBackground:true,preferCSSPageSize:true});await b.close();})();
+"""
+
+
+def build(slug):
+    tmp = tempfile.mkdtemp()
+    src = os.path.join(tmp, slug + ".html")
+    with open(src, "w") as f:
+        f.write(SHEETS[slug]())
+    js = os.path.join(tmp, "print.js")
+    with open(js, "w") as f:
+        f.write(PRINT_JS)
+    pdf = os.path.join(ROOT, "assets", slug + ".pdf")
+    subprocess.run(["node", js, src, pdf], check=True)
+    pages = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
+    print(slug, [l for l in pages.splitlines() if l.startswith("Pages")])
+    base = os.path.join(ROOT, "assets", slug + "-preview")
+    subprocess.run(["pdftoppm", "-jpeg", "-jpegopt", "quality=82", "-scale-to-x", "600", "-scale-to-y", "-1",
+                    "-singlefile", "-f", "1", pdf, base], check=True)
+
+
+if __name__ == "__main__":
+    for s in sys.argv[1:] or SHEETS:
+        build(s)
