@@ -203,6 +203,14 @@ def marriage_signup(sid="free-printable"):
         "One page for the two of you, about 15 to 20 minutes a week. Enter your email and I will send it to you.",
         MARRIAGE_ENDPOINT, "wh-email-marriage", sid=sid)
 
+FASTING_ENDPOINT = "https://assets.mailerlite.com/jsonp/2843084/forms/206961548384536301/subscribe"
+
+def fasting_signup(sid="free-printable"):
+    return signup_block("Free printable", "A Simple First Fast",
+        "A one-page guide to planning a fast from Matthew 6, with room to write. Enter your email and I will send it to you.",
+        FASTING_ENDPOINT, "wh-email-fasting", sid=sid,
+        also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')
+
 # One free printable per topic (besides anxiety and marriage above). PDFs come from scripts/make_printables.py.
 TOPIC_PRINTABLES = {
     "sin-and-repentance": dict(slug="psalm-51-confession", title="Coming Back to God", kicker="For coming back",
@@ -582,6 +590,19 @@ LANDING_PAGES = [
                 ("Keep counting", "Philippians 3:8, which is hardest to let go of right now"),
                 ("Know him", "Philippians 3:9-10, one way to know him better this week"),
                 ("Press on", "Philippians 3:13-14, what to leave behind and one step forward")]),
+    dict(path="fasting-printable", topic="prayer-and-worship", printable="A Simple First Fast",
+        h1="How to start fasting: a free guide to your first fast",
+        deck="A Simple First Fast is a free one-page guide for Christians who have never fasted. Settle why you are fasting, plan it, and turn hunger into prayer.",
+        preview="a-simple-first-fast-preview.jpg", pages="One page.",
+        articles=["jesus-assumes-you-will-fast"],
+        more='<a href="/fasting-book/">The fasting book</a>',
+        points=[("Start small", "skip one meal and give that time to God, with a word on health"),
+                ("Know why you are fasting", "Matthew 9:15, what you are seeking from God"),
+                ("Plan it", "when, what you will go without, what to do at meal times, and a verse to keep close"),
+                ("When hunger comes, pray", "Matthew 4:4, a short prayer for every hunger pang"),
+                ("Keep it between you and the Father", "Matthew 6:18"),
+                ("Afterward", "Psalm 63:1, how God met you")],
+        signup=lambda: fasting_signup()),
 ]
 
 def landing_meta(lp):
@@ -600,6 +621,9 @@ def topic_articles(topic_slug, n=3):
 def build_landing(lp):
     title, preview, signup = landing_meta(lp)
     t, arts = topic_articles(lp["topic"])
+    if "articles" in lp:
+        arts = [ARTICLES[a] for a in lp["articles"]] + [a for a in arts if a["slug"] not in lp["articles"]][:3 - len(lp["articles"])]
+    extra = f' &nbsp;&middot;&nbsp; {lp["more"]}' if "more" in lp else ""
     pts = "".join(f"<li><strong>{esc(a)}.</strong> {esc(b[0].upper() + b[1:])}.</li>" for a, b in lp["points"])
     body = f'''<div class="wrap narrow topic-head">
   <p class="kicker">Free printable</p>
@@ -622,7 +646,7 @@ def build_landing(lp):
   <div class="wrap">
     <p class="kicker">Read more on {esc(t["name"].lower())}</p>
     <div class="agrid">{"".join(card(a) for a in arts)}</div>
-    <p class="more"><a href="/topics/{t["slug"]}">All articles on {esc(t["name"].lower())}</a> &nbsp;&middot;&nbsp; <a href="/printables">All free printables</a></p>
+    <p class="more"><a href="/topics/{t["slug"]}">All articles on {esc(t["name"].lower())}</a> &nbsp;&middot;&nbsp; <a href="/printables">All free printables</a>{extra}</p>
   </div>
 </section>
 '''
@@ -669,9 +693,21 @@ def build_printables():
   </div>
 </section>
 {marriage_signup("marriage-printable")}
-{"".join(printable_card(k) for k in TOPIC_PRINTABLES)}'''
+{"".join(printable_card(k) for k in TOPIC_PRINTABLES)}
+<section class="block">
+  <div class="wrap printable">
+    <div class="printable-media"><a href="/fasting-printable"><img src="/assets/a-simple-first-fast-preview.jpg" alt="The A Simple First Fast printable" width="600" height="776" loading="lazy"></a></div>
+    <div class="printable-text">
+      <p class="kicker">For fasting</p>
+      <h2 class="block-h">A Simple First Fast</h2>
+      <p class="deck">A one-page guide for planning a fast from Matthew 6: why you are fasting, when and how, what to do when hunger comes, and room to write afterward. It goes with the article <a href="/jesus-assumes-you-will-fast.html">Jesus Assumes You Will Fast</a>.</p>
+      <p><a class="btn-link" href="/fasting-printable">See what is on the page</a></p>
+    </div>
+  </div>
+</section>
+{fasting_signup("fasting-printable-signup")}'''
     write("pages/printables.html", head("Free Christian Printables | Word and Hope",
-        "Free one-page Bible printables from pastor Matthew Schaefer on anxiety, marriage, confession, praying the Psalms, envy and contentment, and knowing Christ.", "/printables",
+        "Free one-page Bible printables from pastor Matthew Schaefer on anxiety, marriage, confession, praying the Psalms, envy and contentment, knowing Christ, and fasting.", "/printables",
         ldjson("CollectionPage", "Free printables", "/printables")) + HEADER + body + footer())
 
 def build_404():

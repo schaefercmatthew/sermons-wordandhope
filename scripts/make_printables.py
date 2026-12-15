@@ -235,7 +235,7 @@ def fasting():
                 "What did you notice about your own heart? How did God meet you? Would you fast again?", 2),
     ])
     return sheet("A Simple First Fast", "Planning a fast with Matthew 6. A guided page by Matthew Schaefer",
-                 "Fasting", "/articles/jesus-assumes-you-will-fast.html",
+                 "Fasting", "/jesus-assumes-you-will-fast.html",
                  "But when you fast, anoint your head and wash your face, that your fasting may not be seen by others but by your Father who is in secret. And your Father who sees in secret will reward you.", "Matthew 6:17-18",
                  "Jesus said \u201cwhen you fast,\u201d not \u201cif.\u201d Fasting means going without food for a time and giving that time and that hunger to God in prayer. Use this page to plan one fast, then come back to it when the fast is over.",
                  body,
