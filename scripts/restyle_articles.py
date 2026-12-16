@@ -11,7 +11,7 @@ Usage: restyle_articles.py [file ...]   (default: article-template.html and arti
 import glob, re, sys
 
 sys.path.insert(0, "scripts")
-from build_pages import CSS_V, FONTS, MARRIAGE_ENDPOINT, signup_block, marriage_signup  # noqa: E402
+from build_pages import CSS_V, FONTS, MARRIAGE_ENDPOINT, FASTING_ENDPOINT, signup_block, marriage_signup, fasting_signup  # noqa: E402
 
 home = open("pages/home.html", encoding="utf-8").read()
 HEADER = re.search(r'<header class="site">.*?</header>', home, re.S).group(0)
@@ -37,6 +37,8 @@ def restyle(s):
         block = m.group(0)
         if MARRIAGE_ENDPOINT in block:
             return marriage_signup().rstrip("\n")
+        if FASTING_ENDPOINT in block:
+            return fasting_signup().rstrip("\n")
         return signup_block().rstrip("\n")
     s = re.sub(r"<!-- wh-signup -->.*?<!-- /wh-signup -->", signup, s, flags=re.S)
     return s

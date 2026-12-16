@@ -47,6 +47,9 @@ h2 .ref{font-family:'IBM Plex Sans',sans-serif;font-size:8pt;font-weight:500;col
 .day .lines span{height:17.5pt}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14pt}
 .colh{font-family:'IBM Plex Sans',sans-serif;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#a8532f;font-weight:600;border-bottom:1.5pt solid #1f3a34;padding-bottom:2pt}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:3pt 14pt;margin-top:3pt}
+.fields label{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#a8532f;font-weight:600;margin-top:3pt}
+.fields .lines span{height:17pt}
 .close{margin-top:auto;padding-top:5pt}
 .pre{font-size:10pt;text-align:center;margin:0 0 3pt;color:#3a4a45}
 .closing{font-size:10.5pt;line-height:1.4;font-style:italic;text-align:center;color:#1f3a34;margin:0 0 7pt}
@@ -202,11 +205,50 @@ def gain_loss():
                  "I press on to make it my own, because Christ Jesus has made me his own.", "Philippians 3:12")
 
 
+def fasting():
+    fields = [("When I will fast", "Day, and from which meal to which meal"),
+              ("What I will go without", "One meal, two, or a full day"),
+              ("What I will do at meal times", "Read, pray, take a walk with God"),
+              ("Scripture I will keep close", "A verse or a passage")]
+    grid = "".join(f'<div><label>{e(a)}</label><p class="q" style="margin:0">{e(b)}</p>{lines(1)}</div>' for a, b in fields)
+    body = "".join([
+        f"""<div class="two" style="margin:3pt 0 4pt">
+<div class="box"><h3>Start small</h3><p>If you have never fasted, skip one meal and spend that time with God. Drink water. Longer fasts can come later.</p></div>
+<div class="box"><h3>A word on health</h3><p>If you are pregnant or nursing, have diabetes, take medicine with food, or have a history of disordered eating, talk with your doctor before you fast from food.</p></div>
+</div>""",
+        section("Know why you are fasting", "Matthew 9:15",
+                "The days will come when the bridegroom is taken away from them, and then they will fast.",
+                "Fasting is not a diet, and it does not earn God's favor. It is a way of saying that we want him more than food while we wait for Christ to return.",
+                "What are you seeking from God, or bringing to him, in this fast?", 2),
+        f'<div class="sec"><h2>Plan it<span class="ref">Before you begin</span></h2><div class="fields">{grid}</div></div>',
+        section("When hunger comes, pray", "Matthew 4:4",
+                "Man shall not live by bread alone, but by every word that comes from the mouth of God.",
+                "Let every hunger pang remind you to turn to God.",
+                "Write a short prayer you can pray each time you feel hungry.", 2),
+        section("Keep it between you and the Father", "Matthew 6:18",
+                "",
+                "You do not have to hide it from the people you eat with, but you do not need to announce it either.",
+                "", 0),
+        section("Afterward", "Psalm 63:1",
+                "O God, you are my God; earnestly I seek you; my soul thirsts for you.",
+                "",
+                "What did you notice about your own heart? How did God meet you? Would you fast again?", 2),
+    ])
+    return sheet("A Simple First Fast", "Planning a fast with Matthew 6. A guided page by Matthew Schaefer",
+                 "Fasting", "/jesus-assumes-you-will-fast.html",
+                 "But when you fast, anoint your head and wash your face, that your fasting may not be seen by others but by your Father who is in secret. And your Father who sees in secret will reward you.", "Matthew 6:17-18",
+                 "Jesus said \u201cwhen you fast,\u201d not \u201cif.\u201d Fasting means going without food for a time and giving that time and that hunger to God in prayer. Use this page to plan one fast, then come back to it when the fast is over.",
+                 body,
+                 "I am the bread of life; whoever comes to me shall not hunger.", "John 6:35",
+                 pre="Go further with the primer The Overlooked Spiritual Discipline: Fasting. wordandhope.com/fasting-book")
+
+
 SHEETS = {
     "psalm-51-confession": confession,
     "praying-the-psalms-for-a-week": psalms_week,
     "psalm-73-my-portion": portion,
     "philippians-3-gain-and-loss": gain_loss,
+    "a-simple-first-fast": fasting,
 }
 
 PRINT_JS = r"""
