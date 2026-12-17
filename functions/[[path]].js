@@ -74,7 +74,7 @@ export async function onRequest(context) {
     });
   }
 
-  const hub = path.match(/^\/([a-z-]+)(\.html)?$/);
+  const hub = path.match(/^\/([a-z0-9-]+)(\.html)?$/);
   if (hub && HUB_PAGES.includes(hub[1])) {
     return fetchAsset(env, request, `/pages/${hub[1]}.html`);
   }

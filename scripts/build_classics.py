@@ -132,7 +132,7 @@ for bn,EL in BK.items(): build_book(bn,EL)
 cards="".join(f'<h2>Book {bn}</h2>'+"".join(f'<h3>Episode {ep}: {e(name)}</h3><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EL) for bn,EL in BK.items())
 t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
 sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 and 2 in five episodes</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 and 2</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
 <p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
 <img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
 <h2>Who was Augustine?</h2>
@@ -142,7 +142,7 @@ sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the 
 <h2>Coming next</h2>
 <p>Book 3 follows Augustine to Carthage.</p></div>'''
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
-w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 and 2 in five episodes, free to read with a printable reading companion.",sb,OG,sld))
+w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 and 2, free to read with a printable reading companion.",sb,OG,sld))
 
 # --- hub (Library): the front door for Classics of the Faith
 BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
