@@ -154,6 +154,17 @@ footer.site li{margin:4px 0}
 .card{border:1px solid var(--rule);background:#fff8;padding:20px 24px;margin:20px 0}
 .questions li{margin:.6em 0}
 .crumbs{font-family:var(--sans);font-size:14px;color:var(--muted);margin:18px 0 0}
+nav.epnav{display:flex;gap:12px;max-width:800px;margin:0 auto;padding:16px 20px}
+nav.epnav a{flex:1 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px;padding:12px 16px;text-decoration:none;font-family:var(--sans);letter-spacing:0;border:1px solid var(--forest);line-height:1.35}
+nav.epnav a .d{font-size:15px;font-weight:600}
+nav.epnav a .t{font-size:13px;opacity:.85;overflow-wrap:anywhere}
+nav.epnav a.prev{background:transparent;color:var(--forest)}
+nav.epnav a.prev:hover{background:var(--card);color:var(--forest)}
+nav.epnav a.next{background:var(--forest);color:#f1eee6;text-align:right;margin-left:auto}
+nav.epnav a.next:hover{background:#12241f;color:#f1eee6}
+nav.epnav span.gap{flex:1 1 0}
+.endnote{text-align:center;margin:28px 0 0}
+@media (max-width:420px){nav.epnav{gap:8px;padding:14px 12px}nav.epnav a{padding:10px 12px}nav.epnav a .d{font-size:14px}nav.epnav a .t{font-size:12px}}
 </style>
 </head>
 <body>
@@ -164,6 +175,7 @@ footer.site li{margin:4px 0}
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 3 of 3 &middot; Book 1, chapters 16 to 20</p>
 <h1>Smoke and Wind: Augustine&rsquo;s Confessions as a Web Comic</h1>
 <p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book 1, retold in plain modern English. Scroll down to read.</p></section></div>
+<nav class="epnav" aria-label="Episodes (top)"><a class="prev" href="/classics/confessions/the-boy-who-prayed-not-to-be-beaten/" rel="prev"><span class="d">&lsaquo; Previous episode</span><span class="t">Book 1, Episode 2: The Boy Who Prayed Not to Be Beaten</span></a><a class="next" href="/classics/confessions/sixteen/" rel="next"><span class="d">Next episode &rsaquo;</span><span class="t">Book 2, Episode 1: Sixteen</span></a></nav>
 <div class="panels"><figure><img src="/classics/confessions/smoke-and-wind/img/p01-1200.webp" srcset="/classics/confessions/smoke-and-wind/img/p01-640.webp 640w, /classics/confessions/smoke-and-wind/img/p01-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="Title card: Confessions, Episode 3, Smoke and Wind. A recap of Episodes 1 and 2." fetchpriority="high"></figure>
 <figure><img src="/classics/confessions/smoke-and-wind/img/p02-1200.webp" srcset="/classics/confessions/smoke-and-wind/img/p02-640.webp 640w, /classics/confessions/smoke-and-wind/img/p02-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="A boy stands on a platform delivering a dramatic speech while classmates applaud." loading="lazy"></figure>
 <figure><img src="/classics/confessions/smoke-and-wind/img/p03-1200.webp" srcset="/classics/confessions/smoke-and-wind/img/p03-640.webp 640w, /classics/confessions/smoke-and-wind/img/p03-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="The bishop sits at his desk at night, hand at his chin, remembering the applause." loading="lazy"></figure>
@@ -182,7 +194,9 @@ footer.site li{margin:4px 0}
 <figure><img src="/classics/confessions/smoke-and-wind/img/p16-1200.webp" srcset="/classics/confessions/smoke-and-wind/img/p16-640.webp 640w, /classics/confessions/smoke-and-wind/img/p16-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="The bishop dips his pen to turn the page as the lamp burns low and dawn light enters." loading="lazy"></figure>
 <figure><img src="/classics/confessions/smoke-and-wind/img/p17-1200.webp" srcset="/classics/confessions/smoke-and-wind/img/p17-640.webp 640w, /classics/confessions/smoke-and-wind/img/p17-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="Silhouettes of three boys by a stone wall at night, one reaching up into a pear tree." loading="lazy"></figure>
 <figure><img src="/classics/confessions/smoke-and-wind/img/p18-1200.webp" srcset="/classics/confessions/smoke-and-wind/img/p18-640.webp 640w, /classics/confessions/smoke-and-wind/img/p18-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="Pause card with three questions about applause, doing what everyone does, and thanking God for childhood." loading="lazy"></figure></div>
-<div class="wrap"><p style="text-align:center;margin:32px 0">That is the end of Book 1. Book 2 follows the pear tree.<br><br><a class="cta" href="/classics/confessions/sixteen/">Start Book 2</a></p> <a href="/classics/confessions/the-boy-who-prayed-not-to-be-beaten/">Previous: Episode 2</a>
+<div class="wrap"><p class="endnote">That is the end of Book 1.</p></div>
+<nav class="epnav" aria-label="Episodes (bottom)"><a class="prev" href="/classics/confessions/the-boy-who-prayed-not-to-be-beaten/" rel="prev"><span class="d">&lsaquo; Previous episode</span><span class="t">Book 1, Episode 2: The Boy Who Prayed Not to Be Beaten</span></a><a class="next" href="/classics/confessions/sixteen/" rel="next"><span class="d">Next episode &rsaquo;</span><span class="t">Book 2, Episode 1: Sixteen</span></a></nav>
+<div class="wrap">
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 <link rel="stylesheet" href="/assets/signup.css?v=wb2">

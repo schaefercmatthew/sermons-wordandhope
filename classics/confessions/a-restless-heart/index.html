@@ -154,6 +154,17 @@ footer.site li{margin:4px 0}
 .card{border:1px solid var(--rule);background:#fff8;padding:20px 24px;margin:20px 0}
 .questions li{margin:.6em 0}
 .crumbs{font-family:var(--sans);font-size:14px;color:var(--muted);margin:18px 0 0}
+nav.epnav{display:flex;gap:12px;max-width:800px;margin:0 auto;padding:16px 20px}
+nav.epnav a{flex:1 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px;padding:12px 16px;text-decoration:none;font-family:var(--sans);letter-spacing:0;border:1px solid var(--forest);line-height:1.35}
+nav.epnav a .d{font-size:15px;font-weight:600}
+nav.epnav a .t{font-size:13px;opacity:.85;overflow-wrap:anywhere}
+nav.epnav a.prev{background:transparent;color:var(--forest)}
+nav.epnav a.prev:hover{background:var(--card);color:var(--forest)}
+nav.epnav a.next{background:var(--forest);color:#f1eee6;text-align:right;margin-left:auto}
+nav.epnav a.next:hover{background:#12241f;color:#f1eee6}
+nav.epnav span.gap{flex:1 1 0}
+.endnote{text-align:center;margin:28px 0 0}
+@media (max-width:420px){nav.epnav{gap:8px;padding:14px 12px}nav.epnav a{padding:10px 12px}nav.epnav a .d{font-size:14px}nav.epnav a .t{font-size:12px}}
 </style>
 </head>
 <body>
@@ -164,6 +175,7 @@ footer.site li{margin:4px 0}
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 1 of 3 &middot; Book 1, chapters 1 to 8</p>
 <h1>A Restless Heart: Augustine&rsquo;s Confessions as a Web Comic</h1>
 <p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book 1, retold in plain modern English. Scroll down to read.</p></section></div>
+<nav class="epnav" aria-label="Episodes (top)"><span class="gap"></span><a class="next" href="/classics/confessions/the-boy-who-prayed-not-to-be-beaten/" rel="next"><span class="d">Next episode &rsaquo;</span><span class="t">Book 1, Episode 2: The Boy Who Prayed Not to Be Beaten</span></a></nav>
 <div class="panels"><figure><img src="/classics/confessions/a-restless-heart/img/p01-1200.webp" srcset="/classics/confessions/a-restless-heart/img/p01-640.webp 640w, /classics/confessions/a-restless-heart/img/p01-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="Title card: Classics of the Faith, Confessions, Episode 1, A Restless Heart. A short introduction to who Augustine was." fetchpriority="high"></figure>
 <figure><img src="/classics/confessions/a-restless-heart/img/p02-1200.webp" srcset="/classics/confessions/a-restless-heart/img/p02-640.webp 640w, /classics/confessions/a-restless-heart/img/p02-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="A mother holds a nursing baby while another baby, held by an adult, glares at it with a jealous scowl." loading="lazy"></figure>
 <figure><img src="/classics/confessions/a-restless-heart/img/p03-1200.webp" srcset="/classics/confessions/a-restless-heart/img/p03-640.webp 640w, /classics/confessions/a-restless-heart/img/p03-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="2133" alt="A Roman harbor town at night seen from above, ships in the harbor and one lamp lit in a tower beside the church." loading="lazy"></figure>
@@ -186,7 +198,9 @@ footer.site li{margin:4px 0}
 <figure><img src="/classics/confessions/a-restless-heart/img/p20-1200.webp" srcset="/classics/confessions/a-restless-heart/img/p20-640.webp 640w, /classics/confessions/a-restless-heart/img/p20-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="A small child holds an adult&#x27;s hand in a busy market street with a donkey and a crowd." loading="lazy"></figure>
 <figure><img src="/classics/confessions/a-restless-heart/img/p21-1200.webp" srcset="/classics/confessions/a-restless-heart/img/p21-640.webp 640w, /classics/confessions/a-restless-heart/img/p21-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="A boy with a wax writing tablet stands at the dark doorway of a schoolroom while a hand rests on his shoulder." loading="lazy"></figure>
 <figure><img src="/classics/confessions/a-restless-heart/img/p22-1200.webp" srcset="/classics/confessions/a-restless-heart/img/p22-640.webp 640w, /classics/confessions/a-restless-heart/img/p22-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="1200" height="1600" alt="Pause card with three questions to think about, about restlessness, the soul as a house in ruins, and selfishness." loading="lazy"></figure></div>
-<div class="wrap"><p style="text-align:center;margin:32px 0"><a class="cta" href="/classics/confessions/the-boy-who-prayed-not-to-be-beaten/">Next episode</a></p>
+<div class="wrap"></div>
+<nav class="epnav" aria-label="Episodes (bottom)"><span class="gap"></span><a class="next" href="/classics/confessions/the-boy-who-prayed-not-to-be-beaten/" rel="next"><span class="d">Next episode &rsaquo;</span><span class="t">Book 1, Episode 2: The Boy Who Prayed Not to Be Beaten</span></a></nav>
+<div class="wrap">
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 <link rel="stylesheet" href="/assets/signup.css?v=wb2">
