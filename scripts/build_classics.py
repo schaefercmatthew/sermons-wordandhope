@@ -113,7 +113,7 @@ for i,(slug,ep,name,sub,chap) in enumerate(EPS):
 <div class="panels">{figs}</div>
 <div class="wrap">{nxt}{prev}
 <h2>About this series</h2>
-<p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. I am a pastor, and I wanted a way for people who would never open Augustine to meet him. <a href="/classics/confessions/">See the whole series</a>.</p></div>
+<p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p>{transcript(panels)}</details></div>'''
     ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Episode {ep})","description":f"Augustine's Confessions, Book 1, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":"2026-12-16","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
