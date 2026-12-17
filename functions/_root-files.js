@@ -491,6 +491,18 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://www.wordandhope.com/classics/confessions/the-boy-who-prayed-not-to-be-beaten/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/classics/confessions/smoke-and-wind/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
 `,
   },

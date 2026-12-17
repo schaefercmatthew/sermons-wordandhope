@@ -1,0 +1,179 @@
+{
+ "episode": 3,
+ "title": "Smoke and Wind",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "alt": "Title card: Confessions, Episode 3, Smoke and Wind. A recap of Episodes 1 and 2.",
+   "w": 1200,
+   "h": 1600,
+   "text": [
+    "Episode 3: Smoke and Wind",
+    "Previously",
+    "Augustine is a bishop telling the story of his life as a prayer to God. He has described his birth, his school years, the beatings, the baptism he nearly received, and the tears he shed for a made-up queen.",
+    "Retold in plain modern English from Book 1, part 3 of 3."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "alt": "A boy stands on a platform delivering a dramatic speech while classmates applaud.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "A boy finishes a speech and the room erupts. He gets the loudest cheers in the class.",
+   "augustine": "The boy who acted out the rage best won the praise, and that was me."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "alt": "The bishop sits at his desk at night, hand at his chin, remembering the applause.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "The bishop was that boy. He has not forgotten the applause.",
+   "augustine": "Why did that applause matter so much to me, my true life, my God? I was cheered above many boys my own age."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "alt": "A wide brown river carries rafts of children and scrolls toward a stormy sea while one man watches from the bank.",
+   "w": 1200,
+   "h": 2133,
+   "narrator": "Why does a boy chase applause like that? Augustine blames something bigger than one school.",
+   "augustine": "Human custom is a river. It sweeps children along into a great and frightening sea, and who can stand against it?"
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "alt": "A teacher reads from a scroll before a mural of an eagle holding lightning bolts, while boys listen.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Look at what the lessons held.",
+   "augustine": "In a play we studied, a young man points to a painting of Jupiter as his excuse. If a god does it, why shouldn't he? The words were polished. The lesson was poison."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "alt": "A boy rehearses a speech as Juno with his arm raised, while an elder watches from a doorway.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Then came the assignment: speak as Juno, queen of the Roman gods, furious that she cannot stop her enemy.",
+   "augustine": "We were made to follow the poets into their fictions, and to say in prose what they said in verse. The prize went to whoever made the anger and grief seem most real."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "alt": "The bishop at his desk, looking up, a thin curl of smoke drifting past the window.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Years later, he asks what all that practice was for.",
+   "augustine": "Was this all smoke and wind? Was there nothing better to train my mind on? Your praises, Lord, could have held up the young vine of my heart. Instead it was dragged off by empty trifles."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "alt": "A boy sits on a bench, ashamed, while a teacher points at his tablet and classmates laugh behind their hands.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "His teachers were strict about sounds and grammar.",
+   "augustine": "People work harder to avoid dropping the h in human being than to avoid hating a human being.",
+   "bubbles": [
+    "It is HUMAN. Say the H!"
+   ]
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "alt": "An orator in a toga points angrily at a man in a plain tunic while judges look on.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "The same polish follows them into adult life.",
+   "augustine": "A speaker will take care never to drop a single h, and then rage against a man until he is ruined. The words must be perfect, even when the heart is full of hate."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "alt": "A boy in a storeroom quietly slips a piece of bread into his tunic beside large clay jars.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He admits he was no innocent boy himself.",
+   "augustine": "I stole from my parents' storeroom and table, out of greed and to have something to trade for games."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "alt": "A boy laughs, running away with a ball, while angry boys chase him down a sunny street.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "And he cheated.",
+   "augustine": "I would cheat to win. And when I caught someone else cheating, I raged."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "alt": "A smiling boy sits cross-legged holding a handful of nuts and a ball, a sparrow at his feet.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He says these are the same sins grown-ups commit. Only the size changes.",
+   "augustine": "As a boy I fought over nuts, balls and sparrows."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "alt": "An older man grips tall stacks of gold coins, a model of an estate on the table beside him.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "In his world, owning people was one more kind of wealth.",
+   "augustine": "Later the fight is over gold, land and slaves, and the punishments get harsher than the cane. A little boy's sins and a great man's sins are the same sins."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "alt": "Four children laugh and hold hands on a sunny street, one carrying a doll.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Yet Jesus pointed to children as a picture of what God's kingdom is like.",
+   "augustine": "It was the small size of children that you, our King, held up as a sign of humility, when you said the kingdom of heaven belongs to such as these."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "alt": "The bishop sits at his desk with his eyes closed and open hands, giving thanks.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Then the bishop does something unexpected. He says thank you.",
+   "augustine": "Even for childhood alone, I owe you thanks. I was alive. I could feel. I looked after myself. I loved truth and hated being fooled. I had a good memory, I could talk, and friends made me glad."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "alt": "The bishop dips his pen to turn the page as the lamp burns low and dawn light enters.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "The lamp is low. The bishop dips his pen and turns the page.",
+   "augustine": "All of this was your gift. Keep it safe in me, so that I may stay with you."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "alt": "Silhouettes of three boys by a stone wall at night, one reaching up into a pear tree.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "A few years later, he will do something far worse than cheating at ball. And he will do it for no reason at all."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "alt": "Pause card with three questions about applause, doing what everyone does, and thanking God for childhood.",
+   "w": 1200,
+   "h": 1600,
+   "text": [
+    "Pause",
+    "Whose applause do you still work for?",
+    "What do you do only because everyone does?",
+    "What would you thank God for in your own childhood?",
+    "That is the end of Book 1.\nNext: Book 2, the pear tree."
+   ]
+  }
+ ]
+}

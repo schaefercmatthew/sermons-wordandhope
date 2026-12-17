@@ -1,333 +1,207 @@
 {
+ "episode": 1,
+ "title": "A Restless Heart",
  "panels": [
   {
-   "n": 2,
-   "alt": "A boy lies in bed in pain while his mother touches his forehead and his father stands behind her holding a small lamp.",
-   "file": "p02",
-   "narrator": "Thagaste, North Africa, about 1,600 years ago. A boy is in terrible pain and is sure he is dying.",
-   "bubbles": [
-    "Mother, I want to be baptized!"
-   ],
+   "n": 1,
+   "file": "p01",
+   "alt": "Title card: Classics of the Faith, Confessions, Episode 1, A Restless Heart. A short introduction to who Augustine was.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "text": [
+    "Episode 1: A Restless Heart",
+    "Who was Augustine?",
+    "Augustine (354 to 430) grew up in North Africa, became a teacher, and later a bishop. He is one of the most influential thinkers in Christian history. Around the year 397 he wrote the Confessions, often called the first Western autobiography.",
+    "Retold in plain modern English from Book 1, part 1 of 3."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "alt": "A mother holds a nursing baby while another baby, held by an adult, glares at it with a jealous scowl.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Are babies innocent? Augustine says he once saw proof that they are not."
   },
   {
    "n": 3,
-   "alt": "Monica runs through a dark street at night, carrying a burning torch, her cloak flying behind her.",
    "file": "p03",
-   "narrator": "His mother, Monica, believes baptism washes away sins. She will not let him die without it.",
-   "bubbles": [
-    "Hurry! Please!"
-   ],
+   "alt": "A Roman harbor town at night seen from above, ships in the harbor and one lamp lit in a tower beside the church.",
    "w": 1200,
-   "h": 1600
+   "h": 2133,
+   "narrator": "Hippo Regius, a Roman harbor town in North Africa. The year is 397. One lamp burns late in a tower by the church."
   },
   {
    "n": 4,
-   "alt": "The boy sits up in bed, recovered, while his mother and an older man stand in the doorway.",
    "file": "p04",
-   "narrator": "Then the pain passes, and the baptism is put off. Many families of the time waited, afraid of sinning after being cleansed.",
-   "bubbles": [
-    "Leave him alone. Let him do as he likes. He is not baptized yet."
-   ],
+   "alt": "The bishop's hand holds a pen over a blank page by lamplight.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "The bishop is writing a book unlike any before it. It is addressed to God, not to readers. He calls it the Confessions, which here means both admitting wrongs and giving praise.",
+   "augustine": "You are great, Lord, and worthy of great praise."
   },
   {
    "n": 5,
-   "alt": "Augustine as a bishop sits at a desk at night, his hand at his chin, thinking, with an oil lamp and an open book.",
    "file": "p05",
-   "narrator": "More than thirty years later, that boy is a bishop. He is still thinking about that night.",
-   "augustine": "Nobody says of a sick body, let him be hurt more, he is not healed yet. Why did we say it about a soul?",
+   "alt": "Augustine the bishop writes at his desk, wrapped in a warm glow of lamplight, with handwritten words above him.",
    "w": 1200,
-   "h": 1600
+   "h": 2133,
+   "hand": "You made us for yourself, and our hearts are restless until they rest in you."
   },
   {
    "n": 6,
-   "alt": "A Roman harbor town at night, with white flat-roofed houses, ships in the harbor and one lit window in a tower beside the church.",
    "file": "p06",
-   "narrator": "Hippo Regius, a Roman harbor town in North Africa. The year is 397. One lamp burns late in a tower by the church.",
+   "alt": "The bishop stands at a dark window, one hand on the frame, puzzled, with an open book and lamp behind him.",
    "w": 1200,
-   "h": 2133
+   "h": 1600,
+   "narrator": "Almost at once, he runs into a puzzle.",
+   "augustine": "How can I call on you if I do not know you? And how can I know you without calling on you first?"
   },
   {
    "n": 7,
-   "alt": "Close-up of a hand holding a pen above a blank page, with an oil lamp burning beside it.",
    "file": "p07",
-   "narrator": "Augustine is writing a book unlike any before it: a long prayer about his own life. He calls it the Confessions, which here means both admitting wrongs and giving praise.",
-   "augustine": "You are great, Lord, and worthy of great praise.",
+   "alt": "A small figure at a stone window looks up at a vast night sky full of stars.",
    "w": 1200,
-   "h": 1600
+   "h": 2081,
+   "narrator": "He looks up at the night sky, and the puzzle gets bigger.",
+   "augustine": "Heaven and earth cannot hold you, yet you fill them. So how could there be room for you in me?"
   },
   {
    "n": 8,
-   "alt": "Augustine writes at his desk by lamplight, a glow around him, with the famous line from the book written large on the dark wall.",
    "file": "p08",
-   "augustine": "You made us for yourself, and our hearts are restless until they rest in you.",
-   "handwritten": true,
+   "alt": "A small stone house at night with a crack in its wall and its door open, light spilling out.",
    "w": 1200,
-   "h": 2133
+   "h": 1600,
+   "narrator": "He pictures his soul as a house.",
+   "augustine": "My soul is a house too small for you. Make it bigger. It is falling apart, so repair it. And I know it holds things that offend you."
   },
   {
    "n": 9,
-   "alt": "A single oil lamp whose glow fills the whole panel, turning from night into daylight.",
    "file": "p09",
+   "alt": "The bishop looks upward in prayer, lamp and window beside him.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "Then he asks for something simpler than an answer.",
+   "augustine": "Say to my soul, I am your salvation. I will run toward that voice and take hold of you."
   },
   {
    "n": 10,
-   "alt": "A sunlit street in Thagaste with whitewashed flat-roofed houses, a well and a woman carrying a jar.",
    "file": "p10",
-   "narrator": "Thagaste, November 354.",
-   "augustine": "Restless. Yes. But where did it begin?",
+   "alt": "A single oil lamp glows in a pool of golden light, a wordless pause.",
    "w": 1200,
    "h": 1600
   },
   {
    "n": 11,
-   "alt": "Monica holds her baby in her arms while his father, Patricius, stands in the doorway behind her.",
    "file": "p11",
-   "narrator": "His mother, Monica, is a devout Christian. His father, Patricius, is not.",
-   "augustine": "Lord, I do not remember being born. I only know my parents because they told me.",
+   "alt": "A quiet street in Thagaste in the 4th century, a small figure walking away from us.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "Thagaste, November 354.",
+   "augustine": "Restless. Yes. But where did it begin?"
   },
   {
    "n": 12,
-   "alt": "A baby smiles in his sleep, swaddled in a wooden cradle.",
    "file": "p12",
-   "narrator": "A bishop cannot remember being a baby either, so he studies the babies around him.",
-   "augustine": "At first I smiled only in my sleep. Later I smiled awake. That is what I was told, and what I see in every baby.",
+   "alt": "Monica holds her newborn son while his father, Patricius, stands in the doorway.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "His mother, Monica, is a devout Christian. His father, Patricius, is not.",
+   "augustine": "I do not remember being born. I only know my parents because they told me."
   },
   {
    "n": 13,
-   "alt": "A swaddled baby cries in his cradle, face red and fists clenched.",
    "file": "p13",
-   "narrator": "Then he turns to himself.",
-   "augustine": "I cried for things that would have hurt me. I lashed out at grown-ups who would not obey me.",
+   "alt": "Monica holds the baby while another woman, a nurse, stands beside her with folded cloths.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "His first meal arrives through other people's hands.",
+   "augustine": "My mother and my nurses did not fill their own milk. You gave it through them, and you made them glad to give it."
   },
   {
    "n": 14,
-   "alt": "A mother nurses one baby while another baby, held in a nurse's arms, glares at them.",
    "file": "p14",
-   "augustine": "I have seen a baby grow jealous. It turned pale and glared at the baby nursing beside it.",
+   "alt": "A baby sleeps in a wooden cradle with a faint smile, an adult hand resting on the edge.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "A bishop cannot remember being a baby either, so he studies the babies around him.",
+   "augustine": "At first I smiled only in my sleep. Later I smiled awake. That is what I was told, and what I see in every baby."
   },
   {
    "n": 15,
-   "alt": "Augustine the bishop writes at his desk by lamplight in a stone room, a starry night in the window behind him.",
    "file": "p15",
-   "narrator": "This is his boldest claim, and people still argue about it. He does not call babies wicked.",
-   "augustine": "A baby is innocent because its body is weak, not because its will is good.",
+   "alt": "A baby in a cradle cries hard, red faced, fists raised.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "Then he turns to himself.",
+   "augustine": "I cried for things that would have hurt me. I lashed out at grown-ups who would not obey me."
   },
   {
    "n": 16,
-   "alt": "A toddler sits on the floor reaching toward a jug in his mother's hand, mouth open as he tries to say the word.",
    "file": "p16",
-   "narrator": "Then comes language.",
-   "augustine": "Nobody taught me to speak. I watched them point and I tried the sounds. Then I used my first words to ask for what I wanted.",
+   "alt": "The bishop rereads a page he has written, smiling ruefully, with a blurred manuscript in front.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "He rereads his own words with a thin, rueful smile.",
+   "augustine": "I have seen a baby grow jealous. It could not even speak, yet it turned pale and glared at the baby nursing beside it."
   },
   {
    "n": 17,
-   "alt": "A laughing boy runs down a sunny street holding a ball while three other boys chase him, one of them angry.",
    "file": "p17",
-   "narrator": "As a boy, he loves to play.",
-   "augustine": "I would cheat to win. And if I caught someone else cheating, I raged.",
+   "alt": "The bishop writes at his desk, head slightly shaking, lamp burning beside him.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "This is his boldest claim, and people still argue about it. He does not call babies wicked.",
+   "augustine": "A baby is innocent because its body is weak, not because its will is good."
   },
   {
    "n": 18,
-   "alt": "Monica kneels and traces the sign of the cross on her son's forehead.",
    "file": "p18",
-   "narrator": "As a small boy he is marked with the cross and given salt, the church's sign that a child belongs to Christ.",
-   "bubbles": [
-    "You belong to Christ, my son."
-   ],
+   "alt": "A toddler looks up at a pointing adult hand while a large clay jug stands beside him.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "Then comes language.",
+   "augustine": "Nobody sat me down and taught me words. I watched them name a thing and turn toward it, and I tried the sounds."
   },
   {
    "n": 19,
-   "alt": "A small boy laughs with a nurse and two other children in a sunny courtyard, passing a wooden toy between them.",
    "file": "p19",
-   "narrator": "School begins with a battle over language.",
-   "augustine": "Latin I learned from nurses and playmates, with no fear and no punishment. I wanted to speak, so I did.",
+   "alt": "Monica gestures with a jug while her toddler reaches toward it and tries to speak.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "Words become a tool for wanting.",
+   "augustine": "Slowly I learned what the words meant. Then I used them to ask for what I wanted."
   },
   {
    "n": 20,
-   "alt": "A stern schoolmaster points at a writing tablet while the boy looks down, unhappy, and a cane hangs at the teacher's side.",
    "file": "p20",
-   "narrator": "Greek was different.",
-   "augustine": "I understood none of it. The threats and the rod only taught me to hate it.",
-   "bubbles": [
-    "Again. Read it again."
-   ],
+   "alt": "A small child holds an adult's hand in a busy market street with a donkey and a crowd.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "Words open the door to everyone else.",
+   "augustine": "So I sailed deeper into the stormy life of human beings, still under my parents' orders and the nod of my elders."
   },
   {
    "n": 21,
-   "alt": "A boy in a schoolroom clasps his hands in prayer while a schoolmaster stands over him holding a rod and the other boys look down.",
    "file": "p21",
-   "narrator": "School in Roman Africa meant the rod.",
-   "augustine": "I prayed to you not to be beaten at school.",
+   "alt": "A boy with a wax writing tablet stands at the dark doorway of a schoolroom while a hand rests on his shoulder.",
    "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "narrator": "Then it was time for school."
   },
   {
    "n": 22,
-   "alt": "The boy sits at his bench with a writing tablet and smiles toward a friend at the window holding up a ball, while the teacher's back is turned.",
    "file": "p22",
-   "narrator": "Then a friend appears at the window.",
-   "augustine": "I knew I ought to study. I wanted to play more.",
-   "bubbles": [
-    "Augustine! Come out and play!"
-   ],
+   "alt": "Pause card with three questions to think about, about restlessness, the soul as a house in ruins, and selfishness.",
    "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 23,
-   "alt": "A schoolmaster holds up a ball and glares down at the boy, who stands with his head lowered.",
-   "file": "p23",
-   "narrator": "So the rod came.",
-   "augustine": "I played because I loved it, and I loved to win.",
-   "bubbles": [
-    "Playing ball again? Where are your letters?"
-   ],
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 24,
-   "alt": "Two men laugh at a table while a boy sits crying beside them and his mother stands with her arms crossed, looking worried.",
-   "file": "p24",
-   "narrator": "His prayers did not stop it.",
-   "augustine": "My elders, even my own parents, meant me no harm, but they laughed at my beatings.",
-   "bubbles": [
-    "Ha! He will learn."
-   ],
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 25,
-   "alt": "Merchants argue angrily over coins and scrolls at a market table while a small boy watches.",
-   "file": "p25",
-   "narrator": "But look at what grown-ups do all day.",
-   "augustine": "Adults call their own idle pursuits business. In a boy it is called play, and the boy is beaten for it.",
-   "bubbles": [
-    "That is my price! You cheated me!"
-   ],
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 26,
-   "alt": "A teacher throws up his arms in a rage while another teacher stands calmly and the students watch in fear.",
-   "file": "p26",
-   "narrator": "A teacher loses a debate to another teacher, and he is furious.",
-   "augustine": "He was more bitter and jealous over that loss than I ever was over losing at ball.",
-   "bubbles": [
-    "I was robbed! The judges are fools!"
-   ],
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 27,
-   "alt": "Augustine the bishop stands at a window at night with one hand on the stone sill, looking out at the stars.",
-   "file": "p27",
-   "narrator": "Now the bishop sees it. Force can hold a wild heart back for a while. It cannot change it.",
-   "augustine": "The ones who beat me had the same restless hearts I had.",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 28,
-   "alt": "Augustine the bishop bows his head with hands folded in prayer beside a burning lamp.",
-   "file": "p28",
-   "narrator": "He does not call the beatings right.",
-   "augustine": "They did not do well. But through them you did well for me.",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 29,
-   "alt": "A boy stands in a courtyard giving a dramatic speech with one arm outstretched while classmates applaud and a teacher looks on.",
-   "file": "p29",
-   "narrator": "He trained as a speaker by playing famous characters. His class assignment: the furious speech of the goddess Juno.",
-   "augustine": "The boy who acted out the rage best won the praise, and that was me. What good was that?",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 30,
-   "alt": "A teacher leans over a red-faced boy who is staring at his tablet while classmates laugh behind their hands.",
-   "file": "p30",
-   "narrator": "His teachers were strict about sounds and grammar.",
-   "augustine": "People work harder to avoid dropping the h in human being than to avoid hating a human being.",
-   "bubbles": [
-    "It is HUMAN. Say the H!"
-   ],
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 31,
-   "alt": "A boy weeps over a scroll showing a drawing of a queen on a funeral pyre.",
-   "file": "p31",
-   "narrator": "The same school gave him the Aeneid, a Roman epic. Dido, queen of Carthage, kills herself for love.",
-   "augustine": "I wept for Dido's death, while my own soul was dying far from you, and my eyes stayed dry.",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 32,
-   "alt": "The older Augustine weeps as he writes by lamplight.",
-   "file": "p32",
-   "narrator": "Years later, he weeps for that boy instead.",
-   "augustine": "What is sadder than someone who weeps over a made-up queen and feels no pity for himself?",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 33,
-   "alt": "Monica stands in a doorway with tears on her face, hands folded in prayer.",
-   "file": "p33",
-   "narrator": "Through all of it, Monica does not argue. She prays, and she will keep praying for years.",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 34,
-   "alt": "At night, three boys in silhouette crouch by a stone wall while one reaches up into a pear tree.",
-   "file": "p34",
-   "narrator": "A few years later, he will do something far worse than cheating at ball. And he will do it for no reason at all.",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "n": 35,
-   "alt": "Augustine the bishop dips his pen at his desk beside a low lamp.",
-   "file": "p35",
-   "narrator": "The lamp is low, and the bishop dips his pen.",
-   "augustine": "I will tell it all, Lord, even the part that shames me.",
-   "w": 1200,
-   "h": 1600
+   "h": 1600,
+   "text": [
+    "Pause",
+    "What do you reach for when you feel restless?",
+    "Augustine calls his soul a house in ruins. What in yours needs God's repair?",
+    "When do you first remember being selfish? Where do you see it in you now?",
+    "Next: The Boy Who Prayed Not to Be Beaten\nBook 1, part 2 of 3"
+   ]
   }
  ]
 }

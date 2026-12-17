@@ -63,7 +63,7 @@ export async function onRequest(context) {
     return Response.redirect("https://www.wordandhope.com" + path + url.search, 301);
   }
   if (path === "/pastors-planner-2027") return Response.redirect(url.origin + "/pastors-planner-2027/" + url.search, 301);
-  if (path === "/classics" || path === "/classics/confessions" || path === "/classics/confessions/a-restless-heart") return Response.redirect(url.origin + path + "/" + url.search, 301);
+  if (["/classics", "/classics/confessions", "/classics/confessions/a-restless-heart", "/classics/confessions/the-boy-who-prayed-not-to-be-beaten", "/classics/confessions/smoke-and-wind"].includes(path)) return Response.redirect(url.origin + path + "/" + url.search, 301);
   if (path === "/fasting-book") return Response.redirect(url.origin + "/fasting-book/" + url.search, 301);
 
   if (Object.hasOwn(ROOT_FILES, path)) {
