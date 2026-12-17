@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Build /classics/, /classics/confessions/ and the three episode pages from classics/confessions/<slug>/panels.json.
+Run from the repo root. Safe to run twice."""
+import json, html, re
+SITE="https://www.wordandhope.com"
+e=html.escape
+CF="classics/confessions"
+head_css=open("pastors-planner-2027/index.html",encoding="utf-8").read()
+css=re.search(r"<style>(.*?)</style>",head_css,re.S).group(1)
+EXTRA="""
+.panels{max-width:800px;margin:0 auto;padding:0}
+.panels figure{margin:0}
+.panels img{width:100%;height:auto;display:block}
+.tx{max-width:720px;margin:0 auto;padding:0 20px}
+.tx details{border-top:1px solid var(--rule);padding:14px 0}
+.tx summary{font-family:var(--sans);cursor:pointer;font-weight:600}
+.tx p{margin:.5em 0}
+.tx .n{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.card{border:1px solid var(--rule);background:#fff8;padding:20px 24px;margin:20px 0}
+.questions li{margin:.6em 0}
+.crumbs{font-family:var(--sans);font-size:14px;color:var(--muted);margin:18px 0 0}
+"""
+def page(path,title,desc,body,og,ld,extra_head=""):
+    canon=f"{SITE}/{path}"
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Word and Hope">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{og}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld,indent=1)}</script>
+<style>{css}{EXTRA}</style>
+</head>
+<body>
+<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
+<nav><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<main>
+{body}
+</main>
+<footer class="site"><div class="wide">
+<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
+<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
+<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope. Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
+</div></footer>
+</body></html>
+'''
+OG=f"{SITE}/{CF}/a-restless-heart/img/p05-1200.webp"
+def w(p,s):
+    import os; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w",encoding="utf-8").write(s)
+
+
+EPS=[("a-restless-heart",1,"A Restless Heart","Praise, a puzzle, a ruined house, and a baby who glared.","Chapters 1 to 8"),
+("the-boy-who-prayed-not-to-be-beaten",2,"The Boy Who Prayed Not to Be Beaten","School, play, a sickbed, and two languages.","Chapters 9 to 15"),
+("smoke-and-wind",3,"Smoke and Wind","Applause, custom, boyhood sins, and a prayer of thanks.","Chapters 16 to 20")]
+GUIDE=f"/{CF}/book-1-reading-companion.pdf"
+ENDPOINT="https://assets.mailerlite.com/jsonp/2843084/forms/207059235892102653/subscribe"
+def signup(ep):
+    nxt="" if ep==3 else " I will also let you know when the next series is out."
+    return f'''<link rel="stylesheet" href="/assets/signup.css?v=wb2">
+<section class="wh-signup" id="guide" data-endpoint="{ENDPOINT}"><div class="wh-in">
+<div class="wh-copy"><p class="wh-kicker">Free printable guide</p>
+<h2>Go deeper than the comic</h2>
+<p>The Book 1 Reading Companion is a 12-page printable for all three episodes. It has a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, an honest note on what the comic added, and a five-day reading and writing plan. Enter your email and I will send it to you.{nxt}</p></div>
+<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the guide</button></form>
+<p class="wh-msg" role="status" aria-live="polite"></p>
+<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p></div>
+</div></section>
+<script src="/assets/signup.js?v=wb2" defer></script>'''
+def fig(slug,p,first):
+    f=p["file"]; E=f"/{CF}/{slug}/img"
+    load='fetchpriority="high"' if first else 'loading="lazy"'
+    return f'<figure><img src="{E}/{f}-1200.webp" srcset="{E}/{f}-640.webp 640w, {E}/{f}-1200.webp 1200w" sizes="(max-width:800px) 100vw, 800px" width="{p["w"]}" height="{p["h"]}" alt="{e(p["alt"])}" {load}></figure>'
+def transcript(panels):
+    tx=[]
+    for p in panels:
+        bits=[f'<span class="n">Panel {p["n"]}.</span> {e(p["alt"])}']
+        for t in p.get("text",[]): bits.append(e(t))
+        if p.get("narrator"): bits.append(f'Narrator: {e(p["narrator"])}')
+        if p.get("augustine"): bits.append(f'Augustine: {e(p["augustine"])}')
+        if p.get("hand"): bits.append(f'Handwritten line: {e(p["hand"])}')
+        for b in p.get("bubbles",[]): bits.append(f'Speech: {e(b)}')
+        tx.append("<p>"+"<br>".join(bits)+"</p>")
+    return "".join(tx)
+for i,(slug,ep,name,sub,chap) in enumerate(EPS):
+    panels=json.load(open(f"{CF}/{slug}/panels.json"))["panels"]
+    figs="\n".join(fig(slug,p,k==0) for k,p in enumerate(panels))
+    OGE=f"{SITE}/{CF}/{slug}/img/p02-1200.webp"
+    if ep<3:
+        ns=EPS[i+1]; nxt=f'<p style="text-align:center;margin:32px 0"><a class="cta" href="/{CF}/{ns[0]}/">Next episode</a></p>'
+    else:
+        nxt='<p style="text-align:center;margin:32px 0">That is the end of Book 1. The next book follows the pear tree.</p>'
+    prev="" if ep==1 else f' <a href="/{CF}/{EPS[i-1][0]}/">Previous: Episode {EPS[i-1][1]}</a>'
+    body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Episode {ep}</p>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode {ep} of 3 &middot; Book 1, {chap.lower()}</p>
+<h1>{e(name)}: Augustine&rsquo;s Confessions as a Web Comic</h1>
+<p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book 1, retold in plain modern English. Scroll down to read.</p></section></div>
+<div class="panels">{figs}</div>
+<div class="wrap">{nxt}{prev}
+<h2>About this series</h2>
+<p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
+{signup(ep)}
+<div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p>{transcript(panels)}</details></div>'''
+    ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Episode {ep})","description":f"Augustine's Confessions, Book 1, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":"2026-12-16","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
+    w(f"{CF}/{slug}/index.html",page(f"{CF}/{slug}/",f"{name}: Augustine's Confessions as a Web Comic | Word and Hope",f"Episode {ep} of 3. Augustine's Confessions, Book 1, {chap.lower()}, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.",body,OGE,ld))
+
+# --- series page
+cards="".join(f'<h2>Episode {ep}: {e(name)}</h2><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EPS)
+t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
+sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Book 1 in three episodes</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
+<p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
+<img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
+<h2>Who was Augustine?</h2>
+<p>Augustine (354 to 430) grew up in North Africa, became a teacher, and later a bishop. He is one of the most influential thinkers in Christian history. Around the year 397 he wrote the <em>Confessions</em>, often called the first Western autobiography.</p>
+{cards}
+<div class="card"><p><strong>Free printable.</strong> The <a href="{GUIDE}">Book 1 Reading Companion</a> goes deeper than the comic, with a chapter map, deeper questions, a glossary and a five-day plan. Sign up under any episode and I will send it to you.</p></div>
+<h2>Coming next</h2>
+<p>Book 2 follows the pear tree.</p></div>'''
+sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
+w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Book 1 in three episodes, free to read with a printable reading companion.",sb,OG,sld))
+
+# --- hub
+hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><p class="kicker">Classics of the Faith</p><h1>The great Christian books, retold as short comics</h1>
+<p class="sub">Public-domain classics in plain modern English, with art made for the web. Free to read.</p></section>
+<h2>Confessions</h2><p>Augustine&rsquo;s story of a restless heart. Book 1 in three episodes.</p>
+<p><a class="cta" href="/{CF}/">See the series</a> <a class="cta ghost" href="/{CF}/a-restless-heart/">Start Episode 1</a></p></div>'''
+hld={"@context":"https://schema.org","@type":"CollectionPage","name":"Classics of the Faith","url":f"{SITE}/classics/"}
+w("classics/index.html",page("classics/","Classics of the Faith: Christian Classics as Web Comics | Word and Hope","Public-domain Christian classics retold in plain modern English as short illustrated web comics. Start with Augustine's Confessions.",hb,OG,hld))
+print("built")
