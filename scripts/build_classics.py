@@ -68,6 +68,9 @@ def w(p,s):
 EPS=[("a-restless-heart",1,"A Restless Heart","Praise, a puzzle, a ruined house, and a baby who glared.","Chapters 1 to 8"),
 ("the-boy-who-prayed-not-to-be-beaten",2,"The Boy Who Prayed Not to Be Beaten","School, play, a sickbed, and two languages.","Chapters 9 to 15"),
 ("smoke-and-wind",3,"Smoke and Wind","Applause, custom, boyhood sins, and a prayer of thanks.","Chapters 16 to 20")]
+EPS2=[("sixteen",1,"Sixteen","Idle days, thorns of desire, a mother's warning, and a road at night.","Chapters 1 to 3"),
+("for-no-reason",2,"For No Reason","A pear tree, a gang of friends, and one question: why did I do it?","Chapters 4 to 10")]
+BK={1:EPS,2:EPS2}
 GUIDE=f"/{CF}/book-1-reading-companion.pdf"
 ENDPOINT="https://assets.mailerlite.com/jsonp/2843084/forms/207059235892102653/subscribe"
 def signup(ep=None):
@@ -96,49 +99,60 @@ def transcript(panels):
         for b in p.get("bubbles",[]): bits.append(f'Speech: {e(b)}')
         tx.append("<p>"+"<br>".join(bits)+"</p>")
     return "".join(tx)
-for i,(slug,ep,name,sub,chap) in enumerate(EPS):
-    panels=json.load(open(f"{CF}/{slug}/panels.json"))["panels"]
-    figs="\n".join(fig(slug,p,k==0) for k,p in enumerate(panels))
-    OGE=f"{SITE}/{CF}/{slug}/img/p02-1200.webp"
-    if ep<3:
-        ns=EPS[i+1]; nxt=f'<p style="text-align:center;margin:32px 0"><a class="cta" href="/{CF}/{ns[0]}/">Next episode</a></p>'
-    else:
-        nxt='<p style="text-align:center;margin:32px 0">That is the end of Book 1. The next book follows the pear tree.</p>'
-    prev="" if ep==1 else f' <a href="/{CF}/{EPS[i-1][0]}/">Previous: Episode {EPS[i-1][1]}</a>'
-    body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Episode {ep}</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode {ep} of 3 &middot; Book 1, {chap.lower()}</p>
+def build_book(bn,EL):
+    N=len(EL)
+    for i,(slug,ep,name,sub,chap) in enumerate(EL):
+        panels=json.load(open(f"{CF}/{slug}/panels.json"))["panels"]
+        figs="\n".join(fig(slug,p,k==0) for k,p in enumerate(panels))
+        OGE=f"{SITE}/{CF}/{slug}/img/p02-1200.webp"
+        if ep<N:
+            ns=EL[i+1]; nxt=f'<p style="text-align:center;margin:32px 0"><a class="cta" href="/{CF}/{ns[0]}/">Next episode</a></p>'
+        elif bn in BK and bn+1 in BK:
+            nb=BK[bn+1][0]
+            nxt=f'<p style="text-align:center;margin:32px 0">That is the end of Book {bn}. Book {bn+1} follows the pear tree.<br><br><a class="cta" href="/{CF}/{nb[0]}/">Start Book {bn+1}</a></p>'
+        else:
+            nxt=f'<p style="text-align:center;margin:32px 0">That is the end of Book {bn}. Next: Book {bn+1}, Carthage.</p>'
+        prev="" if ep==1 else f' <a href="/{CF}/{EL[i-1][0]}/">Previous: Episode {EL[i-1][1]}</a>'
+        lab=f"Episode {ep}" if bn==1 else f"Book {bn}, Episode {ep}"
+        body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; {lab}</p>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode {ep} of {N} &middot; Book {bn}, {chap.lower()}</p>
 <h1>{e(name)}: Augustine&rsquo;s Confessions as a Web Comic</h1>
-<p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book 1, retold in plain modern English. Scroll down to read.</p></section></div>
+<p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book {bn}, retold in plain modern English. Scroll down to read.</p></section></div>
 <div class="panels">{figs}</div>
 <div class="wrap">{nxt}{prev}
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p>{transcript(panels)}</details></div>'''
-    ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Episode {ep})","description":f"Augustine's Confessions, Book 1, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":"2026-12-16","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
-    w(f"{CF}/{slug}/index.html",page(f"{CF}/{slug}/",f"{name}: Augustine's Confessions as a Web Comic | Word and Hope",f"Episode {ep} of 3. Augustine's Confessions, Book 1, {chap.lower()}, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.",body,OGE,ld))
+        ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Book {bn}, Episode {ep})","description":f"Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":"2026-12-16" if bn==1 else "2026-12-17","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
+        w(f"{CF}/{slug}/index.html",page(f"{CF}/{slug}/",f"{name}: Augustine's Confessions as a Web Comic | Word and Hope",f"Episode {ep} of {N}. Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.",body,OGE,ld))
+for bn,EL in BK.items(): build_book(bn,EL)
 
 # --- series page
-cards="".join(f'<h2>Episode {ep}: {e(name)}</h2><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EPS)
+cards="".join(f'<h2>Book {bn}</h2>'+"".join(f'<h3>Episode {ep}: {e(name)}</h3><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EL) for bn,EL in BK.items())
 t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
 sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Book 1 in three episodes</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 and 2 in five episodes</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
 <p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
 <img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
 <h2>Who was Augustine?</h2>
 <p>Augustine (354 to 430) grew up in North Africa, became a teacher, and later a bishop. He is one of the most influential thinkers in Christian history. Around the year 397 he wrote the <em>Confessions</em>, often called the first Western autobiography.</p>
 {cards}
-<div class="card"><p><strong>Free downloads.</strong> The Book 1 Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a five-day plan. Reading is free. Enter your email under any episode and I will send you the PDF.</p></div>
+<div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a five-day plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
 <h2>Coming next</h2>
-<p>Book 2 follows the pear tree.</p></div>'''
+<p>Book 3 follows Augustine to Carthage.</p></div>'''
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
-w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Book 1 in three episodes, free to read with a printable reading companion.",sb,OG,sld))
+w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 and 2 in five episodes, free to read with a printable reading companion.",sb,OG,sld))
 
 # --- hub (Library): the front door for Classics of the Faith
 BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS],
  text="In progress. The plain-English text of Book 1 will be posted here for free reading.",
- guide="Book 1 Reading Companion, a 12-page printable for all three episodes.")]
+ guide="Book 1 Reading Companion, a 12-page printable for all three episodes."),
+dict(n=2,work="Confessions",title="Book 2: The Pear Tree",blurb="Augustine at sixteen, a night in an orchard, and the question he cannot stop asking: why did I do it?",
+ eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS2],
+ text="In progress. The plain-English text of Book 2 will be posted here for free reading.",
+ guide="Book 2 Reading Companion, a printable for both episodes.")]
 def book_card(b):
     eps="".join(f'<li><a href="/{CF}/{slug}/">Episode {ep}: {e(name)}</a> <span class="n">{e(chap)}</span></li>' for slug,ep,name,chap in b["eps"])
     return f'''<div class="card"><h2 style="margin-top:0">{e(b["title"])}</h2><p>{e(b["blurb"])}</p>

@@ -1,0 +1,184 @@
+{
+ "episode": 1,
+ "book": 2,
+ "title": "Sixteen",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "alt": "Title card: Confessions, Book 2, Episode 1, Sixteen. A recap of Book 1.",
+   "w": 1200,
+   "h": 1600,
+   "text": [
+    "Book 2, Episode 1: Sixteen",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. In Book 1 he told of his childhood: a stubborn baby, a harsh school, a hunger for applause, and small sins that were the same sins grown men commit. Now he is sixteen.",
+    "Retold in plain modern English from Book 2, part 1 of 2.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "alt": "Sixteen-year-old Augustine lies on a flat rooftop with his hands behind his head, staring at the sky above the town.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "The year he turned sixteen, Augustine had nothing to do.",
+   "augustine": "I spent that year idle at home, and the thorns of desire grew over my head."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "alt": "The bishop sits at his desk by lamplight with one hand on his forehead and an open book in front of him.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "The bishop remembers that year. He does not remember it fondly.",
+   "augustine": "I want to remember my ugly past, Lord, not because I love it, but so that I can love you."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "alt": "A teenage Augustine with a satchel walks a dirt road through olive groves toward a hill town.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He had been studying in the nearby town of Madaura. Then his studies stopped. His father was saving money to send him to Carthage, the big city, and that took time."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "alt": "His father counts coins from a small purse at a wooden table.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "His father was a poor man, and people praised him for stretching his money to send his son away to school.",
+   "augustine": "Many richer men did not do as much for their sons."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "alt": "Augustine sits alone on a stone bench inside an arch of thorny vines.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Meanwhile, no one was tending the boy himself.",
+   "augustine": "No one reached out to pull the thorns up."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "alt": "Augustine sits on his bed at night with his head in his hands, the shadow of thorns on the wall behind him.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He was sixteen, and desire had taken over. He does not describe it. He only says that it ruled him.",
+   "augustine": "I was swept away by it, and I sank deeper."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "alt": "The older Augustine sits at his desk with both hands open, looking sad.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Looking back, he wishes someone had pointed those desires toward marriage.",
+   "augustine": "If only someone had given them a right place to rest."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "alt": "His father speaks happily to Monica across a table while she looks worried and twists the end of her headscarf.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "One day his father noticed that his son was grown. He was delighted and told Monica, thinking of grandchildren."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "alt": "Monica kneels beside a table in a stone room, praying with trembling hands.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Monica was not delighted. She was afraid.",
+   "augustine": "She trembled with a holy fear for me."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "alt": "Monica speaks to Augustine in a courtyard while he stands with his arms crossed, looking down.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "She took him aside and warned him not to give in to sexual sin, and never to go near another man's wife.",
+   "augustine": "It sounded like a mother's worry to me, and I was ashamed to obey it."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "alt": "The bishop writes at his desk with a startled look.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Years later, the bishop sees what he missed.",
+   "augustine": "They were your words, and I did not know it. I thought you were silent and she was only talking."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "alt": "A wooden garden gate at night, overgrown with thorny vines, with a lamp glowing faintly behind it.",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "alt": "Augustine laughs in a street among four teenage friends who clap him on the shoulder.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He fell in with friends who bragged about their bad behavior.",
+   "augustine": "I was ashamed to be less wicked than they were."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "alt": "Augustine, arms wide, tells a story to a laughing group of boys in a narrow street.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He had not done as much as they had, so he made things up.",
+   "augustine": "Where I had done nothing, I pretended I had, so they would not think I was weak."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "alt": "His father points toward a city in the window and holds scrolls, while Monica stands beside him with her arms crossed, worried.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "His parents cared about his future. They were less worried about his soul.",
+   "augustine": "My family cared only that I should learn to speak well, not whether I was clean."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "alt": "The bishop writes at his desk at night, looking sad.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Where was God in all this? The bishop says he was silent, and Augustine kept drifting.",
+   "augustine": "I wandered farther from you, and my sorrows multiplied."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "alt": "Three boys walk down a moonlit road, one carrying a small lamp, toward a pear tree that hangs over a stone wall.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Then came a night, a road, and a tree."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "alt": "Pause card with three questions for reflection.",
+   "w": 1200,
+   "h": 1600,
+   "text": [
+    "Pause",
+    "Who in your life saw the thorns and said something? What did you do with it?",
+    "What advice have you dismissed because of who it came from?",
+    "When have you exaggerated what you did to fit in with a group?",
+    "Next: For No Reason",
+    "Book 2, part 2 of 2"
+   ]
+  }
+ ]
+}
