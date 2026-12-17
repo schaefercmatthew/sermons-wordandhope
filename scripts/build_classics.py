@@ -19,6 +19,17 @@ EXTRA="""
 .card{border:1px solid var(--rule);background:#fff8;padding:20px 24px;margin:20px 0}
 .questions li{margin:.6em 0}
 .crumbs{font-family:var(--sans);font-size:14px;color:var(--muted);margin:18px 0 0}
+nav.epnav{display:flex;gap:12px;max-width:800px;margin:0 auto;padding:16px 20px}
+nav.epnav a{flex:1 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px;padding:12px 16px;text-decoration:none;font-family:var(--sans);letter-spacing:0;border:1px solid var(--forest);line-height:1.35}
+nav.epnav a .d{font-size:15px;font-weight:600}
+nav.epnav a .t{font-size:13px;opacity:.85;overflow-wrap:anywhere}
+nav.epnav a.prev{background:transparent;color:var(--forest)}
+nav.epnav a.prev:hover{background:var(--card);color:var(--forest)}
+nav.epnav a.next{background:var(--forest);color:#f1eee6;text-align:right;margin-left:auto}
+nav.epnav a.next:hover{background:#12241f;color:#f1eee6}
+nav.epnav span.gap{flex:1 1 0}
+.endnote{text-align:center;margin:28px 0 0}
+@media (max-width:420px){nav.epnav{gap:8px;padding:14px 12px}nav.epnav a{padding:10px 12px}nav.epnav a .d{font-size:14px}nav.epnav a .t{font-size:12px}}
 """
 def page(path,title,desc,body,og,ld,extra_head=""):
     canon=f"{SITE}/{path}"
@@ -99,27 +110,40 @@ def transcript(panels):
         for b in p.get("bubbles",[]): bits.append(f'Speech: {e(b)}')
         tx.append("<p>"+"<br>".join(bits)+"</p>")
     return "".join(tx)
+# Every episode across every book, in reading order. Prev/next links come from this list,
+# so a new book added to BK links in automatically.
+ALL=[(bn,slug,ep,name) for bn,EL in sorted(BK.items()) for slug,ep,name,sub,chap in EL]
+def ep_label(bn,ep,name): return f"Book {bn}, Episode {ep}: {name}"
+def epnav(slug,where):
+    i=[a[1] for a in ALL].index(slug)
+    bits=[]
+    if i>0:
+        b,s2,ep,name=ALL[i-1]
+        bits.append(f'<a class="prev" href="/{CF}/{s2}/" rel="prev"><span class="d">&lsaquo; Previous episode</span><span class="t">{e(ep_label(b,ep,name))}</span></a>')
+    else: bits.append('<span class="gap"></span>')
+    if i<len(ALL)-1:
+        b,s2,ep,name=ALL[i+1]
+        bits.append(f'<a class="next" href="/{CF}/{s2}/" rel="next"><span class="d">Next episode &rsaquo;</span><span class="t">{e(ep_label(b,ep,name))}</span></a>')
+    return f'<nav class="epnav" aria-label="Episodes ({where})">{"".join(bits)}</nav>'
 def build_book(bn,EL):
     N=len(EL)
     for i,(slug,ep,name,sub,chap) in enumerate(EL):
         panels=json.load(open(f"{CF}/{slug}/panels.json"))["panels"]
         figs="\n".join(fig(slug,p,k==0) for k,p in enumerate(panels))
         OGE=f"{SITE}/{CF}/{slug}/img/p02-1200.webp"
-        if ep<N:
-            ns=EL[i+1]; nxt=f'<p style="text-align:center;margin:32px 0"><a class="cta" href="/{CF}/{ns[0]}/">Next episode</a></p>'
-        elif bn in BK and bn+1 in BK:
-            nb=BK[bn+1][0]
-            nxt=f'<p style="text-align:center;margin:32px 0">That is the end of Book {bn}. Book {bn+1} follows the pear tree.<br><br><a class="cta" href="/{CF}/{nb[0]}/">Start Book {bn+1}</a></p>'
-        else:
-            nxt=f'<p style="text-align:center;margin:32px 0">That is the end of Book {bn}. Next: Book {bn+1}, Carthage.</p>'
-        prev="" if ep==1 else f' <a href="/{CF}/{EL[i-1][0]}/">Previous: Episode {EL[i-1][1]}</a>'
+        endnote=""
+        if ep==N:
+            endnote=f'<p class="endnote">That is the end of Book {bn}.' + ("" if bn+1 in BK else f' Book {bn+1} is coming soon.') + '</p>'
         lab=f"Episode {ep}" if bn==1 else f"Book {bn}, Episode {ep}"
         body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; {lab}</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode {ep} of {N} &middot; Book {bn}, {chap.lower()}</p>
 <h1>{e(name)}: Augustine&rsquo;s Confessions as a Web Comic</h1>
 <p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book {bn}, retold in plain modern English. Scroll down to read.</p></section></div>
+{epnav(slug,"top")}
 <div class="panels">{figs}</div>
-<div class="wrap">{nxt}{prev}
+<div class="wrap">{endnote}</div>
+{epnav(slug,"bottom")}
+<div class="wrap">
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
