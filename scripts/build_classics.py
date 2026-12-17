@@ -68,16 +68,18 @@ def w(p,s):
 EPS=[("a-restless-heart",1,"A Restless Heart","Praise, a puzzle, a ruined house, and a baby who glared.","Chapters 1 to 8"),
 ("the-boy-who-prayed-not-to-be-beaten",2,"The Boy Who Prayed Not to Be Beaten","School, play, a sickbed, and two languages.","Chapters 9 to 15"),
 ("smoke-and-wind",3,"Smoke and Wind","Applause, custom, boyhood sins, and a prayer of thanks.","Chapters 16 to 20")]
+EPS2=[("sixteen",1,"Sixteen","Idle days, thorns of desire, a mother's warning, and a road at night.","Chapters 1 to 3"),
+("for-no-reason",2,"For No Reason","A pear tree, a gang of friends, and one question: why did I do it?","Chapters 4 to 10")]
+BK={1:EPS,2:EPS2}
 GUIDE=f"/{CF}/book-1-reading-companion.pdf"
 ENDPOINT="https://assets.mailerlite.com/jsonp/2843084/forms/207059235892102653/subscribe"
-def signup(ep):
-    nxt="" if ep==3 else " I will also let you know when the next series is out."
+def signup(ep=None):
     return f'''<link rel="stylesheet" href="/assets/signup.css?v=wb2">
-<section class="wh-signup" id="guide" data-endpoint="{ENDPOINT}"><div class="wh-in">
-<div class="wh-copy"><p class="wh-kicker">Free printable guide</p>
-<h2>Go deeper than the comic</h2>
-<p>The Book 1 Reading Companion is a 12-page printable for all three episodes. It has a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, an honest note on what the comic added, and a five-day reading and writing plan. Enter your email and I will send it to you.{nxt}</p></div>
-<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the guide</button></form>
+<section class="wh-signup" id="downloads" data-endpoint="{ENDPOINT}"><div class="wh-in">
+<div class="wh-copy"><p class="wh-kicker">Free downloads</p>
+<h2>Get the printable guides</h2>
+<p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the Reading Companion for each book we have finished. They have a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a short reading plan. When the plain-English translation of the book is finished, I will send that too.</p></div>
+<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the downloads</button></form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
 <p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p></div>
 </div></section>
@@ -97,49 +99,74 @@ def transcript(panels):
         for b in p.get("bubbles",[]): bits.append(f'Speech: {e(b)}')
         tx.append("<p>"+"<br>".join(bits)+"</p>")
     return "".join(tx)
-for i,(slug,ep,name,sub,chap) in enumerate(EPS):
-    panels=json.load(open(f"{CF}/{slug}/panels.json"))["panels"]
-    figs="\n".join(fig(slug,p,k==0) for k,p in enumerate(panels))
-    OGE=f"{SITE}/{CF}/{slug}/img/p02-1200.webp"
-    if ep<3:
-        ns=EPS[i+1]; nxt=f'<p style="text-align:center;margin:32px 0"><a class="cta" href="/{CF}/{ns[0]}/">Next episode</a></p>'
-    else:
-        nxt='<p style="text-align:center;margin:32px 0">That is the end of Book 1. The next book follows the pear tree.</p>'
-    prev="" if ep==1 else f' <a href="/{CF}/{EPS[i-1][0]}/">Previous: Episode {EPS[i-1][1]}</a>'
-    body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Episode {ep}</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode {ep} of 3 &middot; Book 1, {chap.lower()}</p>
+def build_book(bn,EL):
+    N=len(EL)
+    for i,(slug,ep,name,sub,chap) in enumerate(EL):
+        panels=json.load(open(f"{CF}/{slug}/panels.json"))["panels"]
+        figs="\n".join(fig(slug,p,k==0) for k,p in enumerate(panels))
+        OGE=f"{SITE}/{CF}/{slug}/img/p02-1200.webp"
+        if ep<N:
+            ns=EL[i+1]; nxt=f'<p style="text-align:center;margin:32px 0"><a class="cta" href="/{CF}/{ns[0]}/">Next episode</a></p>'
+        elif bn in BK and bn+1 in BK:
+            nb=BK[bn+1][0]
+            nxt=f'<p style="text-align:center;margin:32px 0">That is the end of Book {bn}. Book {bn+1} follows the pear tree.<br><br><a class="cta" href="/{CF}/{nb[0]}/">Start Book {bn+1}</a></p>'
+        else:
+            nxt=f'<p style="text-align:center;margin:32px 0">That is the end of Book {bn}. Next: Book {bn+1}, Carthage.</p>'
+        prev="" if ep==1 else f' <a href="/{CF}/{EL[i-1][0]}/">Previous: Episode {EL[i-1][1]}</a>'
+        lab=f"Episode {ep}" if bn==1 else f"Book {bn}, Episode {ep}"
+        body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; {lab}</p>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode {ep} of {N} &middot; Book {bn}, {chap.lower()}</p>
 <h1>{e(name)}: Augustine&rsquo;s Confessions as a Web Comic</h1>
-<p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book 1, retold in plain modern English. Scroll down to read.</p></section></div>
+<p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book {bn}, retold in plain modern English. Scroll down to read.</p></section></div>
 <div class="panels">{figs}</div>
 <div class="wrap">{nxt}{prev}
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p>{transcript(panels)}</details></div>'''
-    ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Episode {ep})","description":f"Augustine's Confessions, Book 1, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":"2026-12-16","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
-    w(f"{CF}/{slug}/index.html",page(f"{CF}/{slug}/",f"{name}: Augustine's Confessions as a Web Comic | Word and Hope",f"Episode {ep} of 3. Augustine's Confessions, Book 1, {chap.lower()}, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.",body,OGE,ld))
+        ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Book {bn}, Episode {ep})","description":f"Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":"2026-12-16" if bn==1 else "2026-12-17","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
+        w(f"{CF}/{slug}/index.html",page(f"{CF}/{slug}/",f"{name}: Augustine's Confessions as a Web Comic | Word and Hope",f"Episode {ep} of {N}. Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.",body,OGE,ld))
+for bn,EL in BK.items(): build_book(bn,EL)
 
 # --- series page
-cards="".join(f'<h2>Episode {ep}: {e(name)}</h2><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EPS)
+cards="".join(f'<h2>Book {bn}</h2>'+"".join(f'<h3>Episode {ep}: {e(name)}</h3><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EL) for bn,EL in BK.items())
 t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
 sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Book 1 in three episodes</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 and 2 in five episodes</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
 <p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
 <img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
 <h2>Who was Augustine?</h2>
 <p>Augustine (354 to 430) grew up in North Africa, became a teacher, and later a bishop. He is one of the most influential thinkers in Christian history. Around the year 397 he wrote the <em>Confessions</em>, often called the first Western autobiography.</p>
 {cards}
-<div class="card"><p><strong>Free printable.</strong> The <a href="{GUIDE}">Book 1 Reading Companion</a> goes deeper than the comic, with a chapter map, deeper questions, a glossary and a five-day plan. Sign up under any episode and I will send it to you.</p></div>
+<div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a short reading plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
 <h2>Coming next</h2>
-<p>Book 2 follows the pear tree.</p></div>'''
+<p>Book 3 follows Augustine to Carthage.</p></div>'''
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
-w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Book 1 in three episodes, free to read with a printable reading companion.",sb,OG,sld))
+w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 and 2 in five episodes, free to read with a printable reading companion.",sb,OG,sld))
 
-# --- hub
-hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><p class="kicker">Classics of the Faith</p><h1>The great Christian books, retold as short comics</h1>
-<p class="sub">Public-domain classics in plain modern English, with art made for the web. Free to read.</p></section>
-<h2>Confessions</h2><p>Augustine&rsquo;s story of a restless heart. Book 1 in three episodes.</p>
-<p><a class="cta" href="/{CF}/">See the series</a> <a class="cta ghost" href="/{CF}/a-restless-heart/">Start Episode 1</a></p></div>'''
-hld={"@context":"https://schema.org","@type":"CollectionPage","name":"Classics of the Faith","url":f"{SITE}/classics/"}
-w("classics/index.html",page("classics/","Classics of the Faith: Christian Classics as Web Comics | Word and Hope","Public-domain Christian classics retold in plain modern English as short illustrated web comics. Start with Augustine's Confessions.",hb,OG,hld))
+# --- hub (Library): the front door for Classics of the Faith
+BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
+ eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS],
+ text="In progress. The plain-English text of Book 1 will be posted here for free reading.",
+ guide="Book 1 Reading Companion, a 12-page printable for all three episodes."),
+dict(n=2,work="Confessions",title="Book 2: The Pear Tree",blurb="Augustine at sixteen, a night in an orchard, and the question he cannot stop asking: why did I do it?",
+ eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS2],
+ text="In progress. The plain-English text of Book 2 will be posted here for free reading.",
+ guide="Book 2 Reading Companion, a 9-page printable for both episodes.")]
+def book_card(b):
+    eps="".join(f'<li><a href="/{CF}/{slug}/">Episode {ep}: {e(name)}</a> <span class="n">{e(chap)}</span></li>' for slug,ep,name,chap in b["eps"])
+    return f'''<div class="card"><h2 style="margin-top:0">{e(b["title"])}</h2><p>{e(b["blurb"])}</p>
+<h3>Read the comic <span class="n">Free</span></h3><ul>{eps}</ul>
+<h3>Read the plain-English text <span class="n">Free</span></h3><p>{e(b["text"])}</p>
+<h3>Reading guide <span class="n">PDF, sent by email</span></h3><p>{e(b["guide"])} <a href="#downloads">Get it by email</a>.</p></div>'''
+hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><p class="kicker">Classics of the Faith</p><h1>The Library</h1>
+<p class="sub">Great Christian books in plain modern English, as web comics, readable text and study guides. Start with Augustine&rsquo;s <em>Confessions</em>.</p></section>
+<h2>How it works</h2>
+<p>Everything you read here is free, with no email needed: the comics and the text. If you want the PDF downloads (the reading guides, and later the translated book), enter your email once <a href="#downloads">below</a> and I will send them all.</p>
+<h2>Augustine, Confessions</h2>
+{"".join(book_card(b) for b in BOOKS)}
+<p><a href="/{CF}/">About the Confessions series</a></p></div>
+{signup()}'''
+hld={"@context":"https://schema.org","@type":"CollectionPage","name":"Classics of the Faith: The Library","url":f"{SITE}/classics/"}
+w("classics/index.html",page("classics/","The Library | Classics of the Faith | Word and Hope","Christian classics in plain modern English: web comics, readable text and study guides. Reading is free. Email unlocks the PDF downloads.",hb,OG,hld))
 print("built")

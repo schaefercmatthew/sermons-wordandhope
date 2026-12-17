@@ -1,0 +1,245 @@
+{
+ "episode": 2,
+ "book": 2,
+ "title": "For No Reason",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "alt": "Title card: Confessions, Book 2, Episode 2, For No Reason. A recap of Episode 1.",
+   "w": 1200,
+   "h": 1600,
+   "text": [
+    "Book 2, Episode 2: For No Reason",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. At sixteen he was idle, restless, and surrounded by people who cared more about his career than his soul. Then came a night in an orchard.",
+    "Retold in plain modern English from Book 2, part 2 of 2.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "alt": "Six teenage boys lean over a stone wall at night and throw pears down to hogs in a pen.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "One night, a group of teenagers stripped a pear tree. They did not eat the pears. They fed them to the pigs."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "alt": "The bishop sits at his desk with one hand on his forehead.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "More than twenty-five years later, the bishop still cannot let it go. He keeps asking why.",
+   "augustine": "I wanted to steal, and I did. I was not hungry or poor. I was fed up with doing right."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "alt": "A plain pear tree beside a low stone wall near a vineyard in a dry landscape.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "The tree stood near his family's vineyard. The pears were nothing special.",
+   "augustine": "They were not good to look at, and not good to taste."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "alt": "Four teenage boys stand in a moonlit street, one holding a ball and another pointing toward an orchard seen through an arch.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "They had played in the street until late at night, and then they went to shake the tree."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "alt": "Boys in a moonlit orchard shake a pear tree and gather pears in the folds of their tunics.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "They took huge loads."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "alt": "Hogs eat pears in a pen while more pears fall from above.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "They tasted a few. The rest went to the hogs."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "alt": "Augustine looks at a bitten pear in his hand while boys behind him cheer and toss pears.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He had better pears at home.",
+   "augustine": "I picked them only so that I could steal."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "alt": "A row of objects on a cloth: coins, a crown, a dagger, a key and a pear.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "So he goes through the usual reasons people do wrong: money, power, fear, revenge. A pear does not fit anywhere in that row.",
+   "augustine": "Even a man who commits terrible crimes loves something else that the crime buys him."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "alt": "A man holding a lamp slides the bolt on a heavy wooden door and looks back over his shoulder.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He adds something strange. Even thieves know the rule, and it is written in everyone.",
+   "augustine": "What thief puts up with a thief? Even a rich man will not let a hungry man rob him."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "alt": "The bishop sits at his desk with a clenched fist and closed eyes.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "So there is no reason outside himself to find.",
+   "augustine": "I loved my own destruction. I loved the wrong itself, not anything I got by it."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "alt": "A half-eaten pear lies on dark ground in a beam of light.",
+   "w": 1200,
+   "h": 1600,
+   "hand": "I loved my own undoing."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "alt": "A bright sun above a wall, and below it a dark, thorny, bent copy of the sun painted on the stones.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Then he notices a pattern. Everything people reach for in sin is a bent copy of something that belongs to God.",
+   "augustine": "Pride copies your greatness. Curiosity copies your knowledge."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "alt": "A boy throws his arms up in the orchard at night, and his shadow on the wall behind him is much larger.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "So what was the theft copying? His answer is freedom.",
+   "augustine": "I wanted to feel free, to break the rule and get away with it. It was a crippled kind of freedom, a dark copy of power."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "alt": "A young man runs away from a lit doorway where a figure stands with the door open, chased by his own long shadow.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He thought he was running toward freedom. He was running away from the one who could give it.",
+   "augustine": "I was like a runaway servant, running from my master and chasing a shadow."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "alt": "The bishop stands at a window and looks out over a town at night.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Then he turns on himself. This is the part that matters most.",
+   "augustine": "What might I not have done, if I could love wrong for its own sake?"
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "alt": "The bishop prays with folded hands over an open book.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He is not saying he was worse than others, only that he was no better. The same Physician healed him and kept others from getting sick.",
+   "augustine": "You forgave what I did. Whatever I did not do, I also owe to you."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "alt": "Augustine stands alone among pear trees in daylight, looking up.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He tries one more excuse, the crowd, and it does not let him off.",
+   "augustine": "Alone, I would never have done it."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "alt": "Augustine laughs with his face flushed among a group of boys under the trees at night.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "The pleasure needed other people. It was laughing together at the wrong.",
+   "augustine": "I was ashamed to be the one who still had shame."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "alt": "Seven silhouettes of boys walk arm in arm down a moonlit road framed by thorny branches.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "He calls it an unfriendly friendship. They led each other down.",
+   "augustine": "What a friendship that was, and how it deceived me."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "alt": "Two open hands stained with pear juice are held out in an orchard at night.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Then he asks a plain question, the kind a farmer would ask. He stole fruit he did not eat. What did it grow in him?",
+   "augustine": "What fruit did I get from the things I now remember with shame?"
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "alt": "The bishop speaks with one hand open and the other on his chest.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "Now the bishop is not telling a story. He is praying.",
+   "augustine": "Look at my heart, God. Let it tell you what it was looking for there."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "alt": "A small boy walks across a wide, cracked, dry field.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "His answer is a field. He took fruit he did not need, and ended up land that grows nothing.",
+   "augustine": "I wandered from you, and I became a barren land to myself."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "alt": "A single seed lies in the center of cracked, dry ground.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "That is where Book 2 stops. The ground is dry, and he has not yet found what will grow in it."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "alt": "At dawn the bishop keeps writing at his desk.",
+   "w": 1200,
+   "h": 1600,
+   "narrator": "It is almost morning, and the bishop keeps writing. Book 3 follows him to Carthage."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "alt": "Pause card with three questions for reflection.",
+   "w": 1200,
+   "h": 1600,
+   "text": [
+    "Pause",
+    "What do you do hoping to feel free? What does it give you back?",
+    "What do you do that you cannot explain, even to yourself?",
+    "What sin are you thankful God kept you from?",
+    "That is the end of Book 2.",
+    "Next: Book 3, Carthage."
+   ]
+  }
+ ]
+}
