@@ -102,18 +102,16 @@ for i,(slug,ep,name,sub,chap) in enumerate(EPS):
     figs="\n".join(fig(slug,p,k==0) for k,p in enumerate(panels))
     OGE=f"{SITE}/{CF}/{slug}/img/p02-1200.webp"
     if ep<3:
-        ns=EPS[i+1]; nxt=f'<p><a class="cta" href="/{CF}/{ns[0]}/">Next: Episode {ns[1]}, {e(ns[2])}</a></p>'
+        ns=EPS[i+1]; nxt=f'<p style="text-align:center;margin:32px 0"><a class="cta" href="/{CF}/{ns[0]}/">Next episode</a></p>'
     else:
-        nxt="<p>That is the end of Book 1. The next book follows the pear tree.</p>"
+        nxt='<p style="text-align:center;margin:32px 0">That is the end of Book 1. The next book follows the pear tree.</p>'
     prev="" if ep==1 else f' <a href="/{CF}/{EPS[i-1][0]}/">Previous: Episode {EPS[i-1][1]}</a>'
     body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Episode {ep}</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode {ep} of 3 &middot; Book 1, {chap.lower()}</p>
 <h1>{e(name)}: Augustine&rsquo;s Confessions as a Web Comic</h1>
 <p class="sub">Augustine&rsquo;s <em>Confessions</em>, Book 1, retold in plain modern English. Scroll down to read.</p></section></div>
 <div class="panels">{figs}</div>
-<div class="wrap"><h2>After the episode</h2>
-{nxt}{prev}
-<div class="card"><p><strong>Read it in Augustine&rsquo;s own words.</strong> The <em>Confessions</em> is public domain, and this episode covers Book 1, {chap.lower()}. A few scenes are staged or compressed for the comic. The free reading companion below lists what was added.</p></div>
+<div class="wrap">{nxt}{prev}
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. I am a pastor, and I wanted a way for people who would never open Augustine to meet him. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
