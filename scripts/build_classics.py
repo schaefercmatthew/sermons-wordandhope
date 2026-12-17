@@ -78,7 +78,7 @@ def signup(ep=None):
 <section class="wh-signup" id="downloads" data-endpoint="{ENDPOINT}"><div class="wh-in">
 <div class="wh-copy"><p class="wh-kicker">Free downloads</p>
 <h2>Get the printable guides</h2>
-<p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the Reading Companion for each book we have finished. They have a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a five-day reading plan. When the plain-English translation of the book is finished, I will send that too.</p></div>
+<p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the Reading Companion for each book we have finished. They have a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a short reading plan. When the plain-English translation of the book is finished, I will send that too.</p></div>
 <div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the downloads</button></form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
 <p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p></div>
@@ -138,7 +138,7 @@ sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the 
 <h2>Who was Augustine?</h2>
 <p>Augustine (354 to 430) grew up in North Africa, became a teacher, and later a bishop. He is one of the most influential thinkers in Christian history. Around the year 397 he wrote the <em>Confessions</em>, often called the first Western autobiography.</p>
 {cards}
-<div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a five-day plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
+<div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a short reading plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
 <h2>Coming next</h2>
 <p>Book 3 follows Augustine to Carthage.</p></div>'''
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
@@ -152,7 +152,7 @@ BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augus
 dict(n=2,work="Confessions",title="Book 2: The Pear Tree",blurb="Augustine at sixteen, a night in an orchard, and the question he cannot stop asking: why did I do it?",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS2],
  text="In progress. The plain-English text of Book 2 will be posted here for free reading.",
- guide="Book 2 Reading Companion, a printable for both episodes.")]
+ guide="Book 2 Reading Companion, a 9-page printable for both episodes.")]
 def book_card(b):
     eps="".join(f'<li><a href="/{CF}/{slug}/">Episode {ep}: {e(name)}</a> <span class="n">{e(chap)}</span></li>' for slug,ep,name,chap in b["eps"])
     return f'''<div class="card"><h2 style="margin-top:0">{e(b["title"])}</h2><p>{e(b["blurb"])}</p>
