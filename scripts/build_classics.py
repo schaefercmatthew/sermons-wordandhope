@@ -126,7 +126,7 @@ cards="".join(f'<h2>Episode {ep}: {e(name)}</h2><p>{e(sub)} {chap}.</p><p><a cla
 t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
 sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Book 1 in three episodes</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
-<p class="sub">The first Western autobiography, retold in plain modern English. One book at a time, one scroll at a time.</p></section>
+<p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
 <img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
 <h2>Who was Augustine?</h2>
 <p>Augustine (354 to 430) grew up in North Africa, became a teacher, and later a bishop. He is one of the most influential thinkers in Christian history. Around the year 397 he wrote the <em>Confessions</em>, often called the first Western autobiography.</p>
