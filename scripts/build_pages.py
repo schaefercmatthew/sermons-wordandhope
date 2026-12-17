@@ -211,6 +211,15 @@ def fasting_signup(sid="free-printable"):
         FASTING_ENDPOINT, "wh-email-fasting", sid=sid,
         also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')
 
+PLANNER_SAMPLE_ENDPOINT = "https://assets.mailerlite.com/jsonp/2843084/forms/207132074914612335/subscribe"
+
+def planner_sample_signup(sid="free-sample"):
+    """Free five-page sample of the Pastor's Planner 2027 (PDF from scripts/make_planner_sample.py)."""
+    return signup_block("Free sample", "Try five pages first",
+        "The cover, Home, the first week of January, and its Sermon Prep page, with the tabs linked the same way as the full planner. Import it into GoodNotes or Notability and tap around. Enter your email and I will send it to you.",
+        PLANNER_SAMPLE_ENDPOINT, "wh-email-planner-sample", sid=sid).replace(
+        '<section class="wh-signup"', '<section class="wh-signup" data-ok="Almost there. Check your email and confirm your address, and the sample will follow."', 1)
+
 # One free printable per topic (besides anxiety and marriage above). PDFs come from scripts/make_printables.py.
 TOPIC_PRINTABLES = {
     "sin-and-repentance": dict(slug="psalm-51-confession", title="Coming Back to God", kicker="For coming back",
@@ -331,8 +340,8 @@ def build_topic(t, planner=False):
     extra_box = ""
     if planner:
         extra_box = '''<div class="callout"><h2>Pastor&rsquo;s Planner 2027</h2>
-<p>A digital ministry planner for pastors, with a free sample.</p>
-<p><a class="btn" href="/pastors-planner-2027/">See the planner</a></p></div>'''
+<p>A digital ministry planner for pastors. You can try a free five-page sample before you buy.</p>
+<p><a class="btn" href="/pastors-planner-2027/">See the planner</a> <a class="btn-link" href="/pastors-planner-2027/#free-sample">Get the free sample</a></p></div>'''
     ld = json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":t["name"],
         "url":f'{SITE}/topics/{t["slug"]}',"isPartOf":{"@type":"WebSite","name":"Word and Hope"}})
     body = f'''<section class="page-hero short">
