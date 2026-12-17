@@ -144,7 +144,7 @@ sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the 
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
 w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 and 2 in five episodes, free to read with a printable reading companion.",sb,OG,sld))
 
-# --- hub (Library): the front door for Classics of the Faith
+# --- hub: the front door for Classics of the Faith
 BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS],
  text="In progress. The plain-English text of Book 1 will be posted here for free reading.",
@@ -159,7 +159,7 @@ def book_card(b):
 <h3>Read the comic <span class="n">Free</span></h3><ul>{eps}</ul>
 <h3>Read the plain-English text <span class="n">Free</span></h3><p>{e(b["text"])}</p>
 <h3>Reading guide <span class="n">PDF, sent by email</span></h3><p>{e(b["guide"])} <a href="#downloads">Get it by email</a>.</p></div>'''
-hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><p class="kicker">Classics of the Faith</p><h1>The Library</h1>
+hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><h1>Classics of the Faith</h1>
 <p class="sub">Great Christian books in plain modern English, as web comics, readable text and study guides. Start with Augustine&rsquo;s <em>Confessions</em>.</p></section>
 <h2>How it works</h2>
 <p>Everything you read here is free, with no email needed: the comics and the text. If you want the PDF downloads (the reading guides, and later the translated book), enter your email once <a href="#downloads">below</a> and I will send them all.</p>
@@ -167,6 +167,6 @@ hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><p cl
 {"".join(book_card(b) for b in BOOKS)}
 <p><a href="/{CF}/">About the Confessions series</a></p></div>
 {signup()}'''
-hld={"@context":"https://schema.org","@type":"CollectionPage","name":"Classics of the Faith: The Library","url":f"{SITE}/classics/"}
-w("classics/index.html",page("classics/","The Library | Classics of the Faith | Word and Hope","Christian classics in plain modern English: web comics, readable text and study guides. Reading is free. Email unlocks the PDF downloads.",hb,OG,hld))
+hld={"@context":"https://schema.org","@type":"CollectionPage","name":"Classics of the Faith","url":f"{SITE}/classics/"}
+w("classics/index.html",page("classics/","Classics of the Faith | Word and Hope","Christian classics in plain modern English: web comics, readable text and study guides. Reading is free. Email unlocks the PDF downloads.",hb,OG,hld))
 print("built")
