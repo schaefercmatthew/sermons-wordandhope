@@ -156,7 +156,7 @@ def topic_cards(topics, small=False):
     return f'<div class="tcards{" small" if small else ""}">' + "".join(
         f'<a class="tcard" href="/topics/{t["slug"]}">'
         f'<img src="{ARTICLES[t["articles"][0]]["image"]}" alt="" loading="lazy" width="900" height="600">'
-        f'<span class="tcard-in"><span class="tcard-count">{len(t["articles"])} articles</span>'
+        f'<span class="tcard-in">'
         f'<span class="tcard-name">{esc(t["name"])}</span>'
         f'<span class="tcard-short">{esc(t["short"])}</span></span></a>'
         for t in topics) + "</div>"
@@ -252,7 +252,7 @@ def build_home():
       <p class="kicker">Sermons, printables, pastoral answers</p>
       <h1>Start with what you are facing.</h1>
       <p class="deck">Bible-based help from sermons by Matthew Schaefer, pastor. Choose the place that sounds most like this week.</p>
-      <p class="hero-actions"><a class="btn" href="#topics">Browse by topic</a> <a class="btn-link" href="/library">All {len(ARTICLES)} articles</a></p>
+      <p class="hero-actions"><a class="btn" href="#topics">Browse by topic</a> <a class="btn-link" href="/library">All articles</a></p>
     </div>
     <figure class="ph-photo"><img src="{HOME_HERO}" alt="An open Bible on a light wooden table beside a potted plant" width="1200" height="1500"></figure>
   </div>
@@ -277,7 +277,7 @@ def build_home():
       <a class="latest-title" href="/{top["slug"]}.html">{esc(top["title"])}</a>
       <p class="latest-excerpt">{esc(top["excerpt"])}</p>
       <div class="rows">{rows}</div>
-      <p class="more"><a href="/library">See all {len(ARTICLES)} articles</a></p>
+      <p class="more"><a href="/library">See all articles</a></p>
     </div>
   </div>
 </section>
@@ -360,7 +360,7 @@ def build_topic(t, planner=False):
 {extra_box and '<div class="wrap">'+extra_box+'</div>'}
 <section class="block" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker">{len(arts)} articles</p>
+    <p class="kicker">Articles</p>
     <div class="agrid">{"".join(card(a) for a in arts)}</div>
   </div>
 </section>
