@@ -30,7 +30,7 @@
 
 ## Things to know
 
-- **One address per article:** `https://articles.wordandhope.com/<slug>.html`. The canonical tags, sitemap, and homepage
+- **One address per article:** `https://www.wordandhope.com/<slug>.html`. The canonical tags, sitemap, and homepage
   links all use it. The address without `.html` redirects to it (301) in `functions/[[path]].js`.
 - **The sitemap Google reads** is served from `functions/_root-files.js`, a generated copy of `sitemap.xml`.
   `scripts/update_site.py` keeps the two in sync. Do not edit the copy by hand.

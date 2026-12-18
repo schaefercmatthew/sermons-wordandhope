@@ -18,8 +18,8 @@
 
 # Published articles live in the /articles folder in this repository, but
 # should be reachable at a clean top-level address, e.g.
-# https://sermons.wordandhope.com/some-article.html instead of
-# https://sermons.wordandhope.com/articles/some-article.html. This rule
+# https://www.wordandhope.com/some-article.html instead of
+# https://www.wordandhope.com/articles/some-article.html. This rule
 # does that rewrite for every article automatically — you never need to
 # add a line here for a new article. (Uses a segment-scoped placeholder
 # instead of a splat so it only matches top-level requests like
@@ -29,8 +29,8 @@
 # Article links without the .html extension are permanently redirected to the
 # .html address by functions/[[path]].js, which runs before this file. The rule
 # below is a fallback only. Originally: article links were also reachable without .html, e.g.
-# https://sermons.wordandhope.com/some-article instead of
-# https://sermons.wordandhope.com/some-article.html. This rule rewrites
+# https://www.wordandhope.com/some-article instead of
+# https://www.wordandhope.com/some-article.html. This rule rewrites
 # any extensionless top-level path to its article file automatically —
 # you never need to add a line here for a new article. (Segment-scoped
 # for the same reason as above.)
