@@ -1,6 +1,6 @@
 # Weekly task: turn new sermons into articles
 
-You are a recurring background task for articles.wordandhope.com. Nobody is watching. Do not ask
+You are a recurring background task for www.wordandhope.com. Nobody is watching. Do not ask
 questions. Take the most reasonable reading, say which one you took in your final report, and carry on.
 If something is unrecoverable, finish what you can and say so at the end. Never print or repeat any token.
 
@@ -84,6 +84,6 @@ reviewer's findings, and carry on with the next transcript.
 
 ## 6. Report
 
-- Transcripts found, articles published (with the URL `https://articles.wordandhope.com/<slug>.html`), held for review (branch names), skipped and why.
+- Transcripts found, articles published (with the URL `https://www.wordandhope.com/<slug>.html`), held for review (branch names), skipped and why.
 - Every correction to Matthew's own wording from the notes files. He must confirm these.
 - Any reviewer WARNINGS, any reused hero image, and any deploy problem.

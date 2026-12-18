@@ -57,11 +57,27 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const path = url.pathname;
 
-  // The old articles subdomain is retired: send every request to the same
-  // path on www so search engines and readers land on one address.
-  if (url.hostname === "articles.wordandhope.com") {
+  // One host: https://www.wordandhope.com. Every other hostname that reaches
+  // this site (old articles./sermons. subdomains, the bare apex, and the
+  // production *.pages.dev address) gets a permanent redirect to the same
+  // path on www, so search engines see a single copy of every page. Branch
+  // preview hosts (<branch>.wordandhope-articles.pages.dev) are left alone.
+  const REDIRECT_HOSTS = new Set([
+    "articles.wordandhope.com",
+    "sermons.wordandhope.com",
+    "wordandhope.com",
+    "wordandhope-articles.pages.dev",
+  ]);
+  if (REDIRECT_HOSTS.has(url.hostname)) {
     return Response.redirect("https://www.wordandhope.com" + path + url.search, 301);
   }
+  // /articles/<slug>.html is the file's internal location. The public address
+  // (and the canonical tag) is /<slug>.html, so send the long form there.
+  const internal = path.match(/^\/articles\/([^/]+?)(\.html)?$/);
+  if (internal && SLUGS.has(internal[1])) {
+    return Response.redirect(`${url.origin}/${internal[1]}.html${url.search}`, 301);
+  }
+  if (path === "/library/") return Response.redirect(url.origin + "/library" + url.search, 301);
   if (path === "/pastors-planner-2027") return Response.redirect(url.origin + "/pastors-planner-2027/" + url.search, 301);
   if (["/classics", "/classics/confessions", "/classics/confessions/a-restless-heart", "/classics/confessions/the-boy-who-prayed-not-to-be-beaten", "/classics/confessions/smoke-and-wind"].includes(path)) return Response.redirect(url.origin + path + "/" + url.search, 301);
   if (path === "/fasting-book") return Response.redirect(url.origin + "/fasting-book/" + url.search, 301);
