@@ -1,0 +1,262 @@
+{
+ "episode": 1,
+ "book": 4,
+ "title": "Not a Fly",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 4, Episode 1, Not a Fly. A recap of the story so far.",
+   "text": [
+    "Book 4, Episode 1: Not a Fly",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. In Book 3 he joined the Manichees, and his mother Monica wept for him. Now he is nineteen, and he is the teacher.",
+    "Retold in plain modern English from Book 4, part 1 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, pen poised over a fresh page, looking far off as if counting back the years, grave and serious.",
+   "narrator": "Hippo, North Africa, about the year 397.",
+   "augustine": "For those same nine years, from my nineteenth year to my twenty-eighth, we were led astray and led others astray."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine standing on the stage of an open-air stone Roman theater in Carthage, reciting poetry with one arm raised, while a crowd on the curved stone seats applauds and cheers. A crown of woven dry grass lies at the front of the stage.",
+   "narrator": "He wanted the crowd: theater applause, poetry prizes, the next contest.",
+   "augustine": "Proud in one place, superstitious in another, empty everywhere."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine and two young friends carry baskets of bread and figs into a plain whitewashed room, where two gaunt, completely clean-shaven Manichee holy men in pure white robes and tall white caps sit at a bare table and receive the food solemnly.",
+   "narrator": "The Manichees taught that their holy ‘elect’ freed particles of God trapped in food by eating it. Ordinary followers brought the meals.",
+   "augustine": "…who were supposed to turn it, inside the workshop of their stomachs, into angels and gods to set us free."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine striding ahead down a sunlit Carthage street, talking and gesturing confidently over his shoulder, followed eagerly by four young men in simple colorful tunics who hang on his words.",
+   "augustine": "I followed these practices and did them with my friends, who were deceived through me and with me."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his pen lifted off the page, staring into the lamp with a grave, self-searching look.",
+   "augustine": "What am I to myself without you, except a guide toward the cliff?"
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine teaching rhetoric to four teenage students seated on stone benches in a shady colonnade, holding a scroll and speaking with an elegant hand gesture.",
+   "narrator": "He taught rhetoric, the art of public speaking, and he was good at it.",
+   "augustine": "During those years I taught the art of rhetoric, and, conquered by greed, I sold a winning talkativeness."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A teenage student stands declaiming with one arm out as if in a courtroom, while young Augustine stands beside him adjusting his gesture with a hand at his elbow, with a sly, clever smile. Other students watch from a bench.",
+   "augustine": "I taught them tricks without trickery, never to be used against the life of an innocent person, though sometimes to save the life of a guilty one."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A modest courtyard house in daylight. His partner sits at an upright wooden loom weaving, calm and dignified. Young Augustine leans in the doorway, watching her with affection.",
+   "narrator": "He lived with a woman he never married. He never tells us her name.",
+   "augustine": "Still, she was the only one, and I kept faith with her."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "His partner holds a newborn baby boy wrapped in cream linen, looking down at him tenderly. Young Augustine stands beside them looking at the baby, surprised and softened.",
+   "narrator": "They had a son, Adeodatus. The name means ‘given by God.’",
+   "augustine": "…a child is born even against one’s wish, though once born it forces itself to be loved."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The doorway of a house in daylight. A wiry messenger in a brown tunic speaks to young Augustine, who stands in the doorway. Behind the messenger in the street, a shadowy old soothsayer in a dark hooded cloak holds a small wicker cage with a white dove inside.",
+   "narrator": "He entered a contest for theater poetry. A soothsayer sent word.",
+   "bubbles": [
+    "How much will you pay him to make sure you win?"
+   ]
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine raising one hand flat in firm refusal, his face disgusted and proud. A single small fly hovers in a beam of sunlight near his hand.",
+   "bubbles": [
+    "Even if the crown were made of immortal gold, I would not allow a fly to be killed for my victory."
+   ]
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A narrow back street: A shadowy old soothsayer in a dark hooded cloak walks away carrying a small wicker cage with a white dove, toward a small smoking stone altar at the end of the alley. No blood and no killing shown.",
+   "narrator": "The soothsayer would have killed animals to win the spirits’ help.",
+   "augustine": "Yet I did not reject that evil out of any chaste devotion to you, God of my heart."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, frowning, one hand pressed to his brow, troubled.",
+   "augustine": "I did not want sacrifice offered for me to demons, even while I was sacrificing myself to them through that superstition."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A dim room lit by a lamp. Young Augustine leans eagerly over a table covered with circular star charts and zodiac wheels. A bald astrologer in a dark robe with a long thin gray beard sits across from him, tracing a chart with a stylus. No readable text.",
+   "narrator": "Astrologers killed nothing. They only read your fate in the stars. So he kept going to them.",
+   "augustine": "So I did not stop consulting those impostors called ‘mathematicians.’"
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A bald astrologer in a dark robe with a long thin gray beard points with a long finger at a large painted chart showing the sun, the moon and five planets as small classical figures, his expression knowing and sly. No readable text.",
+   "bubbles": [
+    "Your sin is written in the sky.",
+    "Venus did this, or Saturn, or Mars."
+   ]
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, slowly shaking his head with a sad, wry expression.",
+   "augustine": "A human being (flesh, blood, and proud rot) stays free of guilt, while the creator and ruler of heaven and the stars takes the blame."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The stage of an open-air theater in daylight with a cheering crowd. The old proconsul and doctor places a gold-leaf wreath on the head of young Augustine, who bows his head slightly, flushed with pride.",
+   "narrator": "He won. The proconsul, governor of the province, crowned him himself. His name was Vindicianus, and he was a famous doctor.",
+   "augustine": "…who as proconsul had placed that contest crown on my sick head with his own hand, though not as a doctor."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking up from the page toward the window with a quiet, grateful expression.",
+   "augustine": "You are the healer of that disease."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A shady courtyard with a fig tree and a small fountain. The old proconsul and doctor sits on a stone bench talking, and young Augustine sits facing him, listening intently and leaning forward.",
+   "narrator": "Augustine grew close to the old man and hung on his every word.",
+   "augustine": "His speech had no fancy ornament, yet it was lively, pleasant, and weighty in its thoughts."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The old proconsul and doctor points gently at two scrolls of star charts in the lap of young Augustine, his face kind but serious, like a father warning a son. Augustine looks a little defensive.",
+   "augustine": "…he warned me kindly, like a father.",
+   "bubbles": [
+    "Throw those away. I studied them so I could live by them, and I found them completely false."
+   ]
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of the old proconsul and doctor speaking earnestly, one hand open, wise and sincere, the courtyard softly blurred behind him.",
+   "bubbles": [
+    "You chase this deception by free choice, not out of financial need.",
+    "Then why do they get so many things right?"
+   ]
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of a hand flipping open a codex of poetry at random. On the open page, one line glows faintly golden. No readable letters: The writing is only faint marks.",
+   "bubbles": [
+    "Chance. Open a poet at random, and a line often pops out that fits your problem wonderfully."
+   ]
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Nebridius laughing openly and holding up a star-chart scroll in mock awe, while young Augustine half smiles but holds his own scrolls close.",
+   "narrator": "His friend Nebridius, a very good young man, laughed at the whole business.",
+   "augustine": "Neither he nor my dearest Nebridius could persuade me to throw those books away."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine alone in his small room at night, sitting on the edge of his bed with astrology scrolls held against his chest, his expression stubborn.",
+   "augustine": "The authority of their authors moved me more."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his expression softened, with a small tender smile, as if seeing God's care in an old memory.",
+   "augustine": "You provided this for me through him, and you sketched in my memory what I would later investigate on my own."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "\"What am I to myself without you, except a guide toward the cliff?\" Who is following your lead right now, and where are you taking them?",
+    "\"I did not want sacrifice offered for me to demons, even while I was sacrificing myself to them.\" Where do you refuse the obvious wrong but give yourself to a quieter one?",
+    "\"You provided this for me through him.\" Who has God sent to tell you a hard truth kindly? Did you listen?",
+    "That is the end of Episode 1. Next: the friend Augustine loved too much."
+   ]
+  }
+ ]
+}

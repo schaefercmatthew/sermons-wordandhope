@@ -99,7 +99,10 @@ EPS2=[("sixteen",1,"Sixteen","Idle days, thorns of desire, a mother's warning, a
 EPS3=[("in-love-with-loving",1,"In Love with Loving","Carthage, the theater, and a gang he could not quite join.","Chapters 1 to 3"),
 ("on-fire",2,"On Fire","A book by Cicero, a Bible that looked too plain, and a sect that fed him the sun and moon.","Chapters 4 to 6"),
 ("the-son-of-these-tears",3,"The Son of These Tears","Clever arguments, a mother's dream, and a bishop's promise.","Chapters 7 to 12")]
-BK={1:EPS,2:EPS2,3:EPS3}
+EPS4=[("not-a-fly",1,"Not a Fly","A teacher for hire, a refused sacrifice, and an old doctor's warning.","Chapters 1 to 3"),
+("one-soul-in-two-bodies",2,"One Soul in Two Bodies","A friend baptized, a joke refused, and a grief with nowhere to rest.","Chapters 4 to 9"),
+("back-turned-to-the-light",3,"Back Turned to the Light","A lost book on beauty, a hunger for praise, and a mind facing the wrong way.","Chapters 10 to 16")]
+BK={1:EPS,2:EPS2,3:EPS3,4:EPS4}
 # --- the plain-English translation (Matthew's), one page per book
 import sys; sys.path.insert(0,"scripts")
 import confessions_text as CT
@@ -230,7 +233,7 @@ w(f"{TX}/index.html",page(f"{TX}/","Augustine's Confessions in Plain Modern Engl
 cards="".join(f'<h2>Book {bn}</h2>'+"".join(f'<h3>Episode {ep}: {e(name)}</h3><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EL) for bn,EL in BK.items())
 t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
 sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 to 3</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 to 4</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
 <p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
 <img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
 <h2>Who was Augustine?</h2>
@@ -241,9 +244,9 @@ sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the 
 {booklist()}
 <div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a short reading plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
 <h2>Coming next</h2>
-<p>Book 4 follows Augustine as a young teacher, and the friend he lost.</p></div>'''
+<p>Book 5 follows Augustine to the famous Manichee bishop Faustus, and then by ship to Rome.</p></div>'''
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
-w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 to 3, free to read with a printable reading companion.",sb,OG,sld))
+w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 to 4, free to read with a printable reading companion.",sb,OG,sld))
 
 # --- hub: the front door for Classics of the Faith
 BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
@@ -257,7 +260,11 @@ dict(n=2,work="Confessions",title="Book 2: The Pear Tree",blurb="Augustine at si
 dict(n=3,work="Confessions",title="Book 3: Carthage",blurb="Augustine at eighteen in the big city: the theater, a book that set him on fire, a sect that caught him, and a mother who would not stop praying.",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS3],
  text=3,
- guide="Book 3 Reading Companion, an 11-page printable for all three episodes.")]
+ guide="Book 3 Reading Companion, an 11-page printable for all three episodes."),
+dict(n=4,work="Confessions",title="Book 4: The Friend He Lost",blurb="Augustine in his twenties: a teacher for hire, a partner he never married, a friend whose death broke his heart, and a brilliant mind facing away from the light.",
+ eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS4],
+ text=4,
+ guide="Book 4 Reading Companion, an 11-page printable for all three episodes.")]
 def book_card(b):
     eps="".join(f'<li><a href="/{CF}/{slug}/">Episode {ep}: {e(name)}</a> <span class="n">{e(chap)}</span></li>' for slug,ep,name,chap in b["eps"])
     return f'''<div class="card"><h2 style="margin-top:0">{e(b["title"])}</h2><p>{e(b["blurb"])}</p>

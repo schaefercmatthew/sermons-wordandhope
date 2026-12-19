@@ -1,0 +1,234 @@
+{
+ "episode": 3,
+ "book": 4,
+ "title": "Back Turned to the Light",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 4, Episode 3, Back Turned to the Light. A recap of the story so far.",
+   "text": [
+    "Book 4, Episode 3: Back Turned to the Light",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. His best friend died, and he fled to Carthage. Now he is in his mid-twenties, admired and brilliant, and still lost.",
+    "Retold in plain modern English from Book 4, part 3 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A lamplit Carthage courtyard in the evening. Young Augustine and three friends, Nebridius among them, recline around a low table with wine cups. Augustine gestures as he poses a question.",
+   "narrator": "Carthage, about the year 380.",
+   "bubbles": [
+    "Do we love anything except what is beautiful? What is the beautiful, then, and what is beauty?"
+   ]
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A split composition: On the left a graceful marble statue on a plinth; on the right a close view of a leather sandal fitting neatly on a man's foot.",
+   "narrator": "He saw two kinds of beauty: a thing lovely in itself, and a thing that fits something else.",
+   "augustine": "…like a limb to its whole body, or a shoe to a foot."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine writing at night by an oil lamp, scrolls piling up on the table around him.",
+   "narrator": "No copy of these books survives.",
+   "augustine": "I wrote books called On the Beautiful and the Fitting (two or three, I think; you know, God, because it has slipped my mind)."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Imagined Rome: A distinguished Syrian orator in his fifties with a short dark beard, in a fine white toga, speaks from a raised platform in a grand marble forum to an admiring crowd.",
+   "narrator": "He dedicated them to Hierius, a famous speaker in Rome whom he had never met.",
+   "augustine": "He was praised, and I loved him without ever meeting him."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine on a harbor wall in Carthage holding a bundle of scrolls tied with cord, gazing out to sea toward the north with longing.",
+   "narrator": "He longed for Hierius to read them.",
+   "augustine": "If he approved, I would burn even hotter."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A theater where a masked actor bows to a cheering crowd. In the foreground young Augustine claps along, but his face is cool and detached.",
+   "augustine": "I would never want to be praised and loved like an actor, even though I praised and loved actors myself."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking at his own open hand with wonder, pondering.",
+   "augustine": "A human being is a deep mystery."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: Large faces in profile around the edges of the frame blow streams of air inward; in the center a small young man in a blue tunic tumbles helplessly like a leaf in the swirling wind.",
+   "augustine": "As breezes of opinion blow from people’s tongues, it gets carried, turned, twisted, and twisted back."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 675,
+   "alt": "Allegorical: A radiant golden sphere of light on the left and a dark swirling storm cloud on the right face each other. Young Augustine stands small between them, looking from one to the other.",
+   "narrator": "He pictured good and evil as two rival powers, one bright and one dark.",
+   "augustine": "I had neither known nor learned that evil is not a substance at all."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A street. Young Augustine, with a clever smirk and one finger raised, needles a small group of plain Christian men and women in simple tunics, who look patient and sad.",
+   "narrator": "He would rather blame God than blame himself.",
+   "bubbles": [
+    "If God made the soul, why does it sin?"
+   ]
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his head bowed in shame, one hand over his eyes.",
+   "narrator": "The Manichees taught that the human soul is a piece of God himself.",
+   "augustine": "What could be prouder than my wild claim that I was by nature the exact same thing you are?"
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A lecture hall: A pompous rhetoric teacher in a fine toga, his cheeks puffed out with pride, holds a codex up grandly. Among the students, young Augustine, a little younger here, looks up open-mouthed in awe.",
+   "narrator": "Years earlier, at about twenty, a famous book by Aristotle had come into his hands.",
+   "augustine": "I hung open-mouthed as if before something vast and divine."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Students crouch drawing simple geometry (circles, squares and triangles, NO stars and NO pentagrams) in the dust with sticks while a master explains. To one side, young Augustine sits alone on a bench, calmly reading a codex.",
+   "augustine": "I read it alone and understood it."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: Young Augustine tries to press the lid down on a small wooden box, while a blazing golden light overflows from it on every side and lights his face.",
+   "narrator": "The book sorted everything into ten boxes, and he tried to fit God into them too."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine teaching at a board drawn with circles and triangles. His students frown and strain to keep up.",
+   "augustine": "Whatever I grasped in speaking and arguing, in geometry, music, and numbers, I understood easily with no human teacher."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A bright window is on the LEFT of the frame, pouring sunlight to the right. Young Augustine sits at a desk with his BACK to the window, facing AWAY from it toward the right, where a wall of shelves full of scrolls is brightly lit by that sunlight. Because the light is behind him, his own face and the front of his body are in dark shadow while the scrolls he looks at glow.",
+   "augustine": "My back was turned to the light, and my face toward the lit objects, so my face itself (the very thing I saw them with) stayed unlit."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, setting down his pen and lifting his face in prayer.",
+   "augustine": "God of powers, turn us, and show your face, and we will be saved."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Blossoms blowing off a flowering almond tree at sunset over the rooftops of Carthage, petals falling and drifting away.",
+   "augustine": "Wherever the human soul turns, it is nailed to sorrow anywhere except in you."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Many weary people hurry down a rough, rocky road at dusk toward a dark horizon, bent under their burdens.",
+   "augustine": "You are searching for a happy life in the land of death. It is not there."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A humble stable at night. A soft beam of light comes down from the stars into it, where a young mother holds a newborn baby beside a manger. No halos.",
+   "augustine": "Our very Life came down here and took away our death."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 2133,
+   "alt": "Allegorical: A proud man in a fine robe stands atop a tall, precarious tower of stone steps reaching into the sky, looking down; far below, humble figures kneel in warm light.",
+   "augustine": "Come down so that you can go up, and go up to God. You fell by trying to climb against God."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A bird's nest with small chicks growing their first feathers, sheltered under a mother bird's outspread wings, in warm light.",
+   "narrator": "‘Little ones’ are the plain believers in the Church, slower minds than his, but safe with God.",
+   "augustine": "They stayed close to you, safely growing feathers in the nest of your Church."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, at dawn, his face lit by golden light from the window, peaceful and hopeful.",
+   "narrator": "Home is God himself, who never changes.",
+   "augustine": "While we were gone, our home did not collapse: your eternity stands."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "\"My back was turned to the light.\" Which of your gifts are you using with your back to the One who gave them?",
+    "\"He was praised, and I loved him without ever meeting him.\" Whose praise moves you most, and why?",
+    "\"Come down so that you can go up.\" Where might God be asking you to come down?",
+    "That is the end of Book 4. Next: Book 5, Faustus, and a secret voyage to Rome."
+   ]
+  }
+ ]
+}
