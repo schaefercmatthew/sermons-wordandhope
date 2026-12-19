@@ -14,7 +14,7 @@ SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
 # Workbook direction (Dec 2026): Newsreader + IBM Plex Sans. Bump CSS_V when the stylesheets change.
-CSS_V = "wb2"
+CSS_V = "wb3"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
 
 def load(p):
@@ -260,7 +260,7 @@ def build_home():
     <div class="ph-text">
       <p class="kicker">Sermons, printables, pastoral answers</p>
       <h1>Start with what you are facing.</h1>
-      <p class="deck">Bible-based help from sermons by Matthew Schaefer, pastor. Choose the place that sounds most like this week.</p>
+      <p class="deck">Bible based help from Word and Hope</p>
       <p class="hero-actions"><a class="btn" href="#topics">Browse by topic</a> <a class="btn-link" href="/library">All articles</a></p>
     </div>
     <figure class="ph-photo"><img src="{HOME_HERO}" alt="An open Bible on a light wooden table beside a potted plant" width="1200" height="1500"></figure>
@@ -305,7 +305,7 @@ def build_home():
 
 <section class="block">
   <div class="wrap feature">
-    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="" loading="lazy" width="1600" height="1200"></a></div>
+    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="" loading="lazy" width="1600" height="1600"></a></div>
     <div class="feature-text">
       <p class="kicker">For pastors</p>
       <h2 class="block-h">Planning a year of ministry?</h2>
