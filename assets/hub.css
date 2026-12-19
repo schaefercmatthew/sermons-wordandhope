@@ -83,7 +83,7 @@
 /* ---------- Planner band and about ---------- */
 .feature{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,56px);align-items:center}
 .feature-media{flex:1 1 360px;min-width:0}
-.feature-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.feature-media img{width:100%;height:auto;display:block}
 .feature-text{flex:1.1 1 380px;min-width:0}
 .feature-text p{max-width:56ch}
 .feature-text .btn{margin-top:8px}
