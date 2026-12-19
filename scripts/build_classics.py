@@ -28,6 +28,22 @@ nav.epnav a.next:hover{background:#12241f;color:#f1eee6}
 nav.epnav span.gap{flex:1 1 0}
 .endnote{text-align:center;margin:28px 0 0}
 @media (max-width:420px){nav.epnav{padding:10px 12px}}
+.reader{max-width:680px;margin:0 auto;padding:0 20px}
+.reader h2.ch{font-size:22px;margin:2.2em 0 .6em;scroll-margin-top:16px}
+.reader p{line-height:1.7}
+.reader sup{font-family:var(--sans);font-size:11px;line-height:0}
+.reader sup a{text-decoration:none;padding:0 1px}
+.reader .refs{font-family:var(--sans);font-size:14px;color:var(--muted);border-top:1px solid var(--rule);margin:1.2em 0 0;padding:8px 0 0}
+.reader .refs ol{margin:4px 0 0;padding-left:22px}
+.reader .refs li{margin:2px 0}
+.reader .refs a{text-decoration:none}
+.reader .epnote{font-family:var(--sans);font-size:14px;background:var(--card);border-left:3px solid var(--forest);padding:8px 12px}
+.chlist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 24px;padding:0;list-style:none}
+.chlist a{display:inline-block;min-width:44px;min-height:36px;line-height:36px;text-align:center;border:1px solid var(--rule);font-family:var(--sans);font-size:14px;text-decoration:none}
+.chlist a:hover{background:var(--card)}
+.booklist{columns:2;padding-left:20px}
+.booklist li{margin:.3em 0}
+.totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
 """
 def page(path,title,desc,body,og,ld,extra_head=""):
     canon=f"{SITE}/{path}"
@@ -80,6 +96,13 @@ EPS=[("a-restless-heart",1,"A Restless Heart","Praise, a puzzle, a ruined house,
 EPS2=[("sixteen",1,"Sixteen","Idle days, thorns of desire, a mother's warning, and a road at night.","Chapters 1 to 3"),
 ("for-no-reason",2,"For No Reason","A pear tree, a gang of friends, and one question: why did I do it?","Chapters 4 to 10")]
 BK={1:EPS,2:EPS2}
+# --- the plain-English translation (Matthew's), one page per book
+import sys; sys.path.insert(0,"scripts")
+import confessions_text as CT
+TEXT=CT.load()
+TX=f"{CF}/text"
+def first_ch(chap): return int(re.search(r"\d+",chap).group(0))
+def text_url(bn,c=None): return f"/{TX}/book-{bn}/"+(f"#c{bn}-{c}" if c else "")
 GUIDE=f"/{CF}/book-1-reading-companion.pdf"
 ENDPOINT="https://assets.mailerlite.com/jsonp/2843084/forms/207059235892102653/subscribe"
 def signup(ep=None):
@@ -142,6 +165,7 @@ def build_book(bn,EL):
 <div class="wrap">{endnote}</div>
 {epnav(slug,"bottom")}
 <div class="wrap">
+<p class="endnote"><a href="{text_url(bn,first_ch(chap))}">Read {chap.lower()} of Book {bn} in full, in plain English</a></p>
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
@@ -149,6 +173,54 @@ def build_book(bn,EL):
         ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Book {bn}, Episode {ep})","description":f"Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":"2026-12-16" if bn==1 else "2026-12-17","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
         w(f"{CF}/{slug}/index.html",page(f"{CF}/{slug}/",f"{name}: Augustine's Confessions as a Web Comic | Word and Hope",f"Episode {ep} of {N}. Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.",body,OGE,ld))
 for bn,EL in BK.items(): build_book(bn,EL)
+
+# --- the translation: /classics/confessions/text/ and one page per book
+NB=max(TEXT)
+def booknav(bn,where):
+    bits=[]
+    if bn>1: bits.append(f'<a class="prev" href="{text_url(bn-1)}" rel="prev" title="Book {bn-1}">&lsaquo; Book {bn-1}</a>')
+    else: bits.append('<span class="gap"></span>')
+    if bn<NB: bits.append(f'<a class="next" href="{text_url(bn+1)}" rel="next" title="Book {bn+1}">Book {bn+1} &rsaquo;</a>')
+    return f'<nav class="epnav" aria-label="Books ({where})">{"".join(bits)}</nav>'
+def booklist():
+    return '<ol class="booklist">'+"".join(f'<li><a href="{text_url(b)}">Book {b}</a> <span class="n">{len(TEXT[b])} chapters</span></li>' for b in sorted(TEXT))+'</ol>'
+for bn,chs in sorted(TEXT.items()):
+    starts={first_ch(chap):(slug,ep,name,chap) for slug,ep,name,sub,chap in BK.get(bn,[])}
+    toc='<ul class="chlist">'+"".join(f'<li><a href="#c{bn}-{c}" aria-label="Chapter {c}">{c}</a></li>' for c,_ in chs)+'</ul>'
+    secs=[]
+    for c,body in chs:
+        paras,refs=CT.chapter_html(bn,c,body)
+        note=""
+        if c in starts:
+            slug,ep,name,chap=starts[c]
+            note=f'<p class="epnote">This part is also a comic: <a href="/{CF}/{slug}/">Episode {ep}, {e(name)}</a> ({chap.lower()}).</p>'
+        secs.append(f'<section><h2 class="ch" id="c{bn}-{c}">{bn}.{c}</h2>{note}\n{paras}\n{refs}<p class="totop"><a href="#chapters">Back to chapters</a></p></section>')
+    comic=""
+    if bn in BK:
+        comic=f'<p>Book {bn} is also a web comic: '+", ".join(f'<a href="/{CF}/{slug}/">Episode {ep}, {e(name)}</a>' for slug,ep,name,sub,chap in BK[bn])+'.</p>'
+    body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/{CF}/">Confessions</a> &rsaquo; <a href="/{TX}/">Plain-English text</a> &rsaquo; Book {bn}</p>
+<section class="hero" style="padding:28px 0 12px"><p class="kicker">Augustine, Confessions &middot; Book {bn} of {NB}</p>
+<h1>Confessions, Book {bn}</h1>
+<p class="sub">Augustine&rsquo;s <em>Confessions</em> in plain modern English, translated by Matthew Schaefer. Free to read.</p></section></div>
+{booknav(bn,"top")}
+<div class="reader">{comic}
+<h2 id="chapters" style="font-size:18px">Chapters</h2>{toc}
+{"".join(secs)}
+</div>
+{booknav(bn,"bottom")}
+<div class="wrap"><p class="endnote"><a href="/{TX}/">All 13 books</a></p></div>
+{signup()}'''
+    ld={"@context":"https://schema.org","@type":"Chapter","name":f"Confessions, Book {bn}","url":f"{SITE}/{TX}/book-{bn}/","position":bn,"inLanguage":"en","translator":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"isPartOf":{"@type":"Book","name":"Confessions","url":f"{SITE}/{TX}/","author":{"@type":"Person","name":"Augustine of Hippo"}}}
+    w(f"{TX}/book-{bn}/index.html",page(f"{TX}/book-{bn}/",f"Confessions, Book {bn}, in Plain Modern English | Word and Hope",f"Augustine's Confessions, Book {bn}, in a plain modern English translation with Scripture references. {len(chs)} chapters, free to read online.",body,OG,ld))
+tb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/{CF}/">Confessions</a> &rsaquo; Plain-English text</p>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Augustine, Confessions &middot; All {NB} books</p><h1>Confessions in Plain Modern English</h1>
+<p class="sub">The whole of Augustine&rsquo;s <em>Confessions</em>, translated into plain modern English by Matthew Schaefer, with Scripture references for each chapter. Free to read.</p></section>
+<h2>The books</h2>
+{booklist()}
+<p>Books 1 and 2 are also a <a href="/{CF}/">web comic</a>. Each book page has a list of its chapters at the top, so you can jump straight to the one you want.</p></div>
+{signup()}'''
+tld={"@context":"https://schema.org","@type":"Book","name":"Confessions (plain modern English translation)","url":f"{SITE}/{TX}/","inLanguage":"en","author":{"@type":"Person","name":"Augustine of Hippo"},"translator":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE}}
+w(f"{TX}/index.html",page(f"{TX}/","Augustine's Confessions in Plain Modern English | Word and Hope","The whole of Augustine's Confessions, all 13 books, in a plain modern English translation with Scripture references. Free to read online.",tb,OG,tld))
 
 # --- series page
 cards="".join(f'<h2>Book {bn}</h2>'+"".join(f'<h3>Episode {ep}: {e(name)}</h3><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EL) for bn,EL in BK.items())
@@ -160,6 +232,9 @@ sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the 
 <h2>Who was Augustine?</h2>
 <p>Augustine (354 to 430) grew up in North Africa, became a teacher, and later a bishop. He is one of the most influential thinkers in Christian history. Around the year 397 he wrote the <em>Confessions</em>, often called the first Western autobiography.</p>
 {cards}
+<h2>Read the whole book</h2>
+<p>All 13 books of the <em>Confessions</em> in plain modern English, free to read: <a href="/{TX}/">see the contents</a>.</p>
+{booklist()}
 <div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a short reading plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
 <h2>Coming next</h2>
 <p>Book 3 follows Augustine to Carthage.</p></div>'''
@@ -169,24 +244,26 @@ w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Wor
 # --- hub: the front door for Classics of the Faith
 BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS],
- text="In progress. The plain-English text of Book 1 will be posted here for free reading.",
+ text=1,
  guide="Book 1 Reading Companion, a 12-page printable for all three episodes."),
 dict(n=2,work="Confessions",title="Book 2: The Pear Tree",blurb="Augustine at sixteen, a night in an orchard, and the question he cannot stop asking: why did I do it?",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS2],
- text="In progress. The plain-English text of Book 2 will be posted here for free reading.",
+ text=2,
  guide="Book 2 Reading Companion, a 9-page printable for both episodes.")]
 def book_card(b):
     eps="".join(f'<li><a href="/{CF}/{slug}/">Episode {ep}: {e(name)}</a> <span class="n">{e(chap)}</span></li>' for slug,ep,name,chap in b["eps"])
     return f'''<div class="card"><h2 style="margin-top:0">{e(b["title"])}</h2><p>{e(b["blurb"])}</p>
 <h3>Read the comic <span class="n">Free</span></h3><ul>{eps}</ul>
-<h3>Read the plain-English text <span class="n">Free</span></h3><p>{e(b["text"])}</p>
+<h3>Read the plain-English text <span class="n">Free</span></h3><p><a href="{text_url(b["text"])}">Read Book {b["text"]} in plain English</a>, all {len(TEXT[b["text"]])} chapters.</p>
 <h3>Reading guide <span class="n">PDF, sent by email</span></h3><p>{e(b["guide"])} <a href="#downloads">Get it by email</a>.</p></div>'''
 hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><h1>Classics of the Faith</h1>
 <p class="sub">Great Christian books in plain modern English, as web comics, readable text and study guides. Start with Augustine&rsquo;s <em>Confessions</em>.</p></section>
 <h2>How it works</h2>
-<p>Everything you read here is free, with no email needed: the comics and the text. If you want the PDF downloads (the reading guides, and later the translated book), enter your email once <a href="#downloads">below</a> and I will send them all.</p>
+<p>Everything you read here is free, with no email needed: the comics and the full text. If you want the PDF downloads (the reading guides, and later the translated book), enter your email once <a href="#downloads">below</a> and I will send them all.</p>
 <h2>Augustine, Confessions</h2>
 {"".join(book_card(b) for b in BOOKS)}
+<div class="card"><h2 style="margin-top:0">The whole book, in plain English</h2><p>All 13 books of the <em>Confessions</em>, translated into plain modern English, with Scripture references for each chapter. Free to read, no email needed.</p>
+{booklist()}<p><a href="/{TX}/">See the contents</a></p></div>
 <p><a href="/{CF}/">About the Confessions series</a></p></div>
 {signup()}'''
 hld={"@context":"https://schema.org","@type":"CollectionPage","name":"Classics of the Faith","url":f"{SITE}/classics/"}
