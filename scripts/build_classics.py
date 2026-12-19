@@ -166,7 +166,7 @@ def build_book(bn,EL):
 <div class="wrap">{endnote}</div>
 {epnav(slug,"bottom")}
 <div class="wrap">
-<p class="endnote"><a href="{text_url(bn,first_ch(chap))}">Read {chap.lower()} of Book {bn} in full, in plain English</a></p>
+<p class="endnote"><a href="{text_url(bn,first_ch(chap))}">Read chapter {first_ch(chap)}</a></p>
 <h2>About this series</h2>
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
@@ -194,11 +194,11 @@ for bn,chs in sorted(TEXT.items()):
         note=""
         if c in starts:
             slug,ep,name,chap=starts[c]
-            note=f'<p class="epnote">This part is also a comic: <a href="/{CF}/{slug}/">Episode {ep}, {e(name)}</a> ({chap.lower()}).</p>'
+            note=f'<p class="epnote">This part is also a <a href="/{CF}/{slug}/">web comic</a>.</p>'
         secs.append(f'<section><h2 class="ch" id="c{bn}-{c}">{bn}.{c}</h2>{note}\n{paras}\n{refs}<p class="totop"><a href="#chapters">Back to chapters</a></p></section>')
     comic=""
     if bn in BK:
-        comic=f'<p>Book {bn} is also a web comic: '+", ".join(f'<a href="/{CF}/{slug}/">Episode {ep}, {e(name)}</a>' for slug,ep,name,sub,chap in BK[bn])+'.</p>'
+        comic=f'<p>Book {bn} is also a <a href="/{CF}/{BK[bn][0][0]}/">web comic</a>.</p>'
     body=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/{CF}/">Confessions</a> &rsaquo; <a href="/{TX}/">Plain-English text</a> &rsaquo; Book {bn}</p>
 <section class="hero" style="padding:28px 0 12px"><p class="kicker">Augustine, Confessions &middot; Book {bn} of {NB}</p>
 <h1>Confessions, Book {bn}</h1>
