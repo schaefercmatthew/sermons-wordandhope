@@ -111,15 +111,15 @@ GUIDE=f"/{CF}/book-1-reading-companion.pdf"
 ENDPOINT="https://assets.mailerlite.com/jsonp/2843084/forms/207059235892102653/subscribe"
 def signup(ep=None):
     return f'''<link rel="stylesheet" href="/assets/signup.css?v=wb2">
-<section class="wh-signup" id="downloads" data-endpoint="{ENDPOINT}"><div class="wh-in">
+<section class="wh-signup" id="downloads"><div class="wh-in">
 <div class="wh-copy"><p class="wh-kicker">Free downloads</p>
 <h2>Get the printable guides</h2>
-<p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the Reading Companion for each book we have finished. They have a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a short reading plan. When the plain-English translation of the book is finished, I will send that too.</p></div>
-<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the downloads</button></form>
+<p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the link to my free library. It has the Reading Companion for each book we have finished, with a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a short reading plan, along with my other printables.</p></div>
+<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
 <p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p></div>
 </div></section>
-<script src="/assets/signup.js?v=wb2" defer></script>'''
+<script src="/assets/signup.js?v=lib1" defer></script>'''
 def fig(slug,p,first):
     f=p["file"]; E=f"/{CF}/{slug}/img"
     load='fetchpriority="high"' if first else 'loading="lazy"'

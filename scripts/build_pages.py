@@ -174,9 +174,13 @@ def page(path, title, desc, body, extra=""):
           head(title, desc, "/" + path.replace(".html", "").replace("home", "").lstrip("/"), extra) + HEADER + body + footer())
 
 # ---------------- Home ----------------
+SIGNUP_V = "lib1"
+# One MailerLite form and one welcome email serve every printable. The email links to the unlisted /free-library page.
+LIB_ASK = "Enter your email and I will send you the link to my free printable library, which includes this one."
+
 def signup_block(kicker="Free printable", title="Anxiety and Philippians 4",
-                 desc="One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send it to you.",
-                 endpoint=None, uid="wh-email", also="", sid="free-printable"):
+                 desc="One sheet, front and back, with five short steps and room to write out your answers. " + LIB_ASK,
+                 endpoint=None, uid="wh-email", also="", sid="free-printable", button="Send me the link"):
     ep = f' data-endpoint="{endpoint}"' if endpoint else ""
     return f'''<!-- wh-signup -->
 <link rel="stylesheet" href="/assets/signup.css?v={CSS_V}">
@@ -187,12 +191,12 @@ def signup_block(kicker="Free printable", title="Anxiety and Philippians 4",
 <p>{desc}</p>
 </div>
 <div class="wh-act">
-<form><label for="{uid}" style="position:absolute;left:-9999px">Email address</label><input id="{uid}" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send it to me</button></form>
+<form><label for="{uid}" style="position:absolute;left:-9999px">Email address</label><input id="{uid}" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">{button}</button></form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
 <p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>{also}
 </div>
 </div></section>
-<script src="/assets/signup.js?v={CSS_V}" defer></script>
+<script src="/assets/signup.js?v={SIGNUP_V}" defer></script>
 <!-- /wh-signup -->
 '''
 
@@ -200,15 +204,15 @@ MARRIAGE_ENDPOINT = "https://assets.mailerlite.com/jsonp/2843084/forms/206322052
 
 def marriage_signup(sid="free-printable"):
     return signup_block("Free printable", "Weekly Marriage Check-In",
-        "One page for the two of you, about 15 to 20 minutes a week. Enter your email and I will send it to you.",
-        MARRIAGE_ENDPOINT, "wh-email-marriage", sid=sid)
+        "One page for the two of you, about 15 to 20 minutes a week. " + LIB_ASK,
+        None, "wh-email-marriage", sid=sid)
 
 FASTING_ENDPOINT = "https://assets.mailerlite.com/jsonp/2843084/forms/206961548384536301/subscribe"
 
 def fasting_signup(sid="free-printable"):
     return signup_block("Free printable", "A Simple First Fast",
-        "A one-page guide to planning a fast from Matthew 6, with room to write. Enter your email and I will send it to you.",
-        FASTING_ENDPOINT, "wh-email-fasting", sid=sid,
+        "A one-page guide to planning a fast from Matthew 6, with room to write. " + LIB_ASK,
+        None, "wh-email-fasting", sid=sid,
         also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')
 
 PLANNER_SAMPLE_ENDPOINT = "https://assets.mailerlite.com/jsonp/2843084/forms/207132074914612335/subscribe"
@@ -217,7 +221,7 @@ def planner_sample_signup(sid="free-sample"):
     """Free five-page sample of the Pastor's Planner 2027 (PDF from scripts/make_planner_sample.py)."""
     return signup_block("Free sample", "Try five pages first",
         "The cover, Home, the first week of January, and its Sermon Prep page, with the tabs linked the same way as the full planner. Import it into GoodNotes or Notability and tap around. Enter your email and I will send it to you.",
-        PLANNER_SAMPLE_ENDPOINT, "wh-email-planner-sample", sid=sid).replace(
+        PLANNER_SAMPLE_ENDPOINT, "wh-email-planner-sample", sid=sid, button="Send it to me").replace(
         '<section class="wh-signup"', '<section class="wh-signup" data-ok="Almost there. Check your email and confirm your address, and the sample will follow."', 1)
 
 # One free printable per topic (besides anxiety and marriage above). PDFs come from scripts/make_printables.py.
@@ -243,8 +247,8 @@ TOPIC_PRINTABLES = {
 def topic_signup(topic_slug, sid="free-printable"):
     p = TOPIC_PRINTABLES[topic_slug]
     return signup_block("Free printable", p["title"],
-        p["short"] + " Enter your email and I will send it to you.",
-        p["endpoint"], "wh-email-" + p["slug"], sid=sid,
+        p["short"] + " " + LIB_ASK,
+        None, "wh-email-" + p["slug"], sid=sid,
         also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')
 
 HOME_HERO = "https://images.unsplash.com/photo-1624753366058-882c02233174?auto=format&fit=crop&w=1200&q=80"
@@ -254,7 +258,7 @@ def build_home():
     top, rest = items[0], items[1:]
     rows = "".join(f'<a class="row" href="/{a["slug"]}.html"><span>{esc(a["title"])}</span>'
                    f'<span class="row-ref">{esc(a["scripture"])}</span></a>' for a in rest)
-    also = '<p class="wh-also">Also free: <a href="/marriage-checkin">the Weekly Marriage Check-In</a></p>'
+    also = '<p class="wh-also">The library also has a marriage check-in, prayer, and fasting printables. <a href="/printables">See them all</a></p>'
     body = f'''<section class="page-hero">
   <div class="wrap">
     <div class="ph-text">
@@ -692,44 +696,103 @@ def printable_card(topic_slug):
       {landing_link(topic_slug)}
     </div>
   </div>
-</section>
-{topic_signup(topic_slug, p["slug"])}'''
+</section>'''
+
+def library_band(sid, title="Get every printable", kicker="Free printable library"):
+    return signup_block(kicker, title,
+        "Seven one-page sheets for your Bible study, plus the Reading Companions for Augustine's Confessions, all in one place. Enter your email once and I will send you the link. New printables are added to the same page.",
+        sid=sid, uid="wh-email-" + sid, also='<p class="wh-also">Free to print and share for personal and church use.</p>')
+
+def printable_row(img, alt, kicker, title, desc, href, loading=' loading="lazy"', w=600, h=800):
+    return f'''<section class="block">
+  <div class="wrap printable">
+    <div class="printable-media"><a href="{href}"><img src="/assets/{img}" alt="{alt}" width="{w}" height="{h}"{loading}></a></div>
+    <div class="printable-text">
+      <p class="kicker">{kicker}</p>
+      <h2 class="block-h">{title}</h2>
+      <p class="deck">{desc}</p>
+      <p><a class="btn-link" href="{href}">See what is on the page</a></p>
+    </div>
+  </div>
+</section>'''
 
 def build_printables():
+    anxiety = printable_row("anxiety-and-philippians-4-photo.jpg", "A printed copy of the Anxiety and Philippians 4 printable on a desk",
+        "For anxious days", "Anxiety and Philippians 4",
+        'One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href="/topics/anxiety-and-waiting">anxiety and waiting</a>.',
+        "/anxiety-printable")
+    marriage = printable_row("marriage-checkin-photo.jpg", "A printed Weekly Marriage Check-In on a table between two coffee mugs",
+        "For couples", "Weekly Marriage Check-In",
+        "A page to fill in together once a week: thankful, honest, and ready to serve each other, with Scripture to keep the conversation on solid ground. It takes about 15 to 20 minutes.",
+        "/marriage-checkin")
+    fasting = printable_row("a-simple-first-fast-preview.jpg", "The A Simple First Fast printable",
+        "For fasting", "A Simple First Fast",
+        'A one-page guide for planning a fast from Matthew 6: why you are fasting, when and how, what to do when hunger comes, and room to write afterward. It goes with the article <a href="/jesus-assumes-you-will-fast.html">Jesus Assumes You Will Fast</a>.',
+        "/fasting-printable", w=600, h=776)
     body = f'''<div class="wrap topic-head">
   <p class="kicker">Free printables</p>
   <h1>Printables for the week</h1>
-  <p class="deck">One-page sheets to use with your Bible open, one for each topic. Enter your email under the one you want and I will send it to you.</p>
+  <p class="deck">One-page sheets to use with your Bible open, one for each topic. They are all in one free library. Enter your email once and I will send you the link, and you can download every sheet.</p>
 </div>
-{signup_block("For anxious days", "Anxiety and Philippians 4", "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href=\"/topics/anxiety-and-waiting\" style=\"color:inherit\">anxiety and waiting</a>. <a href=\"/anxiety-printable\" style=\"color:inherit\">See what is on the page</a>.")}
-<section class="block">
-  <div class="wrap printable">
-    <div class="printable-media"><a href="/marriage-checkin"><img src="/assets/marriage-checkin-photo.jpg" alt="A printed Weekly Marriage Check-In on a table between two coffee mugs" width="600" height="800" loading="lazy"></a></div>
-    <div class="printable-text">
-      <p class="kicker">For couples</p>
-      <h2 class="block-h">Weekly Marriage Check-In</h2>
-      <p class="deck">A page to fill in together once a week: thankful, honest, and ready to serve each other, with Scripture to keep the conversation on solid ground. It takes about 15 to 20 minutes.</p>
-      <p><a class="btn-link" href="/marriage-checkin">See what is on the page</a></p>
-    </div>
-  </div>
-</section>
-{marriage_signup("marriage-printable")}
+{library_band("printables-top")}
+{anxiety}
+{marriage}
 {"".join(printable_card(k) for k in TOPIC_PRINTABLES)}
-<section class="block">
-  <div class="wrap printable">
-    <div class="printable-media"><a href="/fasting-printable"><img src="/assets/a-simple-first-fast-preview.jpg" alt="The A Simple First Fast printable" width="600" height="776" loading="lazy"></a></div>
-    <div class="printable-text">
-      <p class="kicker">For fasting</p>
-      <h2 class="block-h">A Simple First Fast</h2>
-      <p class="deck">A one-page guide for planning a fast from Matthew 6: why you are fasting, when and how, what to do when hunger comes, and room to write afterward. It goes with the article <a href="/jesus-assumes-you-will-fast.html">Jesus Assumes You Will Fast</a>.</p>
-      <p><a class="btn-link" href="/fasting-printable">See what is on the page</a></p>
-    </div>
-  </div>
-</section>
-{fasting_signup("fasting-printable-signup")}'''
+{fasting}
+{library_band("printables-bottom", "Get the whole library")}'''
     write("pages/printables.html", head("Free Christian Printables | Word and Hope",
         "Free one-page Bible printables from pastor Matthew Schaefer on anxiety, marriage, confession, praying the Psalms, envy and contentment, knowing Christ, and fasting.", "/printables",
         ldjson("CollectionPage", "Free printables", "/printables")) + HEADER + body + footer())
+
+# ---------------- Free library (unlisted, for subscribers) ----------------
+LIBRARY_ITEMS = [
+    ("On anxiety and knowing Christ", [
+        ("Anxiety and Philippians 4", "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write.",
+         "anxiety-and-philippians-4-worksheet.pdf", "anxiety-and-philippians-4-photo.jpg", "/anxiety-printable"),
+        ("Gain and Loss", "Knowing Christ in Philippians 3. List what you count as gain and set it next to Christ. One page with room to write.",
+         "philippians-3-gain-and-loss.pdf", "philippians-3-gain-and-loss-preview.jpg", "/philippians-3-printable")]),
+    ("On the Psalms", [
+        ("Coming Back to God", "Confession with Psalm 51. One page to work through alone with your Bible open.",
+         "psalm-51-confession.pdf", "psalm-51-confession-preview.jpg", "/psalm-51-printable"),
+        ("My Portion", "Envy and contentment in Psalm 73. One page with room to write.",
+         "psalm-73-my-portion.pdf", "psalm-73-my-portion-preview.jpg", "/psalm-73-printable"),
+        ("Praying the Psalms for a Week", "Seven psalms, one for each day, and two simple ways to pray them back to God.",
+         "praying-the-psalms-for-a-week.pdf", "praying-the-psalms-for-a-week-preview.jpg", "/praying-the-psalms-printable")]),
+    ("For your marriage", [
+        ("Weekly Marriage Check-In", "One page for the two of you, about 15 to 20 minutes a week.",
+         "weekly-marriage-check-in.pdf", "marriage-checkin-preview.jpg", "/marriage-checkin")]),
+    ("On fasting", [
+        ("A Simple First Fast", "A one-page guide to planning a fast from Matthew 6, with room to write.",
+         "a-simple-first-fast.pdf", "a-simple-first-fast-preview.jpg", "/fasting-printable")]),
+]
+
+def build_free_library():
+    secs = ""
+    for heading, items in LIBRARY_ITEMS:
+        cards = "".join(f'''<article class="lib-item">
+  <a class="lib-img" href="/assets/{pdf}" aria-label="Download {esc(t)} (PDF)"><img src="/assets/{img}" alt="{esc(t)} printable" width="600" height="777" loading="lazy"></a>
+  <h3>{esc(t)}</h3>
+  <p>{esc(d)}</p>
+  <p class="lib-links"><a class="btn" href="/assets/{pdf}">Download the PDF</a> <a class="btn-link" href="{about}">About it</a></p>
+</article>''' for t, d, pdf, img, about in items)
+        secs += f'''<section class="block lib-sec"><div class="wrap"><p class="kicker">{esc(heading)}</p><div class="lib-grid">{cards}</div></div></section>\n'''
+    comp = "".join(f'<li><a href="/classics/confessions/book-{n}-reading-companion.pdf">Book {n} Reading Companion (PDF)</a></li>' for n in (1, 2, 3))
+    secs += f'''<section class="block lib-sec"><div class="wrap narrow"><p class="kicker">Augustine&rsquo;s Confessions</p>
+<h2 class="block-h">Reading Companions</h2>
+<p class="deck">Each one has a chapter map, key lines retold in plain English, deeper questions for a group or for yourself, a glossary, and a short reading plan. The comic and the text are free to read at <a href="/classics/">Classics of the Faith</a>.</p>
+<ul class="plain-list lib-list">{comp}</ul></div></section>\n'''
+    body = f'''<div class="wrap narrow topic-head">
+  <p class="kicker">For subscribers</p>
+  <h1>The free library</h1>
+  <p class="deck">Thank you for joining Word and Hope. Everything on this page is yours to download, print, and share for personal and church use. New printables are added here, so bookmark this page.</p>
+</div>
+{secs}<section class="block lib-sec"><div class="wrap narrow prose"><p>If a link does not work, or you have a question, email me at <a href="mailto:{C["site"]["email"]}">{C["site"]["email"]}</a>. It comes straight to me.</p></div></section>
+'''
+    html = head("The free library | Word and Hope", "Free printables and reading guides for subscribers of Word and Hope.", "/free-library",
+        '<link rel="stylesheet" href="/assets/free-library.css?v=lib1">') + HEADER + body + footer()
+    html = html.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, nofollow">', 1)
+    html = html.replace('<meta property="og:url"', '<meta property="og:url"', 1)
+    write("pages/free-library.html", html)
 
 def build_404():
     page = f'''<!DOCTYPE html>
@@ -772,6 +835,6 @@ if __name__ == "__main__":
     build_home()
     for t in ALL_TOPICS: build_topic(t)
     build_topic(TOPICS["pastors"], planner=True)
-    build_counseling(); build_contact(); build_partner(); build_privacy(); build_marriage_checkin(); build_printables(); build_404()
+    build_counseling(); build_contact(); build_partner(); build_privacy(); build_marriage_checkin(); build_printables(); build_free_library(); build_404()
     for lp in LANDING_PAGES: build_landing(lp)
     print("built home, %d topic pages, counseling, contact, partner, privacy, marriage check-in, printables" % (len(ALL_TOPICS) + 1))
