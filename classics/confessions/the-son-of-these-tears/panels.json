@@ -1,0 +1,256 @@
+{
+ "episode": 3,
+ "book": 3,
+ "title": "The Son of These Tears",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 3, Episode 3, The Son of These Tears. A recap of the story so far.",
+   "text": [
+    "Book 3, Episode 3: The Son of These Tears",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. At eighteen, a book by Cicero set him on fire for wisdom, and a sect called the Manichees caught him. Now he argues for them.",
+    "Retold in plain modern English from Book 3, part 3 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, rubbing his forehead with a rueful wince, as if remembering his own foolishness..",
+   "augustine": "They asked clever questions, and I thought I was moving toward the truth."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A sunlit public courtyard: young Augustine, standing confidently facing an older plainly dressed Christian man in a brown tunic, a simple tradesman with rough hands, while a crowd of onlookers gathers in a half circle to watch.",
+   "narrator": "He became one of the sect's sharpest debaters, and he took on ordinary believers in public."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, mid-argument, one finger raised, leaning forward with a sharp clever smile, pressing his point at an older man in a brown tunic who stands flustered.",
+   "bubbles": [
+    "If God made everything, where does evil come from?"
+   ]
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The crowd in a sunlit courtyard laughing loudly, while the older plainly dressed Christian man in a brown tunic looks down, embarrassed. young Augustine grins at the crowd with his arms spread.",
+   "bubbles": [
+    "Does your God have a body? Hair? Fingernails?"
+   ]
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The older Christian man in a brown tunic walking away through the crowd with his head bowed, while young Augustine smirks and his young friends clap him on the shoulder.",
+   "bubbles": [
+    "Abraham had many wives. David killed men. You call them righteous?"
+   ]
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking down at the page with a regretful, humble expression, his pen set down..",
+   "augustine": "I did not yet know that evil is not a thing at all, only good gone missing. Or that you are spirit, not a body."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "In a Roman armory, a puzzled burly middle-aged man in a plain brown tunic sits on a bench trying to push a bronze Roman soldier's helmet onto his bare foot as if it were a shoe.",
+   "augustine": "I judged the old fathers by the habits of my own day. Like a man who puts a helmet on his foot and complains it does not fit."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, offering a basket of figs with respectful eagerness to the gaunt clean-shaven Manichee holy man in a pure white robe and tall white cap, who receives it solemnly in a plain room.",
+   "narrator": "The sect's holy men, the Elect, ate special foods to set free the light trapped inside. Followers like Augustine brought the food."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A single ripe purple fig resting in an open young man's palm, with a single small drop of milky white sap on its broken stem like a tear.",
+   "augustine": "I believed a fig wept when it was picked, and its mother tree cried tears of milk."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, shaking his head with a small embarrassed smile at his own past foolishness..",
+   "augustine": "I thought a fig deserved more mercy than a hungry man."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica in her widow's veil, standing in the doorway of a modest home in a small hill town at evening, one hand on the door frame blocking the way, her eyes wet but her face firm.",
+   "narrator": "Back home, Monica could not bear to hear him mock her faith. She would not even share a table with him."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica in her widow's veil, kneeling alone on a stone floor at night in prayer, her hands raised, tears falling from her face onto the floor, a small oil lamp beside her.",
+   "augustine": "She wept for me more than mothers weep over a dead child. She could see the death I was in."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 2133,
+   "alt": "In a dream, Monica in her widow's veil, standing alone on a long straight strip of plain wood like a carpenter's measuring rule that stretches into soft grey dawn light, with mist all around. Her head is bowed in grief.",
+   "narrator": "Then Monica had a dream. She was standing on a wooden ruler, full of grief."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "In the same misty grey dawn dream, a cheerful young man in a plain white tunic walks toward Monica in her widow's veil, who stands on the long wooden rule, her face wet with tears. He is smiling kindly.",
+   "bubbles": [
+    "Why do you weep every day?",
+    "For my son. He is lost."
+   ]
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The cheerful young man in a plain white tunic gently pointing beside Monica in her widow's veil on the long wooden rule in the misty dawn dream, his face kind and confident. She is starting to turn to look.",
+   "bubbles": [
+    "Look. Where you are, there he is too."
+   ]
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "In the misty dawn dream, Monica in her widow's veil, turning to see young Augustine standing right beside her on the same long wooden rule. Her face fills with astonished joy. He looks ahead calmly."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A plain table in a modest home in morning light, bread and a jug on it. Monica in her widow's veil, leaning forward, earnestly telling something.",
+   "narrator": "She told him the dream.",
+   "bubbles": [
+    "So it means you will end up where I am!",
+    "No. It did not say where he is, you are. It said where you are, he is."
+   ]
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, at the breakfast table, his smirk gone, caught off guard and quietly struck by what he just heard.",
+   "augustine": "Her answer moved me more than the dream. She saw at once what I had missed."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The years pass: in the foreground Monica in her widow's veil, praying at a window; behind her through the window a road where a slightly older Augustine in a blue tunic walks away with a satchel; dry autumn leaves and a bare branch.",
+   "narrator": "She let him eat at her table again. Nine more years would pass.",
+   "augustine": "I lay in that deep mud. I tried to rise and fell harder."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica in her widow's veil, at the open door of a simple house, clasping her hands and pleading with the old white-bearded bishop, who listens with a kind face.",
+   "narrator": "Monica went to a bishop who knew the Scriptures well, and begged him to talk her son out of his errors."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The old white-bearded bishop, one hand raised gently but firmly, refusing, his face kind but resolute. A plain room with a shelf of codices behind him.",
+   "bubbles": [
+    "He is not ready. He is too proud of something new. Leave him alone for a while. Just pray for him. He will find the error himself by reading."
+   ]
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The old white-bearded bishop, looking off to the side, remembering his own youth, a faint knowing smile, one hand on a stack of old books.",
+   "bubbles": [
+    "My own mother gave me to the Manichees when I was a boy. I read their books and saw through them myself."
+   ]
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica in her widow's veil, weeping openly and reaching out with both hands, while the old white-bearded bishop, a little exasperated but softening, puts a gentle hand on her shoulder.",
+   "bubbles": [
+    "Go now, and God bless you. The son of these tears cannot be lost."
+   ]
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica in her widow's veil, walking out of a doorway into bright daylight in a sunny street, her hands pressed to her heart, tears on her face but her eyes shining with hope.",
+   "augustine": "She took it as if it had come from heaven."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his pen laid down, clear wet tears running down both cheeks and glistening in the lamplight, his eyes shining, his face full of gratitude and love as he remembers his mother.",
+   "augustine": "She was right, Lord. You heard her."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "Augustine won arguments and lost his way. When has being clever kept you from the truth?",
+    "Monica would not let her clever son twist what God had shown her. What promise of God do you need to hold on to just as it is?",
+    "Someone wept for Augustine for years before he knew it. Who prayed for you? Who are you praying for like that?",
+    "Next: Book 4, Augustine the teacher, and the friend he lost."
+   ]
+  }
+ ]
+}
