@@ -1,0 +1,227 @@
+{
+ "episode": 2,
+ "book": 3,
+ "title": "On Fire",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 3, Episode 2, On Fire. A recap of the story so far.",
+   "text": [
+    "Book 3, Episode 2: On Fire",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. In Carthage he chased love and applause, and ran with a crowd he despised. Now he is eighteen.",
+    "Retold in plain modern English from Book 3, part 2 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, holding an old rolled papyrus scroll in both hands and looking at it with fond, grave memory..",
+   "augustine": "In the usual course of study, I came to a book by Cicero."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica in her widow's veil, standing in the plain doorway of a modest home, pressing a small leather coin purse into the hand of young Augustine, who is about to leave with a satchel.",
+   "narrator": "His father Patricius had died two years before. Monica paid for his schooling.",
+   "augustine": "I was spending my mother's money to sharpen my tongue."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A sunlit Roman rhetoric classroom: an older teacher in a white toga handing out papyrus scrolls to students on benches. young Augustine reaches for his scroll casually, without much interest.",
+   "narrator": "Cicero was Rome's most famous speaker. Students read him to learn style. His book Hortensius urged readers to love wisdom."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, sitting at a small table at night reading an unrolled papyrus scroll by an oil lamp, leaning in close, his eyes wide and his lips parted, gripped by what he reads.",
+   "augustine": "I read it for the style. It changed what I wanted instead."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, walking fast through a busy sunlit Carthage street with the papyrus scroll clutched to his chest, oblivious to the merchants and crowd around him, his eyes lifted and burning with longing.",
+   "augustine": "Every empty hope went flat. I burned for a wisdom that would not die."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his eyes closed, his face lifted slightly, a look of deep gratitude, both hands resting open on the book..",
+   "augustine": "I had begun to get up and come back to you."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, standing at an open window at dawn holding the scroll against his chest, looking out over the rooftops of Carthage toward the sea and the first gold light, his face lit with yearning.",
+   "narrator": "Philosophy is Greek for love of wisdom. Cicero told him to love wisdom itself, not any one school.",
+   "augustine": "How I burned, my God. And I did not know what you were doing with me."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, lowering the scroll slowly, frowning, a troubled searching look on his face, as if something important is missing. Pale morning light.",
+   "augustine": "One thing held me back. The name of Christ was not in it."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica, kneeling, traces the sign of the cross on young Augustine's forehead when he is a small boy.",
+   "narrator": "He had taken in that name with his mother's milk.",
+   "augustine": "Anything without that name, however brilliant, could not hold all of me."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, sitting at a wooden table in daylight, opening a worn, plain leather-bound codex book of the Scriptures with simple pages, curious and skeptical.",
+   "narrator": "So he picked up the Scriptures to see what they were like."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, one eyebrow raised, his mouth turned down in disdain as he reads the plain book on the table, unimpressed and proud.",
+   "narrator": "The Latin Bibles of Africa were plain, rough translations.",
+   "augustine": "Next to Cicero, they seemed unworthy of me."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, sitting on a stone bench in a shady sunlit portico, pushing a plain worn leather codex away from him along the bench with two fingers, an elegant scroll open on his lap, his chin raised with a superior look.",
+   "augustine": "My pride shrank from how lowly it was. My sharp mind could not get inside it."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, with one hand resting on a worn plain codex book, a small sad smile on his face, his eyes kind and regretful..",
+   "augustine": "It is a book that grows with little ones. I refused to be little. I thought I was great."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A sunlit courtyard in Carthage: a Manichee teacher in a white robe and tall cap stands on a low step speaking to a crowd of listeners, gesturing upward.",
+   "narrator": "In Carthage he met the Manichees. They called themselves the true Christians and promised to explain everything by reason, with no need for faith."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The Manichee teacher in a white robe and tall cap speaking passionately, one raised open hand bathed in bright golden light and his other bare hand, with normal skin and no glove, lowered into cool blue shadow, as if dividing the world into light and darkness.",
+   "narrator": "They taught that the world is a war between two powers, Light and Darkness, and that pieces of God are trapped in matter.",
+   "bubbles": [
+    "Truth! Truth! We do not ask you to believe. We will show you."
+   ]
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, in a listening crowd, leaning forward, lips parted, nodding slowly, completely drawn in. Other listeners blur around him: ordinary Carthaginians in colorful tunics.",
+   "narrator": "The Manichees taught that the sun and moon were holy ships carrying God's light home.",
+   "augustine": "They said the names of Christ and the Spirit often. Only with their mouths."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Carthage courtyard at dusk: the Manichee teacher in a white robe and tall cap points up at the sky, where the setting sun and a pale crescent moon both hang, explaining them to a small circle of listeners.",
+   "augustine": "I was hungry for you, and they fed me the sun and the moon instead."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking up at a small arched window where the moon is visible, his expression sorrowful and firm..",
+   "augustine": "Beautiful things you made. But not you."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, thinner and tired, sitting alone at a bare table in his small room at night with an empty clay bowl in front of him, staring out of the window at the moon with hollow cheeks and heavy eyes, still hungry and unsatisfied.",
+   "augustine": "I ate and was not fed, like a man eating in a dream."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, sitting alone on the floor of a dim hall surrounded by towering stacks of huge heavy books and scrolls, one open across his knees, looking small and lost.",
+   "narrator": "He would stay with them for nine years."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, one hand pressed over his heart, his eyes moist and his face full of wonder and love..",
+   "augustine": "Where were you? Far away, because I had wandered. Yet you were closer to me than my own heart, and higher than my highest thoughts."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 2133,
+   "alt": "Young Augustine, standing alone on a flat rooftop at night under an enormous starry sky with the moon, looking up, his arms at his sides, searching and unsure.",
+   "augustine": "I looked for you with my eyes and my body, not with my mind."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, the lamp burned low, his pen resting, his eyes turned toward the door with a tender look as if thinking of someone he loves..",
+   "augustine": "And my mother was already weeping."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "A book set Augustine on fire for wisdom. What has woken you up like that, and what did you do with it?",
+    "The Bible looked too plain to him because he was proud. What do you look down on because it seems too simple?",
+    "He was served bright pictures of God instead of God. What pictures of God have you been fed?",
+    "Next: Book 3, Episode 3, The Son of These Tears."
+   ]
+  }
+ ]
+}
