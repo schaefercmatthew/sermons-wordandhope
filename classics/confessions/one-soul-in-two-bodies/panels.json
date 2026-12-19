@@ -1,0 +1,247 @@
+{
+ "episode": 2,
+ "book": 4,
+ "title": "One Soul in Two Bodies",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 4, Episode 2, One Soul in Two Bodies. A recap of the story so far.",
+   "text": [
+    "Book 4, Episode 2: One Soul in Two Bodies",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. In his twenties he taught rhetoric, followed the Manichees and trusted the stars. Now he goes home to Thagaste to teach.",
+    "Retold in plain modern English from Book 4, part 2 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his pen still, his eyes wet and distant, remembering someone dear.",
+   "narrator": "Hippo, about the year 397.",
+   "augustine": "During those years, when I first began teaching in the town where I was born, I made a friend who became far too dear to me."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 675,
+   "alt": "Two boys of about nine run laughing down a sunlit dusty Thagaste street: The boy Augustine and his friend as a boy.",
+   "narrator": "Augustine never tells us his friend’s name.",
+   "augustine": "We had grown up together as boys, gone to school together, and played together."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine and his friend sitting together under a fig tree, sharing one scroll and laughing, shoulder to shoulder.",
+   "augustine": "Still, he was sweet to me, forged in the heat of shared studies."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine earnestly presses a fine codex into the hands of his friend, who looks curious and willing.",
+   "augustine": "I had even turned him away from the true faith toward the superstitious and harmful fables over which my mother wept for me."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking upward with awe and gratitude.",
+   "augustine": "Yet you were close behind your runaways."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A dim bedroom at night. His friend lies unconscious on a bed, his face pale and glistening with fever sweat. Young Augustine sits at the bedside, worried.",
+   "narrator": "They had been close friends for less than a year.",
+   "augustine": "When he fell ill with fevers, he lay unconscious for a long time in a deadly sweat."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A bedroom in morning light. An older presbyter in a plain off-white tunic, bareheaded, pours water from a small bowl onto the forehead of the unconscious his friend. Two family members kneel and pray. In the background, young Augustine stands with his arms folded, skeptical.",
+   "augustine": "Despairing of his life, they baptized him without his knowing it."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine leaning against a doorframe with a shrug, unconcerned, glancing back toward a sickroom.",
+   "augustine": "I did not care, assuming his soul would keep what it had received from me."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "His friend sits up in bed, weak but awake, in daylight. Young Augustine sits beside him with a small teasing smile, leaning in as if about to make a joke. The smile is small, not a grin.",
+   "narrator": "Then he woke up and began to recover.",
+   "bubbles": [
+    "They baptized you while you were out cold! Can you believe it?"
+   ]
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "His friend, sitting up in bed, recoils from young Augustine and raises his OWN open hand between them like a wall, his eyes fierce and his jaw set, warning him. Augustine, sitting on the edge of the bed, has his hands down and looks startled and taken aback. Only the friend raises a hand.",
+   "augustine": "He shrank back from me as from an enemy.",
+   "bubbles": [
+    "If you want to stay my friend, stop saying such things to me."
+   ]
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of young Augustine, stunned and troubled, his mouth closed tight, holding back his feelings.",
+   "augustine": "Stunned and troubled, I held back all my feelings until he recovered."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine walking away along a road out of Thagaste with a travel bag, seen from behind. Behind him, a house with a single open window.",
+   "augustine": "A few days later, while I was away, the fevers returned and he died."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his eyes closed, lips pressed together, hands folded on the page in quiet grief and trust.",
+   "augustine": "He was snatched away from my madness, kept with you for my comfort."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Seen from a doorway: An empty bed with rumpled sheets in a dark room, and beside it young Augustine as a dark silhouette, standing very still.",
+   "augustine": "My heart was darkened by grief, and everything I looked at was death."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Looking down into the courtyard of a modest Thagaste house. Young Augustine sits small and alone on the rim of a well in the middle, head down.",
+   "augustine": "My hometown was a torture to me, my father’s house a strange misery."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A crowded market at dusk. Young Augustine turns sharply toward a young man in the crowd seen from behind, his face caught between hope and loss.",
+   "augustine": "My eyes searched for him everywhere, and he was nowhere to be found."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A tight close view of young Augustine, half of his face in deep shadow, his eyes hollow and questioning.",
+   "augustine": "I had become a great question to myself."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sitting alone on a flat rooftop at night under the stars, weeping into his hands.",
+   "augustine": "Only weeping was sweet to me; it had taken my friend’s place in the pleasures of my mind."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 675,
+   "alt": "A plaster wall in late afternoon sun. Young Augustine and his friend walk side by side, and their long shadows on the wall merge into one single shadow.",
+   "narrator": "A poet once called his friend ‘half of my soul.’",
+   "augustine": "I felt that my soul and his soul were one soul in two bodies. Life horrified me because I did not want to live as half a person."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A lamplit banquet where guests recline and laugh. Young Augustine sits apart at the edge, holding an untouched cup, grieving.",
+   "augustine": "I was carrying around my cut-up, bloody soul, unwilling to be carried by me, and I could find nowhere to set it down."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 2133,
+   "alt": "The stone gate of a small hill town at dusk. Young Augustine is a small figure standing in the archway, neither going in nor out.",
+   "augustine": "I remained an unhappy place to myself, where I could neither stay nor leave."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 2133,
+   "alt": "Young Augustine, bareheaded with his short dark curly hair uncovered and his cream cloak over his shoulders, a young man and clearly male, walking on a dusty road over golden hills with a bag on his shoulder, the white walls of Carthage on the horizon.",
+   "narrator": "He hoped a new city would give his eyes fewer places to look for his friend.",
+   "augustine": "So from the town of Thagaste, I came to Carthage."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A sunlit Carthage courtyard. Young Augustine laughs with a group of young men reading a scroll together, Nebridius among them. At the side, one friend arrives and is welcomed with an embrace.",
+   "narrator": "Time passed, and new friends filled the days.",
+   "augustine": "Talking and laughing together, doing kindnesses for one another, reading charming books together."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, gazing at the lamp flame, rueful and wise.",
+   "augustine": "I had poured my soul out onto sand, loving a man who would die as if he would never die."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, at first light, dawn through the window behind him, writing steadily and at peace.",
+   "augustine": "Blessed is the one who loves you, and loves his friend in you, and his enemy for your sake. He alone never loses anyone dear, because all are dear to him in the One who cannot be lost."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "\"I had become a great question to myself.\" When has grief made you a question to yourself?",
+    "\"He shrank back from me as from an enemy.\" His friend would not laugh at what God had done. When have you had to stand firm like that in front of a friend?",
+    "\"Blessed is the one who loves you, and loves his friend in you.\" What changes when you love people in God, and not in place of him?",
+    "That is the end of Episode 2. Next: beauty, pride, and a book Augustine understood too well."
+   ]
+  }
+ ]
+}
