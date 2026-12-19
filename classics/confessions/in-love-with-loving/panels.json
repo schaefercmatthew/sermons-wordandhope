@@ -1,0 +1,233 @@
+{
+ "episode": 1,
+ "book": 3,
+ "title": "In Love with Loving",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 3, Episode 1, In Love with Loving. A recap of the story so far.",
+   "text": [
+    "Book 3, Episode 1: In Love with Loving",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. At sixteen he stole pears he did not even want. Now he is seventeen and on his way to the big city.",
+    "Retold in plain modern English from Book 3, part 1 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, dipping his reed pen, about to write, his face calm and serious, looking down at a fresh page..",
+   "narrator": "Hippo, North Africa, about the year 397.",
+   "augustine": "I came to Carthage."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 2133,
+   "alt": "The great Roman city of Carthage in North Africa in the late 4th century, seen in bright morning light from the sea: a huge round military harbor and a rectangular merchant harbor crowded with ships with square sails, and behind them a big city of colonnades, temples, theaters and whitewashed houses climbing a hill to a large forum at the top.",
+   "narrator": "Carthage was the greatest city in Roman Africa, a world away from the small town of Thagaste.",
+   "augustine": "All around me, unholy loves bubbled like a pot on the fire."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, walking through a crowded sunlit Carthage street full of merchants, porters, fashionable young people and stalls, his head turning, his eyes eager and hungry, taking everything in.",
+   "narrator": "He came to study rhetoric, the art of public speaking. His family had scraped the money together.",
+   "augustine": "I was not in love yet. I was in love with being in love."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, sitting alone on the sill of an open window in a rented room at night, knees drawn up, staring out at the lights of the city with a restless, empty expression.",
+   "augustine": "Inside, I was starving for you, my God. And I did not even feel hungry."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his reed pen lifted from the page, looking into the lamp flame with a grave, sorrowful expression..",
+   "augustine": "The emptier I was, the less I wanted real food."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, laughing loudly with three fashionably dressed young men under a sunlit marble colonnade in Carthage. He adjusts his cloak with a showy gesture, trying to look elegant and admired. Passersby glance at them.",
+   "narrator": "He wanted to be admired, polished, the young man people noticed.",
+   "augustine": "I was ugly inside, and I wanted to look elegant."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, standing at the open wooden door of a modest house in warm evening light, his face lit with eager happiness as he looks in toward someone unseen inside the doorway.",
+   "narrator": "He found what he was looking for. He says he was loved, and he tied himself to it.",
+   "augustine": "I ran straight into the trap I wanted."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, turning away from a closed wooden door at night in a narrow street, his fists clenched, jaw tight, his face twisted with jealousy and anger. Deep shadows.",
+   "augustine": "Then came the whips: jealousy, suspicion, fear, anger, quarrels."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The outside of a large Roman stone theater in Carthage at dusk, its tall arched facade lit by torches, crowds of men and women streaming in through the arches. Warm torchlight and a deep blue sky.",
+   "narrator": "In the evenings he went to the theater. The plays were full of lovers, betrayals and deaths."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, seated in a packed semicircle of stone theater seats at dusk, tears running down his cheeks, utterly absorbed. In the background on the stage below, two actors in tragic masks and long robes act out a death scene.",
+   "augustine": "I paid to be made sad. The more the actor made me cry, the more I applauded."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, wiping tears from his face in the theater seats, while the young friend beside him, a curly-haired youth in a green tunic, leans toward him with a puzzled, amused frown. The crowd around them is applauding.",
+   "bubbles": [
+    "Why cry? None of it is real.",
+    "That is the best part."
+   ]
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, shaking his head slowly with a sad, wry expression, one hand resting flat on the open book..",
+   "augustine": "What kind of mercy is that? Nobody on the stage needs help. I only enjoyed my own tears."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "As a boy, Augustine reads a scroll by lamplight and weeps over the queen in the poem.",
+   "narrator": "As a boy he had cried over Queen Dido in a poem. The habit grew up with him."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Augustine standing at the open arched window of his stone room at night, one hand on the sill, looking out over the dark rooftops of the small harbor town of Hippo with quiet compassion..",
+   "augustine": "I still feel pity. But now I pity the man who is happy in his sin more than the man who lost some cheap pleasure."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The inside of a plain 4th-century North African church: a long rectangular basilica hall with columns, people standing in prayer facing a simple altar and a bishop's chair at the far end, soft daylight from high windows.",
+   "narrator": "Even in church, during the services, his mind was on what he wanted.",
+   "augustine": "You punished me for it, Lord, and far less than I deserved."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Roman school of rhetoric in a sunlit hall: young Augustine, standing and finishing a speech with one arm raised, while an older teacher in a white toga applauds him and a row of students on benches clap.",
+   "narrator": "At school he rose to the top of his class. Rhetoric trained men to win in the law courts.",
+   "augustine": "The trickier the speaker, the more praise he got."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A gang of five well-dressed young Roman men in their late teens sprawled across the wide stone steps of a public building in Carthage, in fine bright tunics and cloaks, smirking, mocking and arrogant, one tossing a coin.",
+   "narrator": "A gang of students called themselves the Subverters, the Wreckers. They wore the name with pride."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A nervous, shy young student from the countryside in a plain undyed tunic clutching a leather satchel to his chest, surrounded on a sunlit street by four sneering well-dressed young men who jeer at him, one tugging his satchel, one pointing and laughing.",
+   "bubbles": [
+    "Lost, country boy?",
+    "Look, he thinks he belongs here!"
+   ]
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, standing at the edge of a group of jeering young men in the street, forcing a half laugh, but his eyes are uneasy and his hand is at the back of his neck. The gang's backs fill the foreground.",
+   "augustine": "I never joined their wrecking. I hated it."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, his eyes lowered, his smile fading, ashamed, while blurred figures of laughing young men move behind him.",
+   "augustine": "But I ran with them. And I was ashamed that I was not as shameless as they were."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, writing steadily with his reed pen, his brow furrowed, intent and serious..",
+   "augustine": "They mocked others, but deceiving spirits had mocked them and led them astray first."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, sitting at a desk late at night in a rented room, piles of scrolls and wax tablets around him, chin up, proud and ambitious, yet his eyes look hollow and tired in the lamplight.",
+   "narrator": "He was eighteen now.",
+   "augustine": "I wanted to be the best speaker in Carthage, for nothing but the applause."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, in a school library with wooden pigeonhole shelves full of rolled papyrus scrolls, reaching up to draw one scroll out, a small leather tag hanging from it, his face curious.",
+   "augustine": "Then one book changed what I wanted."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "Augustine loved being in love more than he loved any person. What do you chase for the feeling it gives you?",
+    "He cried at plays and helped no one. Where do you feel for people without doing anything for them?",
+    "He was ashamed of not being shameless. Where do you act worse than you are, to fit in?",
+    "Next: Book 3, Episode 2, On Fire."
+   ]
+  }
+ ]
+}
