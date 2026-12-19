@@ -35,9 +35,9 @@ def restyle(s):
 
     def signup(m):
         block = m.group(0)
-        if MARRIAGE_ENDPOINT in block:
+        if "Weekly Marriage Check-In" in block:
             return marriage_signup().rstrip("\n")
-        if FASTING_ENDPOINT in block:
+        if "A Simple First Fast" in block:
             return fasting_signup().rstrip("\n")
         return signup_block().rstrip("\n")
     s = re.sub(r"<!-- wh-signup -->.*?<!-- /wh-signup -->", signup, s, flags=re.S)

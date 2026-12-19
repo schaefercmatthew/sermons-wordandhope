@@ -50,7 +50,7 @@ const PASSTHROUGH_EXACT = new Set([
 // can't be fetched from this Function, so these paths map to pages/*.html.
 const HUB_PAGES = ["home", "counseling", "contact", "partner", "privacy", "marriage-checkin", "printables",
   "anxiety-printable", "psalm-51-printable", "praying-the-psalms-printable", "psalm-73-printable", "philippians-3-printable",
-  "fasting-printable"];
+  "fasting-printable", "free-library"];
 
 export async function onRequest(context) {
   const { request, env } = context;

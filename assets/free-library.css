@@ -1,0 +1,11 @@
+/* Free library page (unlisted). Cards for each printable, plus a plain list of reading guides. */
+.lib-sec{padding-top:clamp(24px,4vw,44px);padding-bottom:clamp(24px,4vw,44px)}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(24px,3vw,40px);margin-top:8px}
+.lib-item{display:flex;flex-direction:column;min-width:0}
+.lib-img{display:block;border:1px solid var(--rule);background:#fff;margin-bottom:16px}
+.lib-img img{display:block;width:100%;height:auto}
+.lib-item h3{margin:0 0 8px;font-size:1.35rem;line-height:1.2}
+.lib-item p{margin:0 0 12px}
+.lib-item .lib-links{margin-top:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.lib-list{margin-top:16px}
+.lib-list li{margin:0 0 8px}
