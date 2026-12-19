@@ -275,6 +275,18 @@ def build_home():
   </div>
 </section>
 
+<section class="block">
+  <div class="wrap feature" style="flex-direction:row-reverse">
+    <div class="feature-media"><a href="/classics/confessions/a-restless-heart/" tabindex="-1" aria-hidden="true"><img src="/classics/home-feature.webp" alt="" loading="lazy" width="1200" height="900"></a></div>
+    <div class="feature-text">
+      <p class="kicker">Classics of the Faith</p>
+      <h2 class="block-h">Augustine&rsquo;s <em>Confessions</em>, retold</h2>
+      <p>Great Christian books in plain modern English. We are starting with Augustine&rsquo;s <em>Confessions</em> as an illustrated web comic, free to read.</p>
+      <p class="hero-actions"><a class="btn" href="/classics/confessions/a-restless-heart/">Read Episode 1</a> <a class="btn-link" href="/classics/">Classics of the Faith</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="block band-sage">
   <div class="wrap latest">
     <div class="latest-media">
@@ -287,18 +299,6 @@ def build_home():
       <p class="latest-excerpt">{esc(top["excerpt"])}</p>
       <div class="rows">{rows}</div>
       <p class="more"><a href="/library">See all articles</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap feature" style="flex-direction:row-reverse">
-    <div class="feature-media"><a href="/classics/confessions/a-restless-heart/" tabindex="-1" aria-hidden="true"><img src="/classics/home-feature.webp" alt="" loading="lazy" width="1200" height="900"></a></div>
-    <div class="feature-text">
-      <p class="kicker">Classics of the Faith</p>
-      <h2 class="block-h">Augustine&rsquo;s <em>Confessions</em>, retold</h2>
-      <p>Great Christian books in plain modern English. We are starting with Augustine&rsquo;s <em>Confessions</em> as an illustrated web comic, free to read.</p>
-      <p class="hero-actions"><a class="btn" href="/classics/confessions/a-restless-heart/">Read Episode 1</a> <a class="btn-link" href="/classics/">Classics of the Faith</a></p>
     </div>
   </div>
 </section>
