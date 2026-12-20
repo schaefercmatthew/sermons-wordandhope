@@ -9,8 +9,7 @@
   "sermon_date": "December 21, 2026",
   "date_iso": "2026-12-21",
   "sermonaudio_url": "",
-  "image_local": true,
-  "hero_alt": "A branded verse card quoting Joel 3:10",
+  "hero_alt": "A person's open hand brushing across ripe golden wheat in warm evening light",
   "hero_caption": "Joel 3:10",
   "tags": [
     "Christian Living"
@@ -19,5 +18,6 @@
     "sin-and-repentance"
   ],
   "verse_quote": "Beat your plowshares into swords, and your pruning hooks into spears.",
-  "verse_ref": "Joel 3:10"
+  "verse_ref": "Joel 3:10",
+  "image_base": "https://images.unsplash.com/photo-1657718394779-43ac8fea6fe7"
 }
