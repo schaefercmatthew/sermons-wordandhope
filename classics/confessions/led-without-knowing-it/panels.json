@@ -1,0 +1,249 @@
+{
+ "episode": 3,
+ "book": 5,
+ "title": "Led Without Knowing It",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 5, Episode 3, Led Without Knowing It. A recap of the story so far.",
+   "text": [
+    "Book 5, Episode 3: Led Without Knowing It",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. He lied to his mother, sailed to Rome, and nearly died of fever. Now he is well again, but his mind is still stuck.",
+    "Retold in plain modern English from Book 5, part 3 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, writing, his hand at his chin, thoughtful.",
+   "narrator": "Hippo, about the year 397.",
+   "augustine": "So you restored me from that illness, saving the son of your maidservant in body for the time being, so there would be someone left to receive a better and surer salvation."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Rome. Young Augustine sits at a lamplit table with his stout host and two gaunt Manichee holy men in white robes and tall white caps.",
+   "narrator": "Rome, about the year 384. He still kept company with the Manichees, even their inner circle, the ‘elect.’",
+   "augustine": "It still seemed to me that it is not we who sin, but some other nature inside us that sins."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine points at his own shadow on a lamplit wall as if he is blaming someone else.",
+   "augustine": "I loved to excuse myself and blame something else that was with me yet was not me."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, one hand on his chest, honest and sorrowful.",
+   "augustine": "The truth was that I was all one person, and my own impiety had split me against myself."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Roman garden. Young Augustine frowns over a scroll beside a marble bust of an old bearded philosopher.",
+   "narrator": "Some old philosophers, called the Academics, were said to teach that we can never be sure of anything. Augustine began to think they were the wisest.",
+   "augustine": "That is how they seemed to me, following the popular understanding, since I did not yet grasp their real intention."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: a vast swirl of golden light fills the sky, and a smaller dark mass presses against it from below. Young Augustine stands tiny between them.",
+   "narrator": "He could not imagine anything that was not a physical thing, not even God.",
+   "augustine": "I pictured two infinite masses facing each other, the evil narrower and the good larger."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine gasps for air, hemmed in and pressed down by huge heavy stones.",
+   "augustine": "Above all, thinking in physical terms kept me trapped and suffocated, crushed under those imagined masses, gasping and unable to breathe the clear, simple air of your truth."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, with a gentle, self-mocking smile.",
+   "augustine": "Your spiritual people will smile gently and lovingly if they read these confusions of mine. Still, that is who I was."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A crowded public square in Carthage. Elpidius, a broad-shouldered man with a full black beard, holds an open book and debates two Manichee speakers in white. Young Augustine listens in the crowd, unsettled.",
+   "narrator": "Back in Carthage, he had heard a Christian named Elpidius debate the Manichees in public.",
+   "augustine": "…he brought up Scripture passages they could not easily answer."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The atrium of a modest Roman house. Young Augustine teaches a handful of students sitting around him.",
+   "augustine": "First I gathered a few students at my house, becoming known through them."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Roman street. A group of young students sneaks out together, holding their purses tight and glancing back.",
+   "narrator": "Roman students did not riot. They did something else.",
+   "augustine": "…to dodge paying their teacher’s fee, groups of students would suddenly conspire and walk out together to join another teacher…"
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, with a wry, honest look, as if he has caught himself out.",
+   "augustine": "I probably hated what I stood to lose from them more than the fact that they were cheating someone."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Roman office with marble walls. A messenger reads a scroll to two seated officials while young Augustine listens with interest in the background.",
+   "narrator": "Milan, where the emperor lived, asked Rome for a teacher of public speaking, travel paid.",
+   "augustine": "I applied through those very acquaintances drunk on Manichaean emptiness (leaving them behind without either side realizing it)."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A grand marble hall. Young Augustine gives a speech with a sweeping gesture before Symmachus, who sits in a carved chair and judges him.",
+   "narrator": "Symmachus, governor of the city of Rome, heard him give a trial speech.",
+   "augustine": "After testing me with a set speech, Symmachus, the prefect at the time, appointed and sent me."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Roman travel wagon with a cloth canopy, pulled by two mules, heads along a paved road through green hills toward distant mountains.",
+   "narrator": "Milan, about the year 384. Its bishop was Ambrose.",
+   "augustine": "Without knowing it, I was being led to him by you, so that through him I might be led to you knowingly."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The doorway of a house in Milan. Bishop Ambrose, gray-bearded in a brown cloak, welcomes young Augustine with open hands.",
+   "narrator": "Ambrose was famous across the empire.",
+   "augustine": "That man of God received me like a father and showed a bishop’s kindness to me as a stranger."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine walks down a Milan street, half smiling to himself.",
+   "augustine": "I began to love him, at first not as a teacher of truth (since I had completely given up finding that in your Church), but simply as a man who was kind to me."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Inside a tall brick church with high windows, Ambrose preaches from a raised place to a standing crowd. To one side, young Augustine stands with his arms crossed like a critic.",
+   "augustine": "I hung intently on his words while standing carelessly and scornfully aside from his subject matter."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A picture split in two. On the left, Faustus smiles in a Carthage hall. On the right, Ambrose preaches earnestly in a church.",
+   "narrator": "He couldn’t help comparing the two speakers.",
+   "augustine": "Faustus wandered through Manichaean deceits; Ambrose taught salvation in the most healing way."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Inside a plain brick church, young Augustine stands in the crowd, his arms no longer crossed, listening.",
+   "augustine": "Still, salvation is far from sinners, and I stood there a sinner. Even so, little by little, without knowing it, I was drawing near."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of young Augustine listening as thin threads of golden light drift toward him.",
+   "augustine": "Yet the ideas I ignored slipped into my mind right alongside the words I loved."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Ambrose preaches with one hand raised, unrolling a scroll with the other.",
+   "narrator": "Like Elpidius years before, Ambrose took on the hard Old Testament passages. He read them for their spiritual meaning, and stories Augustine had mocked began to make sense.",
+   "augustine": "…passages that had killed me whenever I took them literally."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine paces in his room at night, his hands gripping his head.",
+   "augustine": "If I could only conceive of a spiritual substance, all their inventions would have unraveled and dropped straight out of my mind. I could not."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine walks away from the door of a meeting house where two Manichee holy men in white stand watching him go.",
+   "narrator": "So he left the Manichees. But he would not trust the philosophers either.",
+   "augustine": "…because those philosophers lacked the saving name of Christ, I flatly refused to trust them with healing my soul’s sickness."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A church with high windows. Young Augustine stands holding a small scroll among other learners, looking toward the light.",
+   "narrator": "A catechumen is someone learning the faith before baptism. ‘Catholic’ here means the one universal Church.",
+   "augustine": "I resolved to remain a catechumen in the catholic Church recommended to me by my parents, until something certain shone out to set my course."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“The truth was that I was all one person, and my own impiety had split me against myself.” What sin do you blame on something that is “not really you”?",
+    "“I began to love him… simply as a man who was kind to me.” Who might meet Christ first through your kindness?",
+    "“Without knowing it, I was being led to him by you, so that through him I might be led to you knowingly.” Looking back, who was God leading you toward before you knew it?",
+    "That is the end of Book 5. Next: Book 6, and Monica comes to Milan."
+   ]
+  }
+ ]
+}
