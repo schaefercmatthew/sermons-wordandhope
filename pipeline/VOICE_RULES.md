@@ -38,6 +38,8 @@ phrases, pulpit-only references ("turn with me"), and anything tied to the day i
 - Use local or private details known only to the congregation (names of families, local places).
   Replace with a universal image or drop the detail.
 
+- No images of Jesus anywhere: no hero photo, figurine, painting, or icon of him, including baby Jesus (rule from Matthew, Dec 21). The reviewer fails any article whose hero depicts him.
+
 ## Voice
 
 Short declarative sentences. Direct pastoral address ("you"). Concrete images over abstraction.

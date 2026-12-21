@@ -43,6 +43,7 @@ Write the body HTML to a scratch file, then write `pipeline/meta/<slug>.json`. C
 1. Search the web for a free photo that fits the sermon's central picture (for example "unsplash photo mountain valley overlook"),
    restricted to `unsplash.com`. Use only results that say "Free to use under the Unsplash License". Never use "Unsplash+" results.
    Avoid photos with identifiable faces, visible text, or logos.
+   **No images of Jesus** (rule from Matthew, Dec 21). Never choose a nativity scene, figurine, statue, painting, icon, or any depiction of Jesus, including baby Jesus. Choose landscapes, objects, or architecture instead. If unsure whether a photo depicts him, skip it. The verse-card fallback is fine.
 2. Fetch the chosen `unsplash.com/photos/...` page and read the `og:image` URL. The part from `https://images.unsplash.com/photo-`
    up to the `?` is the `image_base`. Never construct an image URL from memory, because the sandbox cannot load images to check them.
 3. Skip any photo already listed in `pipeline/images.json`. Write an accurate `hero_alt` describing what the photo shows, and a short

@@ -20,7 +20,7 @@ The earlier version failed check_article.py (38% overlap, drafter-added contrast
 Checker reports 6 loosely traced sentences, all connective sentences built from his clauses.
 
 ## Hero image
-Unsplash photo-1575715126959-7a93ae9b6dbb (nativity figurines). Free to use per the photo page. I could not view the image (sandbox), so hero_alt is based on the page title and tags, not on seeing it.
+Unsplash photo-1640188886273-86aff07ee9f5 (empty barn with beams of light; no people). Free to use per the photo page. I could not view the image, so hero_alt is from the page title and tags. Replaced an earlier nativity-figurine photo under the no-images-of-Jesus rule.
 
 ## Further small edits (added after first review)
 - "which question is the greatest question" -> "which commandment is the greatest" (clarity).

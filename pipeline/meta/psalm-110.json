@@ -9,11 +9,17 @@
   "sermon_date": "December 20, 2026",
   "date_iso": "2026-12-20",
   "sermonaudio_url": "https://www.sermonaudio.com/sermons/1220261656275458",
-  "image_base": "https://images.unsplash.com/photo-1575715126959-7a93ae9b6dbb",
-  "hero_alt": "Nativity scene figurines of Mary, Joseph and the baby Jesus in a wooden stable",
+  "image_base": "https://images.unsplash.com/photo-1640188886273-86aff07ee9f5",
+  "hero_alt": "The wooden interior of an empty barn, with beams of light shining in through the windows",
   "hero_caption": "&ldquo;Sit at my right hand, until I make your enemies your footstool.&rdquo;",
-  "tags": ["Knowing Christ", "Praying the Psalms"],
-  "topics": ["knowing-christ", "prayer-and-worship"],
+  "tags": [
+    "Knowing Christ",
+    "Praying the Psalms"
+  ],
+  "topics": [
+    "knowing-christ",
+    "prayer-and-worship"
+  ],
   "verse_quote": "The LORD says to my Lord: Sit at my right hand, until I make your enemies your footstool.",
   "verse_ref": "Psalm 110:1"
 }
