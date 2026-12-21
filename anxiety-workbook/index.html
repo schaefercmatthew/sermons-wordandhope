@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb7">
-<link rel="stylesheet" href="/assets/hub.css?v=wb7">
+<link rel="stylesheet" href="/assets/base.css?v=wb8">
+<link rel="stylesheet" href="/assets/hub.css?v=wb8">
 <!--
 ===========================================================================
 AMAZON PAPERBACK LINKS (LIVE):
@@ -184,22 +184,6 @@ ETSY LINKS CHECKLIST (search this file for "REPLACE_ETSY_URL" to update):
 .extra-item{padding:18px 0 20px;border-bottom:1px solid var(--rule)}
 .extra-item h3{margin:0 0 6px;font-size:1.25rem}
 .extra-item p{margin:0;font-size:16.5px;color:var(--ink-soft);line-height:1.55}
-
-/* Sticky bottom bar */
-.stickybar{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;
-  display:flex;align-items:center;justify-content:center;gap:18px;
-  padding:10px 16px;background:var(--paper);border-top:1px solid var(--rule);
-  box-shadow:0 -4px 14px rgba(0,0,0,.08);
-}
-.stickybar[hidden]{display:none}
-.stickytext{font-family:var(--serif);font-size:17px;color:var(--ink)}
-.stickybar .btn{padding:10px 20px;font-size:14.5px}
-@media (max-width:560px){
-  .stickytext{display:none}
-  .stickybar .btn{width:100%;text-align:center}
-}
-footer.site{padding-bottom:84px}
 </style>
 <script type="application/ld+json">
 [
@@ -729,26 +713,6 @@ footer.site{padding-bottom:84px}
     </div>
   </div>
 </footer>
-
-<div class="stickybar" id="stickybar" hidden>
-  <span class="stickytext">30-Day Biblical Anxiety Workbook</span>
-  <a class="btn" href="#choose-edition">Choose your edition</a>
-</div>
-<script>
-(function(){
-  var bar = document.getElementById("stickybar");
-  var heroBtn = document.querySelector(".wb-hero .btn");
-  var picker = document.getElementById("choose-edition");
-  if (!bar || !heroBtn || !("IntersectionObserver" in window)) return;
-  var heroVisible = true;
-  var pickerVisible = false;
-  function update(){ bar.hidden = heroVisible || pickerVisible; }
-  new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; update(); }).observe(heroBtn);
-  if (picker) {
-    new IntersectionObserver(function(e){ pickerVisible = e[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(picker);
-  }
-})();
-</script>
 
 </body>
 </html>

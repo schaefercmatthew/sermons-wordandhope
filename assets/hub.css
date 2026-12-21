@@ -171,3 +171,17 @@ form input:focus,form textarea:focus{border-color:var(--forest);outline:2px soli
 .pcard-topic:hover{color:var(--clay);text-decoration:underline}
 .printables-more{padding:28px 0 40px;font-size:16.5px;color:var(--ink-soft);border-top:1px solid var(--rule)}
 .printables-more p{margin:0}
+
+/* ---------- Homepage resources shelf ---------- */
+.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+@media (max-width:860px){.res-grid{grid-template-columns:1fr;gap:22px}}
+.res-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.res-card-media{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--stone-2);border-bottom:1px solid var(--rule)}
+.res-card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.res-card:hover .res-card-media img{transform:scale(1.03)}
+.res-card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.res-card-body .kicker{margin:0 0 8px}
+.res-card-body h3{font-size:1.3rem;line-height:1.2;margin:0 0 8px;color:var(--ink)}
+.res-card:hover .res-card-body h3{color:var(--clay)}
+.res-card-body p{font-size:16px;line-height:1.55;color:var(--ink-soft);margin:0 0 14px}
+.res-card-cta{margin-top:auto;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--clay)}

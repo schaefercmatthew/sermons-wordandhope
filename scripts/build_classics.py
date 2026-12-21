@@ -44,6 +44,20 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist{columns:2;padding-left:20px}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
+.book-card{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:start;border:1px solid var(--rule);background:#fff8;padding:20px 24px;margin:20px 0}
+.book-card-thumb{display:block;overflow:hidden;border:1px solid var(--rule);background:var(--card)}
+.book-card-thumb img{width:100%;height:auto;display:block}
+.book-card-body h3{font-family:var(--serif);font-size:1.45rem;margin:0 0 6px;line-height:1.2}
+.book-card-body p{margin:0 0 12px;font-size:16.5px;line-height:1.55}
+.book-card-eps{list-style:none;margin:0 0 12px;padding:0;font-family:var(--sans);font-size:14.5px}
+.book-card-eps li{padding:5px 0;border-bottom:1px solid var(--rule)}
+.book-card-eps li:last-child{border-bottom:0}
+.book-card-eps .n{color:var(--muted);font-size:13px;margin-left:6px}
+.book-card-meta{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin:0}
+@media (max-width:620px){.book-card{grid-template-columns:1fr;gap:14px}.book-card-thumb{max-width:240px}}
+.bookpills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 16px;padding:0}
+.bookpills a{display:inline-block;padding:7px 12px;border:1px solid var(--rule);background:#fff8;font-family:var(--sans);font-size:13.5px;text-decoration:none;color:var(--ink)}
+.bookpills a:hover{border-color:var(--accent);color:var(--accent)}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
 footer.site{padding:52px 0 32px}
 """
@@ -326,20 +340,27 @@ dict(n=6,work="Confessions",title="Book 6: Tomorrow",blurb="Augustine at thirty 
  text=6,
  guide="Book 6 Reading Companion, an 11-page printable for all three episodes.")]
 def book_card(b):
+    first_slug = b["eps"][0][0]
+    panels = json.load(open(f"{CF}/{first_slug}/panels.json"))["panels"]
+    first_panel = panels[1] if len(panels) > 1 else panels[0]
+    thumb = f'/{CF}/{first_slug}/img/{first_panel["file"]}-640.webp'
     eps="".join(f'<li><a href="/{CF}/{slug}/">Episode {ep}: {e(name)}</a> <span class="n">{e(chap)}</span></li>' for slug,ep,name,chap in b["eps"])
-    return f'''<div class="card"><h2 style="margin-top:0">{e(b["title"])}</h2><p>{e(b["blurb"])}</p>
-<h3>Read the comic <span class="n">Free</span></h3><ul>{eps}</ul>
-<h3>Read the plain-English text <span class="n">Free</span></h3><p><a href="{text_url(b["text"])}">Read Book {b["text"]} in plain English</a>, all {len(TEXT[b["text"]])} chapters.</p>
-<h3>Reading guide <span class="n">PDF, sent by email</span></h3><p>{e(b["guide"])} <a href="#downloads">Get it by email</a>.</p></div>'''
+    return f'''<article class="book-card">
+  <a class="book-card-thumb" href="/{CF}/{first_slug}/"><img src="{thumb}" alt="{e(first_panel["alt"])}" width="640" height="{int(640*first_panel["h"]/first_panel["w"])}" loading="lazy"></a>
+  <div class="book-card-body">
+    <h3>{e(b["title"])}</h3>
+    <p>{e(b["blurb"])}</p>
+    <ul class="book-card-eps">{eps}</ul>
+    <p class="book-card-meta"><a href="{text_url(b["text"])}">Plain-English text ({len(TEXT[b["text"]])} ch.)</a> &nbsp;&middot;&nbsp; <a href="#downloads">Free Reading Companion PDF</a></p>
+  </div>
+</article>'''
+book_pills='<ul class="bookpills">'+"".join(f'<li><a href="{text_url(b)}">Book {b}</a></li>' for b in sorted(TEXT))+'</ul>'
 hb=f'''<div class="wrap"><section class="hero" style="padding:40px 0 20px"><h1>Classics of the Faith</h1>
-<p class="sub">Great Christian books in plain modern English, as web comics, readable text and study guides. Start with Augustine&rsquo;s <em>Confessions</em>.</p></section>
-<h2>How it works</h2>
-<p>Everything you read here is free, with no email needed: the comics and the full text. If you want the PDF downloads (the reading guides, and later the translated book), enter your email once <a href="#downloads">below</a> and I will send them all.</p>
-<h2>Augustine, Confessions</h2>
+<p class="sub">Great Christian books in plain modern English, as illustrated web comics, readable text, and printable study guides. Free to read, no email needed.</p></section>
+<h2>Augustine, <em>Confessions</em></h2>
 {"".join(book_card(b) for b in BOOKS)}
-<div class="card"><h2 style="margin-top:0">The whole book, in plain English</h2><p>All 13 books of the <em>Confessions</em>, translated into plain modern English, with Scripture references for each chapter. Free to read, no email needed.</p>
-{booklist()}<p><a href="/{TX}/">See the contents</a></p></div>
-<p><a href="/{CF}/">About the Confessions series</a></p></div>
+<div class="card"><h2 style="margin-top:0">All 13 books in plain modern English</h2><p>Read the complete translation with Scripture references, free online:</p>
+{book_pills}<p class="small" style="margin:0"><a href="/{TX}/">Full contents</a> &nbsp;&middot;&nbsp; <a href="/{CF}/">About the Confessions series</a></p></div></div>
 {signup()}'''
 hld={"@context":"https://schema.org","@type":"CollectionPage","name":"Classics of the Faith","url":f"{SITE}/classics/"}
 w("classics/index.html",page("classics/","Classics of the Faith | Word and Hope","Christian classics in plain modern English: web comics, readable text and study guides. Reading is free. Email unlocks the PDF downloads.",hb,OG,hld))
