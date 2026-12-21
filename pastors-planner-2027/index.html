@@ -46,14 +46,24 @@ header.site{background:var(--paper);border-bottom:1px solid var(--rule);position
 .site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
 .brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand:hover{color:var(--ink)}
+.nav-toggle{
+  display:none;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.04em;
+  background:transparent;color:var(--ink);border:1px solid var(--rule);
+  padding:8px 14px;min-height:40px;cursor:pointer;line-height:1;
+}
+.nav-toggle:hover{border-color:var(--accent);color:var(--accent)}
 nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
 nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:760px){
-  .site-head-row{padding-top:16px;padding-bottom:12px}
-  .brand{font-size:23px}
-  nav.primary{width:100%;gap:2px 18px;font-size:14px}
-  nav.primary a{white-space:nowrap;padding:7px 0}
+  .site-head-row{padding-top:12px;padding-bottom:12px}
+  .brand{font-size:22px}
+  .nav-toggle{display:inline-flex}
+  nav.primary{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px;margin-top:8px;border-top:1px solid var(--rule);font-size:15px}
+  nav.primary.is-open{display:flex}
+  nav.primary a{white-space:nowrap;padding:11px 0;border-bottom:1px solid var(--rule)}
+  nav.primary a:last-child{border-bottom:0}
 }
 
 /* hero */
@@ -276,7 +286,8 @@ footer.site a:hover{color:var(--brass);text-decoration:underline}
 <header class="site">
   <div class="site-wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>

@@ -80,7 +80,8 @@ def page(path,title,desc,body,og,ld,extra_head=""):
 <header class="site">
   <div class="site-wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/" aria-current="page">Classics</a>

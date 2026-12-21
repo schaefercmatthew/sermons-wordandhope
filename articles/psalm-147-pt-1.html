@@ -47,9 +47,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/base.css?v=wb6">
-<link rel="stylesheet" href="/assets/hub.css?v=wb6">
-<link rel="stylesheet" href="/assets/article.css?v=wb6">
+<link rel="stylesheet" href="/assets/base.css?v=wb7">
+<link rel="stylesheet" href="/assets/hub.css?v=wb7">
+<link rel="stylesheet" href="/assets/article.css?v=wb7">
 </head>
 <body>
 
@@ -57,7 +57,8 @@
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>
@@ -215,28 +216,24 @@
   <section class="books" aria-labelledby="books-h">
     <h2 id="books-h">Books Worth Reading</h2>
     <p class="books-intro">If this passage has stayed with you, these will take you further.</p>
-    <ul class="book-grid"><li><a class="book-cover" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/087552608X.01._SL160_.jpg" alt="Cover of Seeing with New Eyes" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Seeing with New Eyes</a><span class="book-by">David Powlison</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/1934885533.01._SL160_.jpg" alt="Cover of How People Change" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">How People Change</a><span class="book-by">Timothy S. Lane and Paul David Tripp</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/0802808506.01._SL160_.jpg" alt="Cover of Created in God&#x27;s Image" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Created in God&#x27;s Image</a><span class="book-by">Anthony A. Hoekema</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/B09KNCWZH7?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/B09KNCWZH7.01._SL160_.jpg" alt="Cover of The Overlooked Spiritual Discipline: Fasting" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/B09KNCWZH7?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">The Overlooked Spiritual Discipline: Fasting</a><span class="book-by">Matthew Schaefer</span></li></ul>
+    <ul class="book-grid"><li><a class="book-cover" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/087552608X.01._SL160_.jpg" alt="Cover of Seeing with New Eyes" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Seeing with New Eyes</a><span class="book-by">David Powlison</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/1934885533.01._SL160_.jpg" alt="Cover of How People Change" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">How People Change</a><span class="book-by">Timothy S. Lane and Paul David Tripp</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/0802808506.01._SL160_.jpg" alt="Cover of Created in God&#x27;s Image" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Created in God&#x27;s Image</a><span class="book-by">Anthony A. Hoekema</span></li></ul>
     <p class="affiliate">As an Amazon Associate I earn from qualifying purchases.</p>
   </section>
 
 <!-- wh-related -->
 <section class="related-block" aria-label="Related resources and articles">
-  <div class="next-resource">
-    <p class="kicker">Next step for anxious days</p>
-    <h2>Walk through 30 days in Scripture</h2>
-    <p>If you want a steady daily guide for anxiety, discouragement, and waiting, see the 30-Day Biblical Anxiety Workbook (Steadfast in the Valley and Rooted in Peace). You can also start free with the one-page Philippians 4 worksheet.</p>
-    <div class="next-resource-links">
-      <a class="btn" href="/anxiety-workbook/">See the 30-day workbook</a>
-      <a class="btn-link" href="/anxiety-printable">Free Philippians 4 printable</a><a class="btn-link" href="/counseling">Biblical counseling</a>
-    </div>
-  </div>
   <p class="kicker">Keep reading</p>
   <h2 class="related-title">More on anxiety, discouragement, and waiting</h2>
   <div class="rows">
 <a class="row" href="/congratulations-youre-very-good-at-being-miserable.html"><span>Why Christians Stay Anxious, Isolated, and Stuck</span><span class="row-ref">Matthew 11:28-30</span></a>
 <a class="row" href="/philippians-4-6-9.html"><span>What Philippians 4:6-7 Says About Anxiety</span><span class="row-ref">Philippians 4:6-7</span></a>
 <a class="row" href="/philippians-4-6-9-part-2.html"><span>Philippians 4:8 Meaning: Think on These Things</span><span class="row-ref">Philippians 4:8-9</span></a>
-<a class="row" href="/psalm-13-1-6.html"><span>Psalm 13: What to Do When God Feels Far Away</span><span class="row-ref">Psalm 13:1-6</span></a>
+  </div>
+  <div class="next-resource">
+    <p class="next-resource-copy"><strong>Walk through 30 days in Scripture.</strong> If you want a steady daily guide for anxiety, discouragement, and waiting, see the 30-Day Biblical Anxiety Workbook (Steadfast in the Valley and Rooted in Peace). You can also start free with the one-page Philippians 4 worksheet.</p>
+    <div class="next-resource-links">
+      <a class="btn" href="/anxiety-workbook/">See the 30-day workbook</a> <a class="btn-link" href="/anxiety-printable">Free Philippians 4 printable</a>
+    </div>
   </div>
   <p class="more"><a href="/topics/anxiety-and-waiting">All articles on anxiety, discouragement, and waiting</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
 </section>
@@ -252,27 +249,6 @@
       </div>
     </div>
   </section>
-<!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb6">
-<section class="wh-signup" id="free-printable"><div class="wh-in">
-<div class="wh-copy">
-<p class="wh-kicker">Free printable</p>
-<h2>Anxiety and Philippians 4</h2>
-<p>One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
-</div>
-<div class="wh-act">
-<form novalidate>
-<div class="wh-fields"><label for="wh-email" class="sr-only">Email address</label><input id="wh-email" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-fine"><button type="submit">Email me the free library link</button></div>
-<label class="wh-consent" for="wh-email-consent"><input id="wh-email-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
-</form>
-<p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine" id="wh-email-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p>
-</div>
-</div></section>
-<script src="/assets/signup.js?v=lib2" defer></script>
-<!-- /wh-signup -->
-
-
 </main>
 
 <footer class="site">

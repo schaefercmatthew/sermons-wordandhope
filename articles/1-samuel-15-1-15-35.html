@@ -48,9 +48,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/base.css?v=wb6">
-<link rel="stylesheet" href="/assets/hub.css?v=wb6">
-<link rel="stylesheet" href="/assets/article.css?v=wb6">
+<link rel="stylesheet" href="/assets/base.css?v=wb7">
+<link rel="stylesheet" href="/assets/hub.css?v=wb7">
+<link rel="stylesheet" href="/assets/article.css?v=wb7">
 </head>
 <body>
 
@@ -58,7 +58,8 @@
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>
@@ -174,28 +175,24 @@
   <section class="books" aria-labelledby="books-h">
     <h2 id="books-h">Books Worth Reading</h2>
     <p class="books-intro">If this passage has stayed with you, these will take you further.</p>
-    <ul class="book-grid"><li><a class="book-cover" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/087552608X.01._SL160_.jpg" alt="Cover of Seeing with New Eyes" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Seeing with New Eyes</a><span class="book-by">David Powlison</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/1934885533.01._SL160_.jpg" alt="Cover of How People Change" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">How People Change</a><span class="book-by">Timothy S. Lane and Paul David Tripp</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/0802808506.01._SL160_.jpg" alt="Cover of Created in God&#x27;s Image" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Created in God&#x27;s Image</a><span class="book-by">Anthony A. Hoekema</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/B09KNCWZH7?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/B09KNCWZH7.01._SL160_.jpg" alt="Cover of The Overlooked Spiritual Discipline: Fasting" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/B09KNCWZH7?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">The Overlooked Spiritual Discipline: Fasting</a><span class="book-by">Matthew Schaefer</span></li></ul>
+    <ul class="book-grid"><li><a class="book-cover" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/087552608X.01._SL160_.jpg" alt="Cover of Seeing with New Eyes" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Seeing with New Eyes</a><span class="book-by">David Powlison</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/1934885533.01._SL160_.jpg" alt="Cover of How People Change" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">How People Change</a><span class="book-by">Timothy S. Lane and Paul David Tripp</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/0802808506.01._SL160_.jpg" alt="Cover of Created in God&#x27;s Image" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Created in God&#x27;s Image</a><span class="book-by">Anthony A. Hoekema</span></li></ul>
     <p class="affiliate">As an Amazon Associate I earn from qualifying purchases.</p>
   </section>
 
 <!-- wh-related -->
 <section class="related-block" aria-label="Related resources and articles">
-  <div class="next-resource">
-    <p class="kicker">Free confession guide</p>
-    <h2>Coming Back to God: praying through Psalm 51</h2>
-    <p>If you need a quiet page to confess sin honestly and return to Christ, start with the free Psalm 51 printable. If you want someone to walk with you personally, online biblical counseling is free on a donation basis.</p>
-    <div class="next-resource-links">
-      <a class="btn" href="/psalm-51-printable">Get the free Psalm 51 sheet</a>
-      <a class="btn-link" href="/counseling">About biblical counseling</a><a class="btn-link" href="/printables">All free printables</a>
-    </div>
-  </div>
   <p class="kicker">Keep reading</p>
   <h2 class="related-title">More on sin, repentance, and obedience</h2>
   <div class="rows">
 <a class="row" href="/why-hearing-jesus-is-not-enough-mark-4.html"><span>Why Hearing Jesus Is Not Enough: Mark 4:3-20</span><span class="row-ref">Mark 4:3–20</span></a>
 <a class="row" href="/what-does-the-bible-say-about-the-parable-of-the-sower.html"><span>Parable of the Sower Explained: Mark 4:3-20</span><span class="row-ref">Mark 4:3-20</span></a>
 <a class="row" href="/joel-3-treating-people-like-objects.html"><span>Joel 3:3 Explained: What God Says About Treating People Like Objects</span><span class="row-ref">Joel 3:1-10</span></a>
-<a class="row" href="/psalm-51.html"><span>Psalm 51 Explained: How to Confess Sin to God</span><span class="row-ref">Psalm 51</span></a>
+  </div>
+  <div class="next-resource">
+    <p class="next-resource-copy"><strong>Coming Back to God: praying through Psalm 51.</strong> If you need a quiet page to confess sin honestly and return to Christ, start with the free Psalm 51 printable. If you want someone to walk with you personally, online biblical counseling is free on a donation basis.</p>
+    <div class="next-resource-links">
+      <a class="btn" href="/psalm-51-printable">Get the free Psalm 51 sheet</a> <a class="btn-link" href="/counseling">About biblical counseling</a>
+    </div>
   </div>
   <p class="more"><a href="/topics/sin-and-repentance">All articles on sin, repentance, and obedience</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
 </section>

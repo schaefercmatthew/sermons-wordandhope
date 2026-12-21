@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb6">
-<link rel="stylesheet" href="/assets/hub.css?v=wb6">
+<link rel="stylesheet" href="/assets/base.css?v=wb7">
+<link rel="stylesheet" href="/assets/hub.css?v=wb7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Prayer and Worship", "url": "https://www.wordandhope.com/topics/prayer-and-worship", "isPartOf": {"@type": "WebSite", "name": "Word and Hope"}}</script>
 </head>
 <body>
@@ -26,7 +26,8 @@
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>
@@ -48,7 +49,6 @@
     <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1640188886273-86aff07ee9f5?auto=format&fit=crop&w=1200&q=80" alt="Topic header photograph for Prayer and Worship" width="1200" height="900"></figure>
   </div>
 </section>
-
 <section class="block" style="padding-top:0">
   <div class="wrap">
     <p class="kicker">Articles</p>
@@ -143,24 +143,24 @@
   <span class="acard-excerpt">Psalm 1 describes a blessed man who never sins and a wicked man who perishes, with no third option offered. If that doesn&#x27;t sound like you yet, that&#x27;s not the end of the story.</span>
 </a>
 </div>
-    <p class="more">Related resources: <a href="/praying-the-psalms-printable">Free 7-day Praying the Psalms guide</a> &nbsp;&middot;&nbsp; <a href="/fasting-printable">Free guide to your first fast</a> &nbsp;&middot;&nbsp; <a href="/fasting-book/">The fasting book</a></p>
+    
   </div>
 </section>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb6">
+<link rel="stylesheet" href="/assets/signup.css?v=wb7">
 <section class="wh-signup" id="free-printable"><div class="wh-in">
 <div class="wh-copy">
-<p class="wh-kicker">Free printable</p>
+<p class="wh-kicker">For your prayers</p>
 <h2>Praying the Psalms for a Week</h2>
 <p>Seven psalms, one for each day, and two simple ways to pray them back to God. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
 </div>
 <div class="wh-act">
 <form novalidate>
-<div class="wh-fields"><label for="wh-email-praying-the-psalms-for-a-week" class="sr-only">Email address</label><input id="wh-email-praying-the-psalms-for-a-week" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-praying-the-psalms-for-a-week-fine"><button type="submit">Email me the free library link</button></div>
-<label class="wh-consent" for="wh-email-praying-the-psalms-for-a-week-consent"><input id="wh-email-praying-the-psalms-for-a-week-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+<div class="wh-fields"><label for="wh-email-prayer-and-worship" class="sr-only">Email address</label><input id="wh-email-prayer-and-worship" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-prayer-and-worship-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-prayer-and-worship-consent"><input id="wh-email-prayer-and-worship-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
 </form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine" id="wh-email-praying-the-psalms-for-a-week-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">More free printables: <a href="/printables">see them all</a></p>
+<p class="wh-fine" id="wh-email-prayer-and-worship-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">Also see <a href="/fasting-printable">A Simple First Fast</a>, <a href="/fasting-book/">the fasting book</a>, or <a href="/printables">all printables</a>.</p>
 </div>
 </div></section>
 <script src="/assets/signup.js?v=lib2" defer></script>

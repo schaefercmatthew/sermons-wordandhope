@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb6">
-<link rel="stylesheet" href="/assets/hub.css?v=wb6">
+<link rel="stylesheet" href="/assets/base.css?v=wb7">
+<link rel="stylesheet" href="/assets/hub.css?v=wb7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "For Pastors", "url": "https://www.wordandhope.com/topics/pastors", "isPartOf": {"@type": "WebSite", "name": "Word and Hope"}}</script>
 </head>
 <body>
@@ -26,7 +26,8 @@
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>
@@ -48,9 +49,6 @@
     <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1200&q=80" alt="Topic header photograph for For Pastors" width="1200" height="900"></figure>
   </div>
 </section>
-<div class="wrap"><div class="callout"><h2>Pastor&rsquo;s Planner 2027</h2>
-<p>A digital ministry planner for pastors. You can try a free five-page sample before you buy.</p>
-<p><a class="btn" href="/pastors-planner-2027/">See the planner</a> <a class="btn-link" href="/pastors-planner-2027/#free-sample">Get the free sample</a></p></div></div>
 <section class="block" style="padding-top:0">
   <div class="wrap">
     <p class="kicker">Articles</p>
@@ -67,7 +65,9 @@
   <span class="acard-excerpt">Paul had just handed the Philippians an impossible standard: have the mind of Christ. Now he shows them a real, ordinary, imperfect man who is actually living it, and asks whether our lives...</span>
 </a>
 </div>
-    <p class="more">Related resources: <a href="/pastors-planner-2027/">Pastor&#x27;s Planner 2027</a> &nbsp;&middot;&nbsp; <a href="/classics/">Classics of the Faith</a> &nbsp;&middot;&nbsp; <a href="/counseling">About biblical counseling</a></p>
+    <div class="callout" style="margin-top:44px"><h2>Pastor&rsquo;s Planner 2027</h2>
+<p>A digital ministry planner for pastors. You can try a free five-page sample before you buy.</p>
+<p class="hero-actions" style="margin:14px 0 0"><a class="btn" href="/pastors-planner-2027/">See the planner</a> <a class="btn-link" href="/pastors-planner-2027/#free-sample">Get the free sample</a></p></div>
   </div>
 </section>
 

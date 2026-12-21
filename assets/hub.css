@@ -156,3 +156,18 @@ form input:focus,form textarea:focus{border-color:var(--forest);outline:2px soli
 .printable-media{flex:0 1 300px;min-width:0}
 .printable-media img{width:100%;height:auto;border:1px solid var(--rule);background:#fff}
 .printable-text{flex:1 1 380px;min-width:0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:8px}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr;gap:22px}}
+.pcard{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule)}
+.pcard-media{display:block;overflow:hidden;aspect-ratio:4/3;background:var(--stone-2);border-bottom:1px solid var(--rule)}
+.pcard-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.pcard-media:hover img{transform:scale(1.02)}
+.pcard-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.pcard-body .kicker{margin:0 0 8px}
+.pcard-body h2{font-size:1.4rem;line-height:1.2;margin:0 0 10px}
+.pcard-body p.pcard-desc{font-size:16.5px;line-height:1.55;color:var(--ink-soft);margin:0 0 18px}
+.pcard-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-family:var(--sans);font-size:14px}
+.pcard-topic{color:var(--muted);text-decoration:none}
+.pcard-topic:hover{color:var(--clay);text-decoration:underline}
+.printables-more{padding:28px 0 40px;font-size:16.5px;color:var(--ink-soft);border-top:1px solid var(--rule)}
+.printables-more p{margin:0}
