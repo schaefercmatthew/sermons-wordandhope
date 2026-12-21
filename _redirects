@@ -6,10 +6,6 @@
 # Example (kept here as a template, not an active redirect):
 # /old-slug-example.html   /new-slug-example.html   301
 
-# Private chat tool: keep these above the catch-all article rules below so
-# neither /chat nor /tools/chat.html get rewritten to an article.
-/chat   /tools/chat.html   200
-
 # Vocabula Fidei (Greek vocabulary game), moved from Squarespace.
 /vocabula-fidei   /tools/vocabula-fidei.html   200
 

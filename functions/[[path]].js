@@ -35,7 +35,7 @@ import { ROOT_FILES } from "./_root-files.js";
 
 const SLUGS = new Set(ARTICLE_SLUGS.articles.map((a) => a.slug));
 
-const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/api/", "/assets/", "/pastors-planner-2027/", "/anxiety-workbook/", "/fasting-book/", "/topics/", "/classics/"];
+const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/assets/", "/pastors-planner-2027/", "/anxiety-workbook/", "/fasting-book/", "/topics/", "/classics/"];
 const PASSTHROUGH_EXACT = new Set([
   "/",
   "/articles-data.json",
@@ -112,14 +112,6 @@ export async function onRequest(context) {
   // Private travel map. Unlinked and noindex on purpose: keep it out of the sitemap.
   if (path === "/countries" || path === "/countries.html" || path === "/countries/") {
     return fetchAsset(env, request, "/tools/countries.html");
-  }
-
-  if (path === "/chat") {
-    return fetchAsset(env, request, "/tools/chat.html");
-  }
-
-  if (path.startsWith("/api/")) {
-    return env.ASSETS.fetch(request);
   }
 
   if (
