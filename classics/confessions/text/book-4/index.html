@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="Confessions, Book 4, in Plain Modern English | Word and Hope">
 <meta name="twitter:description" content="Augustine&#x27;s Confessions, Book 4, in a plain modern English translation with Scripture references. 16 chapters, free to read online.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/a-restless-heart/img/p05-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -66,13 +67,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -123,19 +131,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -178,12 +194,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; <a href="/classics/confessions/text/">Plain-English text</a> &rsaquo; Book 4</p>
 <section class="hero" style="padding:28px 0 12px"><p class="kicker">Augustine, Confessions &middot; Book 4 of 13</p>
@@ -257,9 +286,36 @@ nav.epnav span.gap{flex:1 1 0}
 </div></section>
 <script src="/assets/signup.js?v=lib2" defer></script>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

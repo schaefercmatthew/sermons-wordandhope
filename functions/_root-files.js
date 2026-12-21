@@ -660,6 +660,24 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.wordandhope.com/classics/confessions/the-silent-reader/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/classics/confessions/the-beggar-and-the-arena/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/classics/confessions/tomorrow/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.wordandhope.com/privacy</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>

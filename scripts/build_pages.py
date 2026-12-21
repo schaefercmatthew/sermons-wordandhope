@@ -14,8 +14,12 @@ SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
 # Workbook direction (Dec 2026): Newsreader + IBM Plex Sans. Bump CSS_V when the stylesheets change.
-CSS_V = "wb5"
+CSS_V = "wb6"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
+
+def topic_phrase(name):
+    """Lowercase a topic name for inline prose while preserving proper nouns."""
+    return name.lower().replace("christ", "Christ")
 
 def load(p):
     return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
@@ -67,6 +71,7 @@ HEADER = '''<a class="skip-link" href="#main">Skip to main content</a>
     <nav class="primary" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
+      <a href="/classics/">Classics</a>
       <a href="/printables">Printables</a>
       <a href="/topics/pastors">For Pastors</a>
       <a href="/counseling">Counseling</a>
@@ -78,7 +83,6 @@ HEADER = '''<a class="skip-link" href="#main">Skip to main content</a>
 '''
 
 def footer():
-    t = "".join(f'<li><a href="/topics/{x["slug"]}">{esc(x["name"])}</a></li>' for x in ALL_TOPICS)
     return f'''</main>
 <footer class="site">
   <div class="wrap">
@@ -89,21 +93,20 @@ def footer():
         <p class="foot-contact"><a href="mailto:{C["site"]["email"]}">{C["site"]["email"]}</a></p>
       </div>
       <div>
-        <h3 class="foot-h">Topics</h3>
-        <ul class="foot-list">{t}<li><a href="/topics/pastors">For Pastors</a></li></ul>
-      </div>
-      <div>
-        <h3 class="foot-h">More</h3>
+        <h3 class="foot-h">Read</h3>
         <ul class="foot-list">
           <li><a href="/library">All articles</a></li>
           <li><a href="/classics/">Classics of the Faith</a></li>
           <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
           <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
           <li><a href="/fasting-book/">The fasting book</a></li>
-          <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -918,9 +921,9 @@ def build_landing(lp):
 </section>
 <section class="block" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker">Read more on {esc(t["name"].lower())}</p>
+    <p class="kicker">Read more on {esc(topic_phrase(t["name"]))}</p>
     <div class="agrid">{"".join(card(a) for a in arts)}</div>
-    <p class="more"><a href="/topics/{t["slug"]}">All articles on {esc(t["name"].lower())}</a> &nbsp;&middot;&nbsp; <a href="/printables">All free printables</a>{extra}</p>
+    <p class="more"><a href="/topics/{t["slug"]}">All articles on {esc(topic_phrase(t["name"]))}</a> &nbsp;&middot;&nbsp; <a href="/printables">All free printables</a>{extra}</p>
   </div>
 </section>
 '''
@@ -941,7 +944,7 @@ def printable_card(topic_slug):
     <div class="printable-text">
       <p class="kicker">{p["kicker"]}</p>
       <h2 class="block-h">{esc(p["title"])}</h2>
-      <p class="deck">{esc(p["desc"])} It goes with the articles on <a href="/topics/{topic_slug}">{esc(t["name"].lower())}</a>.</p>
+      <p class="deck">{esc(p["desc"])} It goes with the articles on <a href="/topics/{topic_slug}">{esc(topic_phrase(t["name"]))}</a>.</p>
       {landing_link(topic_slug)}
     </div>
   </div>

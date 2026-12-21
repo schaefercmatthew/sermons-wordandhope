@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="The Silent Reader: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 1 of 3. Augustine&#x27;s Confessions, Book 6, chapters 1 to 5, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/the-silent-reader/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Book 6, Episode 1</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 1 of 3 &middot; Book 6, chapters 1 to 5</p>
@@ -244,9 +273,36 @@ nav.epnav span.gap{flex:1 1 0}
 <script src="/assets/signup.js?v=lib2" defer></script>
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Book 6, Episode 1, The Silent Reader. A recap of the story so far.<br>Book 6, Episode 1: The Silent Reader<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. At thirty he has left the Manichees, a sect that promised him everything. Now he teaches in Milan, sure of almost nothing.<br>Retold in plain modern English from Book 6, part 1 of 3.<br>Scroll down to begin.</p><p><span class="n">Panel 2.</span> The bishop at his desk by lamplight, looking up from the page with a searching, sorrowful face.<br>Narrator: Hippo, North Africa, about the year 397.<br>Augustine: My hope from my youth, where were you for me, and where had you gone?</p><p><span class="n">Panel 3.</span> A North African harbor. Monica, a widow in a dark veil, stands on the quay with a small bundle beside a merchant ship, determined.<br>Narrator: Monica had prayed for her son for years. When he sailed off without her, she went after him.<br>Augustine: …my mother had joined me, strong in devotion, following me over land and sea…</p><p><span class="n">Panel 4.</span> A merchant ship tossed by a storm at night. Monica stands calm on the deck, one hand on the mast, comforting frightened sailors.<br>Augustine: Even during the perils of the voyage she comforted the sailors themselves…</p><p><span class="n">Panel 5.</span> The gate of Milan. Monica, dusty from travel, embraces young Augustine, who looks tired.<br>Narrator: Milan, Italy, about the year 385.<br>Augustine: She found me in serious danger, too, from despairing of ever tracking down the truth.</p><p><span class="n">Panel 6.</span> A plain room in Milan. Young Augustine sits across a table from his mother, speaking honestly with open hands. Monica listens, calm.<br>Augustine: …she did not leap with joy as if hearing something unexpected.<br>Speech: I’m not a Manichee anymore, Mother. But I’m not a Christian either.</p><p><span class="n">Panel 7.</span> Monica with a quiet, confident smile, one hand on her heart, sunlight on her face.<br>Narrator: ‘Catholic’ here means the one universal Church.<br>Augustine: …she believed in Christ that before she left this life, she would see me a faithful catholic.</p><p><span class="n">Panel 8.</span> A tall brick church in Milan. Monica stands at the front of the crowd, listening with shining eyes as Bishop Ambrose preaches.<br>Narrator: She went to hear Ambrose, the bishop of Milan, every chance she had.<br>Augustine: She loved that man like an angel of God…</p><p><span class="n">Panel 9.</span> Monica carries a basket of bread, porridge and a little jug of wine along a path toward a martyr&#x27;s shrine.<br>Narrator: Back in Africa, people brought food and wine to the graves of the martyrs, Christians killed for their faith.</p><p><span class="n">Panel 10.</span> A doorkeeper at the gate of a shrine politely raises his hand to stop Monica, who holds her basket.<br>Narrator: In Milan, the bishop had put a stop to it.<br>Augustine: As soon as she learned the bishop had forbidden it, she accepted the ruling so devoutly and obediently that I was amazed…</p><p><span class="n">Panel 11.</span> Monica hands bread from her basket to poor people sitting by a wall.<br>Augustine: …giving what she could to the poor…</p><p><span class="n">Panel 12.</span> Monica stands at a plain stone tomb with her empty hands open over it, at peace.<br>Augustine: In place of a basket full of fruits of the earth, she learned to bring to the martyrs’ memorials a heart full of purer prayers…</p><p><span class="n">Panel 13.</span> On the church steps, Ambrose speaks warmly to young Augustine, gesturing toward Monica, who prays in the background.<br>Augustine: He had no idea what kind of son she had: one who doubted all those things…<br>Speech: You are blessed to have such a mother.</p><p><span class="n">Panel 14.</span> A crowd of townspeople with troubles presses around Ambrose. At the back, young Augustine waits, unable to get near.<br>Narrator: Augustine had a hundred questions for Ambrose. He could never get near him.<br>Augustine: …crowds of busy people kept me away from his ear and mouth while he served their needs.</p><p><span class="n">Panel 15.</span> Ambrose alone at a table reading a large open book in silence, his lips closed.<br>Narrator: In those days, reading was often done aloud. Ambrose read in silence.<br>Augustine: When he read, his eyes glided across the pages and his heart searched out the meaning, while his voice and tongue stayed still.</p><p><span class="n">Panel 16.</span> Young augustine and two friends sit quietly on a bench watching Ambrose, who reads at his desk and does not look up.<br>Augustine: We would sit there in long silence (who would dare interrupt someone so focused?)…</p><p><span class="n">Panel 17.</span> Young augustine slips out of the room, looking back over his shoulder at Ambrose, who is absorbed in his book.<br>Augustine: …and eventually slip back out.</p><p><span class="n">Panel 18.</span> Ambrose preaches with a raised hand and an open book, golden light falling from high windows.<br>Narrator: But every Sunday he could listen.<br>Augustine: In his sermons to the people I gladly heard Ambrose repeat, like a rule he recommended carefully: The letter kills, but the spirit gives life.</p><p><span class="n">Panel 19.</span> Allegorical: young Augustine draws aside a heavy curtain, and warm golden light pours out onto him. He shields his eyes.<br>Augustine: …he pulled back the mystical veil and opened spiritually the very passages that seemed to teach nonsense taken literally…</p><p><span class="n">Panel 20.</span> Young augustine in a church crowd, blushing, one hand over his mouth, embarrassed and glad at once.<br>Narrator: He had always said that Christians think God has a body. They don’t.<br>Augustine: …I blushed with joy to realize that for all those years I had been barking not at the catholic faith, but at the inventions of bodily thinking.</p><p><span class="n">Panel 21.</span> Young augustine stands before a stone wall and sees that the monster looming there is only his own shadow.<br>Augustine: …instead of asking in order to learn, I had attacked in order to accuse.</p><p><span class="n">Panel 22.</span> Allegorical: young Augustine clings to the edge of a high cliff at night, while a hand of light reaches down toward him.<br>Augustine: I held my heart back from giving assent, terrified of falling off a cliff; hanging in suspense only killed me more.</p><p><span class="n">Panel 23.</span> Young augustine sits on a bench, turning his face away from a kind old doctor who offers him a cup of medicine.<br>Augustine: …someone who has suffered under a bad doctor is afraid to trust even a good one.</p><p><span class="n">Panel 24.</span> Young augustine sits under a tree thinking, while dreamlike pictures float above him: a far-off city, an old battle, and a mother holding a baby.<br>Narrator: Then he noticed how much he already took on trust: far cities, old wars, even who his parents were.<br>Augustine: Unless we believed those things, we could get nothing done in this life.</p><p><span class="n">Panel 25.</span> A large open book on a stand in a sunny square, with poor people, children and scholars all gathered close around it.<br>Narrator: He began to trust the Bible. Anyone could read it, and no one could reach the bottom of it.<br>Augustine: It greets everyone in the plainest words and humblest style…</p><p><span class="n">Panel 26.</span> The bishop at his desk by lamplight, with a small grateful smile, one hand resting flat on an open book.<br>Augustine: I sighed, and you heard me. I tossed back and forth, and you steered me. I walked the wide road of the world, and you never left me.</p><p><span class="n">Panel 27.</span> Pause card with three questions for reflection.<br>Pause<br>“…instead of asking in order to learn, I had attacked in order to accuse.” What have you argued against without ever really asking about it?<br>“…someone who has suffered under a bad doctor is afraid to trust even a good one.” Has a bad teacher or church made it hard for you to trust God?<br>“She found me in serious danger.” Who is praying for you? Who are you praying for?<br>That is the end of Episode 1. Next: a happy beggar, and a friend who could not look away.</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

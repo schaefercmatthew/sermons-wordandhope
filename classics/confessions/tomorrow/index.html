@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="Tomorrow: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 3 of 3. Augustine&#x27;s Confessions, Book 6, chapters 11 to 16, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/tomorrow/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Book 6, Episode 3</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 3 of 3 &middot; Book 6, chapters 11 to 16</p>
@@ -245,9 +274,36 @@ nav.epnav span.gap{flex:1 1 0}
 <script src="/assets/signup.js?v=lib2" defer></script>
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Book 6, Episode 3, Tomorrow. A recap of the story so far.<br>Book 6, Episode 3: Tomorrow<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. In Milan, he and his friends Alypius and Nebridius are hungry for the truth. He keeps saying he will look for it properly. Soon.<br>Retold in plain modern English from Book 6, part 3 of 3.<br>Scroll down to begin.</p><p><span class="n">Panel 2.</span> Young augustine looks at himself in a polished bronze mirror by lamplight, troubled.<br>Augustine: Here I was, already thirty years old, still stuck in the exact same mud…</p><p><span class="n">Panel 3.</span> Allegorical: young Augustine walks along a dusty road that winds on and on through the hills toward a bright sunrise.<br>Narrator: He had been looking for wisdom since he was eighteen.<br>Augustine: …I kept saying: “Tomorrow I will find it. It will become completely clear, and I will grab hold of it.”</p><p><span class="n">Panel 4.</span> Young augustine hurries from a room full of pupils, past a rich patron&#x27;s door and a stack of unread books, shown as overlapping moments.<br>Augustine: “Ambrose has no time; I have no time to read.”</p><p><span class="n">Panel 5.</span> Young augustine sits on the edge of his bed at night, one hand on his chest, stopped by the thought of death.<br>Narrator: Some nights he thought about death.<br>Augustine: “If it creeps up suddenly, how will we leave here? Where will we learn what we neglected here?”</p><p><span class="n">Panel 6.</span> The bishop at his desk by lamplight, shaking his head slowly with regret.<br>Augustine: I put off living in you from day to day, while never putting off dying in myself every single day.</p><p><span class="n">Panel 7.</span> Alypius argues kindly with young Augustine across a lamplit table, one hand raised against marriage.<br>Augustine: Alypius tried to talk me out of getting married…<br>Speech: If you marry, we’ll never have the free time to look for wisdom together.</p><p><span class="n">Panel 8.</span> Allegorical: a path strewn with flowers. Young Augustine speaks persuasively while Alypius leans over to look, and fine snares lie hidden among the flowers.<br>Narrator: Augustine argued back so well that Alypius began to want marriage too.<br>Augustine: …the serpent spoke to Alypius through me, weaving sweet snares across his path with my tongue…</p><p><span class="n">Panel 9.</span> Allegorical: young Augustine walks down a street dragging a fine chain from his ankle, holding it carefully as if afraid someone might take it.<br>Augustine: I dragged my chain along with its deadly sweetness, terrified of being set free.</p><p><span class="n">Panel 10.</span> A courtyard. Monica sits apart, sad and thoughtful, while a well-dressed Milanese couple discusses a marriage contract at a small table.<br>Narrator: Monica was arranging a marriage. She hoped he would then be baptized. The girl was too young by two years, so they would wait.<br>Augustine: I proposed, and a bride was promised…</p><p><span class="n">Panel 11.</span> Monica asleep in her small room, faint confused shapes of mist curling above her.<br>Narrator: He asked his mother to pray for a vision about the wedding.<br>Augustine: You never would. She saw only a few empty, fanciful images whipped up by a human mind obsessing over the matter.</p><p><span class="n">Panel 12.</span> Monica talks honestly with young Augustine, her hand moving as if trying to describe a taste.<br>Augustine: She said she could tell by a certain taste she could not put into words the difference between you revealing something and her own soul dreaming.</p><p><span class="n">Panel 13.</span> About ten friends crowd around a lamplit table in Milan, excited, planning a shared life, with young Augustine and Alypius among them.<br>Narrator: The friends made a plan. About ten of them would leave the crowds and live together.<br>Augustine: We had almost settled on retiring together from the crowds to live in quiet leisure.</p><p><span class="n">Panel 14.</span> The friends pour their separate purses of coins into one shared wooden chest, laughing with hope.<br>Augustine: …out of genuine friendship nothing would belong to this man or that; everything from all would become one…</p><p><span class="n">Panel 15.</span> The same table, the excitement gone. The friends sit silent and awkward. Young Augustine puts his face in his hands.<br>Augustine: Then we started wondering whether the women (the wives some already had and the ones the rest of us planned to have) would put up with it.</p><p><span class="n">Panel 16.</span> Allegorical: a clay model of a large house lies broken on the floor, with the friends&#x27; sandaled feet around it.<br>Augustine: That entire plan, which we had shaped so neatly, fell apart right in our hands, smashed and tossed aside.</p><p><span class="n">Panel 17.</span> Augustine&#x27;s partner stands very still in a doorway at night as young Augustine speaks with his eyes lowered.<br>Narrator: For about fifteen years he had lived with one woman. They had a son. Now she stood in the way of the marriage.<br>Augustine: The woman who had shared my bed was torn from my side as an obstacle to marriage.</p><p><span class="n">Panel 18.</span> Early morning at a Milan city gate. Augustine&#x27;s partner, in a travel cloak, walks away down the road without looking back.<br>Narrator: He never tells us her name.</p><p><span class="n">Panel 19.</span> Adeodatus, about twelve, stands beside young Augustine at a window at dawn, looking out at the empty road, his father&#x27;s hand on his shoulder.<br>Narrator: Their son, Adeodatus, was about twelve.<br>Augustine: …leaving our natural son behind with me.</p><p><span class="n">Panel 20.</span> Young augustine sits on the floor of a dark room, one hand pressed to his chest, where a thread of red light trails away.<br>Augustine: My heart, where it clung to her, was cut, wounded, and trailed blood.</p><p><span class="n">Panel 21.</span> Augustine&#x27;s partner at the rail of a ship bound for Africa, her face lifted to heaven in a silent vow, tears on her cheeks.<br>Augustine: She went back to Africa, vowing to you that she would never know another man…</p><p><span class="n">Panel 22.</span> Young augustine lies on his back in a dark room, hollow-eyed, a cold blue light over his heart.<br>Augustine: The wound left by cutting off the first woman never healed.</p><p><span class="n">Panel 23.</span> Young augustine sits stiffly at a table beside a different woman in a gray veil, both silent, his hand on his chest.<br>Narrator: He could not wait two years for the wedding. He took up with someone else.<br>Augustine: …I was not a lover of marriage but a slave to lust…</p><p><span class="n">Panel 24.</span> Young augustine, Alypius and Nebridius walk in a colonnade at dusk past a marble bust of a bearded philosopher.<br>Narrator: He and his friends argued about what makes a person happy.<br>Augustine: I told them Epicurus would have won the prize in my mind, if I had not believed that the soul lives on after death…</p><p><span class="n">Panel 25.</span> Young augustine tosses on a hard bed at night, turning from back to side to front, with no rest in any.<br>Augustine: Turned and flipped over on back, sides, and belly, everything is hard; you alone are rest.</p><p><span class="n">Panel 26.</span> Young augustine sits on the floor in the dark with his head down, not seeing a great hand of golden light reaching toward him.<br>Augustine: I was growing more wretched, and you were drawing nearer.</p><p><span class="n">Panel 27.</span> The bishop at his desk at dawn, one hand on his chest, looking up, relieved and thankful.<br>Augustine: “Run! I will carry you, I will lead you all the way through, and there too I will carry you.”</p><p><span class="n">Panel 28.</span> Pause card with three questions for reflection.<br>Pause<br>“Tomorrow I will find it.” What do you keep promising to do about God, later?<br>“I dragged my chain along with its deadly sweetness, terrified of being set free.” What would you be afraid to lose if God set you free?<br>“I was growing more wretched, and you were drawing nearer.” Have you ever found that God was close when you felt farthest away?<br>That is the end of Book 6. Next: Book 7, and the question of where evil comes from.</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="The Night Ship: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 2 of 3. Augustine&#x27;s Confessions, Book 5, chapters 8 to 9, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/the-night-ship/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Book 5, Episode 2</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 2 of 3 &middot; Book 5, chapters 8 to 9</p>
@@ -244,9 +273,36 @@ nav.epnav span.gap{flex:1 1 0}
 <script src="/assets/signup.js?v=lib2" defer></script>
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Book 5, Episode 2, The Night Ship. A recap of the story so far.<br>Book 5, Episode 2: The Night Ship<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. The famous Faustus could not answer his questions, and his hope in the Manichees broke. Now he wants to leave Carthage.<br>Retold in plain modern English from Book 5, part 2 of 3.<br>Scroll down to begin.</p><p><span class="n">Panel 2.</span> The bishop at his desk by lamplight, writing, grave and resolved.<br>Narrator: Hippo, about the year 397.<br>Augustine: I will not skip confessing how that happened, because your deep hiding places and ever-present mercy deserve to be pondered and praised in this too.</p><p><span class="n">Panel 3.</span> A Carthage classroom. A gang of rowdy young men bursts through the door shouting and knocks over a bench while seated students flinch. Young Augustine stands at a lectern behind them.<br>Narrator: Carthage, about the year 383.<br>Augustine: They barged in with wild faces and wrecked the order every teacher tried to keep for his students’ progress.</p><p><span class="n">Panel 4.</span> Young Augustine stands at his lectern with clenched fists and a set jaw, scrolls scattered on the floor around him.<br>Narrator: As a student he had refused to join the gangs that did this. Now he was the teacher.<br>Augustine: The habits I refused to adopt as a student, I was forced to endure from others as a teacher.</p><p><span class="n">Panel 5.</span> Young Augustine at a lamplit table with three friends and a scatter of coins. One friend points out of the window toward the north.<br>Augustine: The biggest reason, almost the only one, was hearing that young men studied more quietly in Rome under stricter discipline.<br>Speech: Come to Rome. Better pay, more honor, and the students sit still.</p><p><span class="n">Panel 6.</span> Allegorical: a North African harbor city tangled in thorny brambles. Across a wide blue sea, a distant city glows gold on its hills. One small ship sails between them.<br>Augustine: You applied spurs at Carthage to drive me out, and set out lures at Rome to draw me in…</p><p><span class="n">Panel 7.</span> The bishop at his desk by lamplight, rueful, looking down at the page.<br>Augustine: Hating real misery in Carthage, I reached for false happiness in Rome.</p><p><span class="n">Panel 8.</span> Monica stands by an open doorway in daylight, stricken by the news, one hand pressed to her chest.<br>Narrator: His mother Monica heard he was leaving.<br>Augustine: Why I was leaving Carthage and heading there, you knew, God, though you told neither me nor my mother.</p><p><span class="n">Panel 9.</span> The Carthage harbor at dusk. Monica grips young Augustine&#x27;s arm with both hands, pleading. A merchant ship with a square sail is moored behind them.<br>Augustine: She grieved fiercely at my departure and followed me all the way to the sea.<br>Speech: Then stay, or take me with you!</p><p><span class="n">Panel 10.</span> Close on mother and son at the harbor. Young Augustine looks away as he speaks, his eyes guilty, while Monica looks up at him hopefully.<br>Augustine: I lied to my mother, and such a mother, and slipped away.<br>Speech: I’m only seeing off a friend. I’ll stay until the wind rises and he can sail.</p><p><span class="n">Panel 11.</span> A small whitewashed shrine with arches beside the harbor at dusk, oil lamps glowing inside, a ship moored nearby.<br>Narrator: Cyprian was a bishop of Carthage who died for Christ about 125 years earlier. His shrine stood by the harbor.<br>Augustine: I barely talked her into spending that night at a place right next to our ship, the memorial shrine of blessed Cyprian.</p><p><span class="n">Panel 12.</span> Inside a small stone shrine lit by an oil lamp, Monica kneels beside a plain stone tomb, weeping and praying.<br>Augustine: What was she begging you for, my God, with all those tears, except that you would not let me sail?</p><p><span class="n">Panel 13.</span> Night. Young Augustine stands at the rail of a ship leaving the harbor. Behind him, one lit building shines on the dark shore.<br>Augustine: That night I sailed away secretly while she stayed behind, praying and weeping.</p><p><span class="n">Panel 14.</span> A merchant ship with a full square sail on the open sea under a crescent moon, the shore slipping out of sight behind it.<br>Augustine: The wind filled our sails and pulled the shore out of sight.</p><p><span class="n">Panel 15.</span> The bishop at his desk by lamplight, grave, his eyes wet.<br>Augustine: You forgave me even that in your mercy, keeping me (soaked in detestable filth as I was) safe from the sea’s water for the water of your grace.</p><p><span class="n">Panel 16.</span> Morning. Monica, seen from behind, stands alone on an empty stone quay with her arms spread toward the sea. A ship is a tiny speck on the horizon.<br>Augustine: By morning she was frantic with grief, filling your ears with complaints and groans.</p><p><span class="n">Panel 17.</span> The bishop at his desk by lamplight, looking up from the page, deeply moved.<br>Augustine: Looking far deeper and hearing the hinge of her real desire, you ignored what she asked right then in order to make me what she had always been asking for.</p><p><span class="n">Panel 18.</span> Monica kneels in her small room in morning light, her hands folded on a low wooden table, praying again, tired but steady.<br>Narrator: She called him deceitful and cruel. Then she went back to praying for him.<br>Augustine: She had no idea what joy you were about to create for her out of my absence.</p><p><span class="n">Panel 19.</span> Rome. Young Augustine lies in bed with a fever in a brick-walled room while his stout host stands worried in the doorway.<br>Narrator: Rome. He was staying with a Manichee follower, and almost at once he fell sick.<br>Augustine: There the whip of physical illness met me straight away.</p><p><span class="n">Panel 20.</span> A close view of young Augustine lying in bed at night, feverish, deep shadows on his face.<br>Augustine: I was already heading down toward the dead, carrying all the evils I had committed against you, against myself, and against others…</p><p><span class="n">Panel 21.</span> Allegorical: a pale, see-through, empty cross hovers beside a sickbed at night. Young Augustine lies looking at it blankly.<br>Narrator: The Manichees taught that Jesus only seemed to have a body, so his death on the cross was not real.<br>Augustine: As false as the death of his flesh seemed to me, that true was the death of my soul.</p><p><span class="n">Panel 22.</span> Young Augustine, sick in bed, turns his face away. Above him, a faint dreamlike memory shows a small boy in a sickbed reaching out his hands.<br>Narrator: Once, as a sick boy, he had begged to be baptized. Not now.<br>Augustine: Even in that great danger I did not ask for your baptism.</p><p><span class="n">Panel 23.</span> A plain whitewashed church in morning light. Monica carries an offering of bread among the other worshippers.<br>Narrator: Every morning and every evening, she was in church.<br>Augustine: My mother had no idea, yet far away she kept praying for me.</p><p><span class="n">Panel 24.</span> Two scenes, one above the other, joined by a single beam of golden light. Above, Monica kneels praying in a church in Africa. Below, young Augustine lies sick in Rome.<br>Augustine: Present everywhere, you heard her where she was and showed mercy to me where I was, giving me back my physical health while my sacrilegious heart stayed insane.</p><p><span class="n">Panel 25.</span> The bishop at his desk by lamplight, one hand on his chest, a tender, sorrowful smile on his face.<br>Augustine: I cannot put into words how deeply she loved me, or with how much heavier labor she was giving birth to me in the spirit than she had borne me in the flesh.</p><p><span class="n">Panel 26.</span> The bishop at his desk at dawn, his face lifted in quiet certainty.<br>Augustine: Could you, whose gift made her that kind of woman, despise her tears and push them away from your help? … Never, Lord.</p><p><span class="n">Panel 27.</span> Pause card with three questions for reflection.<br>Pause<br>“Hating real misery in Carthage, I reached for false happiness in Rome.” What are you running toward because you are running away from something?<br>“I lied to my mother, and such a mother, and slipped away.” Who loves you that you have deceived to get your own way?<br>“…you ignored what she asked right then in order to make me what she had always been asking for.” When has God’s “no” turned out to answer a deeper prayer?<br>That is the end of Episode 2. Next: Rome, a trial speech, and a bishop in Milan.</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

@@ -236,11 +236,14 @@ def publish(slug):
     idx = re.sub(r'(<a href=")/[^"]+(\.html" class="btn btn-primary">Read the latest article)', r"\g<1>/" + newest + r"\g<2>", idx, count=1)
     write("index.html", idx)
 
-    # sitemap and JSON-LD
+    # sitemap, JSON-LD, shared header/footer, and internal links
     add_sitemap(slug, today)
     set_home_lastmod()
     sync_root_files()
     ensure_ld(f"articles/{slug}.html", m["date_iso"])
+    import subprocess
+    subprocess.run([sys.executable, "scripts/restyle_articles.py", f"articles/{slug}.html"], check=True)
+    subprocess.run([sys.executable, "scripts/link_articles.py", f"articles/{slug}.html"], check=True)
     print(f"published site entries for {slug}; latest article is {newest}")
 
 
@@ -265,9 +268,14 @@ def check():
     extless = [s for s in re.findall(r"<loc>" + re.escape(SITE) + r"/([^<./]+)</loc>", read("sitemap.xml"))
                if s not in HUB_PAGES]
     nold = [s for s in arts if '"datePublished"' not in read(f"articles/{s}.html")]
+    drifted = [
+        s for s in arts
+        if any(tok not in read(f"articles/{s}.html")
+               for tok in ('class="skip-link"', 'href="/classics/"', 'href="/terms"', '<!-- wh-related -->'))
+    ]
     problems = {"missing from data": arts - data, "missing from homepage": arts - cards,
                 "missing from sitemap": arts - sm, "missing from topic pages": arts - listed_in_topics(),
-                "no datePublished": set(nold)}
+                "no datePublished": set(nold), "outdated template or missing internal links": set(drifted)}
     ok = True
     problems.update(build_problems())
     mirror = read("functions/_root-files.js")

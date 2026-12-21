@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="The Boy Who Prayed Not to Be Beaten: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 2 of 3. Augustine&#x27;s Confessions, Book 1, chapters 9 to 15, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/the-boy-who-prayed-not-to-be-beaten/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Episode 2</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 2 of 3 &middot; Book 1, chapters 9 to 15</p>
@@ -244,9 +273,36 @@ nav.epnav span.gap{flex:1 1 0}
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Episode 2, The Boy Who Prayed Not to Be Beaten. A recap of Episode 1.<br>Episode 2: The Boy Who Prayed Not to Be Beaten<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. He has described his first years: a baby with a stubborn will, learning to talk, and now old enough for school.<br>Retold in plain modern English from Book 1, part 2 of 3.</p><p><span class="n">Panel 2.</span> A frightened boy folds his hands in prayer in a classroom while a teacher with a rod stands over him.<br>Narrator: A small boy prays as hard as he can. He is praying not to be beaten at school.<br>Augustine: I prayed to you, a little boy, with all my heart, not to be beaten.</p><p><span class="n">Panel 3.</span> The bishop sits at his desk at night, hand at his chin, remembering.<br>Narrator: More than thirty years later, the bishop remembers it.<br>Augustine: God, what misery and mockery I went through, when I was told that obeying my teachers was the right way to live.</p><p><span class="n">Panel 4.</span> Three adults laugh at a table while the boy sits sadly and his mother stands with arms crossed.<br>Narrator: The prayer was not answered. And the adults laughed.<br>Augustine: My elders, even my own parents, meant me no harm, but they laughed at my beatings.<br>Speech: Ha! He will learn.</p><p><span class="n">Panel 5.</span> A boy with a writing tablet looks toward a window where a friend holding a ball calls him to play.<br>Narrator: The trouble was that something kept calling him away from the books.<br>Augustine: I knew I ought to study. I wanted to play more.<br>Speech: Augustine! Come out and play!</p><p><span class="n">Panel 6.</span> A teacher holds a rod and a confiscated ball over a boy standing with his head down.<br>Narrator: So the rod came.<br>Augustine: I played because I loved it, and I loved to win.<br>Speech: Playing ball again? Where are your letters?</p><p><span class="n">Panel 7.</span> A crowded market argument with grown men shouting over coins and a scroll, while a boy watches.<br>Narrator: But look at what grown-ups do all day.<br>Augustine: Adults call their own idle pursuits business. In a boy it is called play, and the boy is beaten for it.<br>Speech: That is my price! You cheated me!</p><p><span class="n">Panel 8.</span> An angry teacher throws up his arms in fury while another teacher calmly watches and boys look on.<br>Narrator: A teacher loses a debate to another teacher, and he is furious.<br>Augustine: He was more bitter and jealous over that loss than I ever was over losing at ball.<br>Speech: I was robbed! The judges are fools!</p><p><span class="n">Panel 9.</span> The bishop looks out of a window into the night, hand on the stone sill.<br>Narrator: Now the bishop sees it. Force can hold a wild heart back for a while. It cannot change it.<br>Augustine: The ones who beat me had the same restless hearts I had.</p><p><span class="n">Panel 10.</span> A boy at a fence watches a lively street show with a crowd.<br>Narrator: It was not only the ball. Everything the grown-ups enjoyed pulled at him.<br>Augustine: I loved the stories that made my ears itch, and the shows and games my elders enjoyed. I wanted to be in on them.</p><p><span class="n">Panel 11.</span> Monica makes the sign of the cross on her son&#x27;s forehead.<br>Narrator: Years earlier, his mother had made sure he was marked with the cross and given salt, the church&#x27;s sign that a child belongs to Christ.<br>Augustine: Even as a small boy I had heard that God stooped down to us in humility and promised us eternal life.</p><p><span class="n">Panel 12.</span> A sick boy lies in bed in pain while his mother touches his forehead and his father stands behind.<br>Narrator: Then, as a boy, terrible pain grips his stomach. He is sure he is dying.<br>Speech: Mother, I want to be baptized!</p><p><span class="n">Panel 13.</span> Monica hurries through a dark street at night carrying a torch.<br>Narrator: His mother, Monica, believes baptism washes away sins. She hurries to arrange it.<br>Speech: Hurry! Please!</p><p><span class="n">Panel 14.</span> The boy sits up in bed, recovered, while his parents stand in the doorway.<br>Narrator: Then the pain passes, and the baptism is put off.<br>Augustine: They reasoned that if I lived I would only stain myself again, and sin after baptism would bring worse guilt.</p><p><span class="n">Panel 15.</span> Monica prays with folded hands and tears in her eyes.<br>Narrator: His father, Patricius, does not believe yet. He does not stand in her way.<br>Augustine: I already believed, and so did my mother and the whole house, except my father. But he did not win out over her faith in me.</p><p><span class="n">Panel 16.</span> The bishop at his desk, thoughtful, with one hand raised to his chin.<br>Narrator: The bishop is not sure the delay was wise.<br>Augustine: Why do we say of a soul, let him alone, he is not baptized yet? Nobody says of a sick body, let him be hurt more, he is not healed yet.</p><p><span class="n">Panel 17.</span> The bishop prays with folded hands and closed eyes, a gentle smile.<br>Narrator: Then comes the part that surprises people. The beatings were wrong, and he still gives thanks.<br>Augustine: No one learns well by being forced. Those who forced me did not do well. But you did well for me through them.</p><p><span class="n">Panel 18.</span> A boy leans on his hand, bored, writing on a wax tablet at a bench.<br>Narrator: The first lessons were reading, writing and counting.<br>Augustine: One and one are two, two and two are four. It was a hateful sing-song to me.</p><p><span class="n">Panel 19.</span> A boy at his desk imagines the wooden horse and the burning city of Troy.<br>Narrator: What he wanted was a story.<br>Augustine: I would rather hear about the wooden horse full of soldiers, and Troy burning, and even the ghost of Creusa. That held me.</p><p><span class="n">Panel 20.</span> A boy holds a scroll of the Aeneid and weeps over the story of Dido.<br>Narrator: The same school gave him the Aeneid, a Roman epic. Dido, queen of Carthage, kills herself for love.<br>Augustine: I wept for Dido&#x27;s death, while my own soul was dying far from you, and my eyes stayed dry.</p><p><span class="n">Panel 21.</span> The older bishop weeps at his desk while a lamp burns low.<br>Narrator: Years later, he weeps for that boy instead.<br>Augustine: What is sadder than someone who weeps over a made-up queen and feels no pity for himself?</p><p><span class="n">Panel 22.</span> A teacher points at a wax tablet and demands a boy read Greek again, while the boy looks away.<br>Narrator: Then came a second language.<br>Augustine: I understood none of it, and cruel threats and punishments drove me to learn it. The difficulty of a foreign language poured gall over the whole sweet story.<br>Speech: Again. Read it again.</p><p><span class="n">Panel 23.</span> A boy plays happily in a courtyard with his mother and a toddler, learning Latin without fear.<br>Narrator: Latin had been different.<br>Augustine: I picked up Latin with no fear and no punishment, from nurses, from jokes, from play. I had something I wanted to say, and I learned the words to say it.</p><p><span class="n">Panel 24.</span> The bishop smiles, content, writing at his desk.<br>Narrator: So the bishop draws a conclusion.<br>Augustine: Free curiosity teaches better than fear. Still, you use discipline too, to rein in a wandering heart, from a teacher&#x27;s rod to a martyr&#x27;s trial.</p><p><span class="n">Panel 25.</span> A small boy walks down a country road toward a distant city under a wide sky.<br>Narrator: He does not end with anger. He ends with a prayer.<br>Augustine: Hear my prayer, Lord. Do not let my soul give up under your discipline, and do not let me tire of thanking you for your mercies.</p><p><span class="n">Panel 26.</span> Pause card with three questions about obeying from fear or love, learning what you love, and what moves you to tears.<br>Pause<br>Where in your life do you obey out of fear, and where out of love?<br>What did you learn easily, because you wanted to?<br>Augustine wept for a made-up queen but not for his own soul. What moves you to tears, and what should?<br>Next: Smoke and Wind
 Book 1, part 3 of 3</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>
