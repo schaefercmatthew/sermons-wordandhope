@@ -1,0 +1,254 @@
+{
+ "episode": 2,
+ "book": 5,
+ "title": "The Night Ship",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 5, Episode 2, The Night Ship. A recap of the story so far.",
+   "text": [
+    "Book 5, Episode 2: The Night Ship",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. The famous Faustus could not answer his questions, and his hope in the Manichees broke. Now he wants to leave Carthage.",
+    "Retold in plain modern English from Book 5, part 2 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, writing, grave and resolved.",
+   "narrator": "Hippo, about the year 397.",
+   "augustine": "I will not skip confessing how that happened, because your deep hiding places and ever-present mercy deserve to be pondered and praised in this too."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Carthage classroom. A gang of rowdy young men bursts through the door shouting and knocks over a bench while seated students flinch. Young Augustine stands at a lectern behind them.",
+   "narrator": "Carthage, about the year 383.",
+   "augustine": "They barged in with wild faces and wrecked the order every teacher tried to keep for his students’ progress."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands at his lectern with clenched fists and a set jaw, scrolls scattered on the floor around him.",
+   "narrator": "As a student he had refused to join the gangs that did this. Now he was the teacher.",
+   "augustine": "The habits I refused to adopt as a student, I was forced to endure from others as a teacher."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine at a lamplit table with three friends and a scatter of coins. One friend points out of the window toward the north.",
+   "augustine": "The biggest reason, almost the only one, was hearing that young men studied more quietly in Rome under stricter discipline.",
+   "bubbles": [
+    "Come to Rome. Better pay, more honor, and the students sit still."
+   ]
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: a North African harbor city tangled in thorny brambles. Across a wide blue sea, a distant city glows gold on its hills. One small ship sails between them.",
+   "augustine": "You applied spurs at Carthage to drive me out, and set out lures at Rome to draw me in…"
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, rueful, looking down at the page.",
+   "augustine": "Hating real misery in Carthage, I reached for false happiness in Rome."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica stands by an open doorway in daylight, stricken by the news, one hand pressed to her chest.",
+   "narrator": "His mother Monica heard he was leaving.",
+   "augustine": "Why I was leaving Carthage and heading there, you knew, God, though you told neither me nor my mother."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The Carthage harbor at dusk. Monica grips young Augustine's arm with both hands, pleading. A merchant ship with a square sail is moored behind them.",
+   "augustine": "She grieved fiercely at my departure and followed me all the way to the sea.",
+   "bubbles": [
+    "Then stay, or take me with you!"
+   ]
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Close on mother and son at the harbor. Young Augustine looks away as he speaks, his eyes guilty, while Monica looks up at him hopefully.",
+   "augustine": "I lied to my mother, and such a mother, and slipped away.",
+   "bubbles": [
+    "I’m only seeing off a friend. I’ll stay until the wind rises and he can sail."
+   ]
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A small whitewashed shrine with arches beside the harbor at dusk, oil lamps glowing inside, a ship moored nearby.",
+   "narrator": "Cyprian was a bishop of Carthage who died for Christ about 125 years earlier. His shrine stood by the harbor.",
+   "augustine": "I barely talked her into spending that night at a place right next to our ship, the memorial shrine of blessed Cyprian."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Inside a small stone shrine lit by an oil lamp, Monica kneels beside a plain stone tomb, weeping and praying.",
+   "augustine": "What was she begging you for, my God, with all those tears, except that you would not let me sail?"
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Night. Young Augustine stands at the rail of a ship leaving the harbor. Behind him, one lit building shines on the dark shore.",
+   "augustine": "That night I sailed away secretly while she stayed behind, praying and weeping."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A merchant ship with a full square sail on the open sea under a crescent moon, the shore slipping out of sight behind it.",
+   "augustine": "The wind filled our sails and pulled the shore out of sight."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, grave, his eyes wet.",
+   "augustine": "You forgave me even that in your mercy, keeping me (soaked in detestable filth as I was) safe from the sea’s water for the water of your grace."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Morning. Monica, seen from behind, stands alone on an empty stone quay with her arms spread toward the sea. A ship is a tiny speck on the horizon.",
+   "augustine": "By morning she was frantic with grief, filling your ears with complaints and groans."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking up from the page, deeply moved.",
+   "augustine": "Looking far deeper and hearing the hinge of her real desire, you ignored what she asked right then in order to make me what she had always been asking for."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica kneels in her small room in morning light, her hands folded on a low wooden table, praying again, tired but steady.",
+   "narrator": "She called him deceitful and cruel. Then she went back to praying for him.",
+   "augustine": "She had no idea what joy you were about to create for her out of my absence."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Rome. Young Augustine lies in bed with a fever in a brick-walled room while his stout host stands worried in the doorway.",
+   "narrator": "Rome. He was staying with a Manichee follower, and almost at once he fell sick.",
+   "augustine": "There the whip of physical illness met me straight away."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of young Augustine lying in bed at night, feverish, deep shadows on his face.",
+   "augustine": "I was already heading down toward the dead, carrying all the evils I had committed against you, against myself, and against others…"
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: a pale, see-through, empty cross hovers beside a sickbed at night. Young Augustine lies looking at it blankly.",
+   "narrator": "The Manichees taught that Jesus only seemed to have a body, so his death on the cross was not real.",
+   "augustine": "As false as the death of his flesh seemed to me, that true was the death of my soul."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, sick in bed, turns his face away. Above him, a faint dreamlike memory shows a small boy in a sickbed reaching out his hands.",
+   "narrator": "Once, as a sick boy, he had begged to be baptized. Not now.",
+   "augustine": "Even in that great danger I did not ask for your baptism."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A plain whitewashed church in morning light. Monica carries an offering of bread among the other worshippers.",
+   "narrator": "Every morning and every evening, she was in church.",
+   "augustine": "My mother had no idea, yet far away she kept praying for me."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two scenes, one above the other, joined by a single beam of golden light. Above, Monica kneels praying in a church in Africa. Below, young Augustine lies sick in Rome.",
+   "augustine": "Present everywhere, you heard her where she was and showed mercy to me where I was, giving me back my physical health while my sacrilegious heart stayed insane."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, one hand on his chest, a tender, sorrowful smile on his face.",
+   "augustine": "I cannot put into words how deeply she loved me, or with how much heavier labor she was giving birth to me in the spirit than she had borne me in the flesh."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk at dawn, his face lifted in quiet certainty.",
+   "augustine": "Could you, whose gift made her that kind of woman, despise her tears and push them away from your help? … Never, Lord."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“Hating real misery in Carthage, I reached for false happiness in Rome.” What are you running toward because you are running away from something?",
+    "“I lied to my mother, and such a mother, and slipped away.” Who loves you that you have deceived to get your own way?",
+    "“…you ignored what she asked right then in order to make me what she had always been asking for.” When has God’s “no” turned out to answer a deeper prayer?",
+    "That is the end of Episode 2. Next: Rome, a trial speech, and a bishop in Milan."
+   ]
+  }
+ ]
+}
