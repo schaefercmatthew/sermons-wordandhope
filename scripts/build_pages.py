@@ -267,6 +267,9 @@ def topic_signup(topic_slug, sid="free-printable"):
 
 HOME_HERO = "https://images.unsplash.com/photo-1624753366058-882c02233174?auto=format&fit=crop&w=1200&q=80"
 
+# Proves to Pinterest that this site belongs to the Word and Hope account. Keep it on the homepage.
+PINTEREST_VERIFY = '<meta name="p:domain_verify" content="f8b8c9b62f61502f6a906cf957d12fb8"/>'
+
 def build_home():
     items = latest_items(4)
     top, rest = items[0], items[1:]
@@ -354,7 +357,7 @@ def build_home():
 '''
     write("pages/home.html", head("Word and Hope | Bible-Based Help for Hard Days",
         "Plain, Scripture-centered articles on anxiety, discouragement, sin, prayer, and knowing Christ. Written by pastor Matthew Schaefer.", "/",
-        ldjson("WebSite", "Word and Hope", "/", {"description": "Bible-based articles and biblical counseling from pastor Matthew Schaefer.",
+        PINTEREST_VERIFY + "\n" + ldjson("WebSite", "Word and Hope", "/", {"description": "Bible-based articles and biblical counseling from pastor Matthew Schaefer.",
             "publisher": {"@type": "Person", "name": "Matthew Schaefer", "jobTitle": "Pastor", "affiliation": {"@type": "Organization", "name": "First Baptist Church of Wellston"}}})) + HEADER + body + footer())
 
 # ---------------- Topics ----------------
