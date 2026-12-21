@@ -97,9 +97,26 @@ section.author{max-width:720px;margin:56px auto 0;padding:32px clamp(20px,4vw,40
 .author-card p.bio{margin:0;font-size:16.5px;color:var(--ink-soft);line-height:1.6}
 @media (max-width:520px){.author-card{flex-direction:column}}
 
+/* Internal linking blocks on article pages */
+.top-back-link .crumb-sep{margin:0 8px;color:var(--muted)}
+section.related-block{max-width:720px;margin:52px auto 0;padding:0 clamp(20px,4vw,40px)}
+.next-resource{background:var(--sage);border-left:3px solid var(--forest);padding:22px 26px;margin:0 0 40px}
+.next-resource .kicker{margin:0 0 8px;color:var(--forest)}
+.next-resource h2{font-size:1.4rem;line-height:1.2;margin:0 0 8px}
+.next-resource p{margin:0 0 14px;font-size:16.5px;line-height:1.55;color:var(--ink-soft)}
+.next-resource p:last-child{margin-bottom:0}
+.next-resource-links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-family:var(--sans);font-size:14.5px}
+.next-resource-links a.btn{padding:11px 18px;font-size:14px}
+section.related-block .related-title{font-size:1.55rem;line-height:1.2;margin:0 0 16px}
+section.related-block .rows{border-top:1px solid var(--ink)}
+section.related-block .row{border-bottom-color:var(--rule);font-size:1.05rem}
+section.related-block .more{margin-top:20px}
+
 @media (max-width:640px){
   .article-head{margin-top:32px}
   figure.hero{margin-top:28px;padding:0}
   figure.hero img{height:300px}
   article.body{margin-top:36px}
+  .next-resource{padding:18px 20px}
 }
+

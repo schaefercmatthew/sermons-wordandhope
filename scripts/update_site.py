@@ -21,7 +21,8 @@ TOPICS = "pipeline/topics.json"
 SERIES = "pipeline/series.json"
 # Real pages whose address has no .html. Every other top-level sitemap URL is an article.
 HUB_PAGES = ("library", "counseling", "contact", "partner", "privacy", "vocabula-fidei", "marriage-checkin", "printables",
-             "anxiety-printable", "psalm-51-printable", "praying-the-psalms-printable", "psalm-73-printable", "philippians-3-printable")
+             "anxiety-printable", "psalm-51-printable", "praying-the-psalms-printable", "psalm-73-printable", "philippians-3-printable",
+             "fasting-printable")
 today = datetime.date.today().isoformat()
 
 
