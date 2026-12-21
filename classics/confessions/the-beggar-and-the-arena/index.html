@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="The Beggar and the Arena: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 2 of 3. Augustine&#x27;s Confessions, Book 6, chapters 6 to 10, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/the-beggar-and-the-arena/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Book 6, Episode 2</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 2 of 3 &middot; Book 6, chapters 6 to 10</p>
@@ -245,9 +274,36 @@ nav.epnav span.gap{flex:1 1 0}
 <script src="/assets/signup.js?v=lib2" defer></script>
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Book 6, Episode 2, The Beggar and the Arena. A recap of the story so far.<br>Book 6, Episode 2: The Beggar and the Arena<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. His mother has joined him in Milan, and Bishop Ambrose’s sermons are changing his mind. But he still wants to be rich, married and admired.<br>Retold in plain modern English from Book 6, part 2 of 3.<br>Scroll down to begin.</p><p><span class="n">Panel 2.</span> Allegorical: young Augustine climbs a steep marble stair, reaching for a laurel wreath, a bag of coins and a wedding veil that hang just out of reach.<br>Narrator: Milan, about the year 385.<br>Augustine: I gasped after honors, profits, and marriage, and you laughed.</p><p><span class="n">Panel 3.</span> Young augustine alone in a lamplit room at night, practicing a speech from a scroll, his face strained and anxious.<br>Narrator: He was hired to praise the emperor in public.<br>Augustine: I was preparing to deliver a speech praising the emperor, full of lies meant to win applause from people who knew perfectly well they were lies.</p><p><span class="n">Panel 4.</span> Young augustine walks down a Milan street with Alypius and another friend, looking burdened.<br>Augustine: How wretched I was that day, and how cleverly you made me feel my misery!</p><p><span class="n">Panel 5.</span> A cheerful old beggar with wild gray hair and a scruffy gray beard sits against a wall in a Milan street, laughing, a clay wine cup in his hand.<br>Augustine: …I noticed a poor beggar, already well fed (I think), joking and cheerful.</p><p><span class="n">Panel 6.</span> Young augustine has stopped in the street and stares at the laughing old beggar. His friends look back at him, puzzled.<br>Augustine: …he was cheerful and I was anxious. He was carefree and I was trembling.</p><p><span class="n">Panel 7.</span> Young augustine speaks earnestly to his friend, pointing back toward the old beggar sitting by the wall.<br>Augustine: That beggar had already beat us to it, and we might never get there.<br>Speech: All this work, just to be happy. He got there with a few coins.</p><p><span class="n">Panel 8.</span> Two scenes, one above the other. Above, the old beggar sleeps soundly in a dark doorway. Below, young Augustine lies awake in a fine bed.<br>Augustine: He would sleep off his drunkenness that very night. I had gone to sleep with mine and woken up with it…</p><p><span class="n">Panel 9.</span> A classroom in Carthage. Alypius, a student, listens with bright eyes as young Augustine teaches from a lectern.<br>Narrator: The friend beside him was Alypius, from his own hometown. Years before, he had been his student.<br>Augustine: He loved me deeply because I seemed good and learned to him…</p><p><span class="n">Panel 10.</span> A roaring chariot-racing stadium in Carthage, chariots turning in clouds of dust. In the stands, Alypius shouts with his fists raised.<br>Narrator: In Carthage, Alypius was hooked on the chariot races.<br>Augustine: …the whirlpool of Carthaginian life, where idle shows boil over, had sucked him into a madness for the chariot races.</p><p><span class="n">Panel 11.</span> A classroom. Young Augustine makes a pointed comparison with one hand, while Alypius sits up straight on his bench as if struck by the words.<br>Narrator: One day, in class, Augustine happened to make a joke about racing fans. He was not thinking of Alypius at all.<br>Augustine: He took it straight to heart, assuming I said it entirely for his sake.</p><p><span class="n">Panel 12.</span> Allegorical: Alypius climbs out of a deep muddy pit full of broken chariot wheels, shaking off the mud.<br>Augustine: …Alypius tore himself out of that deep pit where he had been sinking so gladly…</p><p><span class="n">Panel 13.</span> A street in Rome near the great amphitheater. Laughing young men pull Alypius along by the arms as he resists.<br>Narrator: Later Alypius went to Rome to study law. He hated the gladiator fights. His friends dragged him there anyway.<br>Speech: You can drag my body into that place, but can you turn my mind and eyes to the show?</p><p><span class="n">Panel 14.</span> The crowded stands of an amphitheater. Alypius sits with his eyes shut tight and his jaw set while everyone around him shouts.<br>Augustine: Alypius shut the doors of his eyes and forbade his mind to step out into such evil. If only he had plugged his ears too.</p><p><span class="n">Panel 15.</span> Thousands of spectators in an amphitheater leap to their feet in one huge roar.<br>Augustine: At some sudden turn in the fight, a massive roar from the entire crowd slammed into him.</p><p><span class="n">Panel 16.</span> A close view of Alypius, his eyes suddenly wide open, shocked and fascinated.<br>Augustine: …he opened his eyes.</p><p><span class="n">Panel 17.</span> The long shadows of two armed gladiators on the sand of an arena, a helmet lying on the ground. No injury is shown.<br>Augustine: In that instant his soul suffered a worse wound than the gladiator’s body he wanted to see.</p><p><span class="n">Panel 18.</span> Alypius on his feet in the stands, shouting wildly with the crowd around him.<br>Augustine: He was no longer the man who had walked in; he was just one of the crowd he had joined…</p><p><span class="n">Panel 19.</span> Carthage at noon. Alypius walks alone through an empty forum with a writing tablet, rehearsing a speech.<br>Narrator: It was not the first lesson of his life. Back in Carthage, as a student, he had been walking in the forum, practicing a speech.</p><p><span class="n">Panel 20.</span> A young thief in a cloak hacks at an iron grating above the silversmiths&#x27; stalls with a small axe, then looks up in alarm.<br>Narrator: A thief was cutting lead from a roof grating nearby. He heard voices, dropped his axe and ran.</p><p><span class="n">Panel 21.</span> Alypius stands holding an axe he has just picked up, puzzled, as angry shopkeepers come up the street behind him.<br>Augustine: He found the axe and stood staring at it in wonder when the men burst in…</p><p><span class="n">Panel 22.</span> Angry shopkeepers grab Alypius by the shoulders and pull him through the street.<br>Augustine: They grabbed him and hauled him off, boasting to the crowd gathering in the forum that they had caught a thief red-handed…</p><p><span class="n">Panel 23.</span> A dignified gray-haired architect in a white toga takes Alypius by the hand in the street, recognizing him.<br>Narrator: An architect who knew Alypius met them on the way. He took him by the hand and asked what had happened.</p><p><span class="n">Panel 24.</span> At a house doorway, a small slave boy looks at the axe and says whose it is, while Alypius and the architect watch.<br>Narrator: They went to the real thief’s house. A little slave boy was at the door.<br>Augustine: …the future dispenser of your Word (and judge of many disputes in your Church) walked away wiser and better trained.<br>Speech: Whose axe is this?<br>Speech: Ours!</p><p><span class="n">Panel 25.</span> A Roman office. Alypius, seated at a table, pushes away a heavy bag of coins offered by a powerful, scowling senator.<br>Narrator: As a legal adviser in Rome, he would not bend for a powerful senator.<br>Augustine: He was offered a bribe and laughed it off silently. He was threatened and trampled the threats underfoot…</p><p><span class="n">Panel 26.</span> Nebridius arrives in Milan, greeted with open arms by young Augustine and Alypius.<br>Narrator: Their friend Nebridius left his home, his land and his mother in Africa to join them.<br>Augustine: He came to Milan for one reason only: to live with me in a burning search for truth and wisdom.</p><p><span class="n">Panel 27.</span> Young Augustine, Alypius and Nebridius sit around a lamp and an empty bowl at night, sighing over open books.<br>Augustine: There we were: three needy men, gasping out our poverty to one another and waiting for you to give us food in due season.</p><p><span class="n">Panel 28.</span> Pause card with three questions for reflection.<br>Pause<br>“He was carefree and I was trembling.” What are you wearing yourself out to get? What do you think it will give you?<br>“If only he had plugged his ears too.” Where do you trust your own strength when you should stay away, or ask for help?<br>“…three needy men, gasping out our poverty to one another.” Who are the friends you can be needy with?<br>That is the end of Episode 2. Next: a wedding is planned, and someone is sent away.</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

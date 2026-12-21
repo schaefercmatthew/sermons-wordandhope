@@ -113,33 +113,33 @@ header.site{background:var(--stone);border-bottom:1px solid var(--rule);position
 }
 .brand:hover{color:var(--ink)}
 .brand span{color:var(--clay)}
-nav.primary{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
 nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 nav.primary a:hover,nav.primary a[aria-current]{color:var(--clay);border-bottom-color:var(--clay)}
 @media (max-width:760px){
   .site-head-row{padding-top:16px;padding-bottom:12px}
   .brand{font-size:23px}
-  nav.primary{width:100%;gap:2px 20px;font-size:14px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
   nav.primary a{white-space:nowrap;padding:7px 0}
 }
 
 /* ---------- Footer ---------- */
-footer.site{background:var(--forest);color:var(--on-dark-soft);padding:64px 0 36px;margin-top:0;font-size:16px}
+footer.site{background:var(--forest);color:var(--on-dark-soft);padding:52px 0 32px;margin-top:0;font-size:16px}
 footer.site a{color:var(--on-dark);text-decoration:none}
 footer.site a:hover{color:var(--brass);text-decoration:underline}
-.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
 .foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--on-dark);margin:0 0 14px;line-height:1.1}
 .foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:var(--on-dark-soft)}
 .foot-contact{margin:0;font-family:var(--sans);font-size:14px}
-.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 16px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
 .foot-list{list-style:none;margin:0;padding:0;font-size:16px}
 .foot-list li{margin:0 0 9px;line-height:1.4}
 .foot-bottom{
-  margin-top:48px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
   display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
   font-family:var(--sans);font-size:13px;color:var(--on-dark-soft);
 }
-@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
 @media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 
 /* ---------- Scripture ---------- */

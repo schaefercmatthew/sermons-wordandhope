@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="One Soul in Two Bodies: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 2 of 3. Augustine&#x27;s Confessions, Book 4, chapters 4 to 9, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/one-soul-in-two-bodies/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Book 4, Episode 2</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 2 of 3 &middot; Book 4, chapters 4 to 9</p>
@@ -244,9 +273,36 @@ nav.epnav span.gap{flex:1 1 0}
 <script src="/assets/signup.js?v=lib2" defer></script>
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Book 4, Episode 2, One Soul in Two Bodies. A recap of the story so far.<br>Book 4, Episode 2: One Soul in Two Bodies<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. In his twenties he taught rhetoric, followed the Manichees and trusted the stars. Now he goes home to Thagaste to teach.<br>Retold in plain modern English from Book 4, part 2 of 3.<br>Scroll down to begin.</p><p><span class="n">Panel 2.</span> The bishop at his desk by lamplight, his pen still, his eyes wet and distant, remembering someone dear.<br>Narrator: Hippo, about the year 397.<br>Augustine: During those years, when I first began teaching in the town where I was born, I made a friend who became far too dear to me.</p><p><span class="n">Panel 3.</span> Two boys of about nine run laughing down a sunlit dusty Thagaste street: The boy Augustine and his friend as a boy.<br>Narrator: Augustine never tells us his friend’s name.<br>Augustine: We had grown up together as boys, gone to school together, and played together.</p><p><span class="n">Panel 4.</span> Young Augustine and his friend sitting together under a fig tree, sharing one scroll and laughing, shoulder to shoulder.<br>Augustine: Still, he was sweet to me, forged in the heat of shared studies.</p><p><span class="n">Panel 5.</span> Young Augustine earnestly presses a fine codex into the hands of his friend, who looks curious and willing.<br>Augustine: I had even turned him away from the true faith toward the superstitious and harmful fables over which my mother wept for me.</p><p><span class="n">Panel 6.</span> The bishop at his desk by lamplight, looking upward with awe and gratitude.<br>Augustine: Yet you were close behind your runaways.</p><p><span class="n">Panel 7.</span> A dim bedroom at night. His friend lies unconscious on a bed, his face pale and glistening with fever sweat. Young Augustine sits at the bedside, worried.<br>Narrator: They had been close friends for less than a year.<br>Augustine: When he fell ill with fevers, he lay unconscious for a long time in a deadly sweat.</p><p><span class="n">Panel 8.</span> A bedroom in morning light. An older presbyter in a plain off-white tunic, bareheaded, pours water from a small bowl onto the forehead of the unconscious his friend. Two family members kneel and pray. In the background, young Augustine stands with his arms folded, skeptical.<br>Augustine: Despairing of his life, they baptized him without his knowing it.</p><p><span class="n">Panel 9.</span> Young Augustine leaning against a doorframe with a shrug, unconcerned, glancing back toward a sickroom.<br>Augustine: I did not care, assuming his soul would keep what it had received from me.</p><p><span class="n">Panel 10.</span> His friend sits up in bed, weak but awake, in daylight. Young Augustine sits beside him with a small teasing smile, leaning in as if about to make a joke. The smile is small, not a grin.<br>Narrator: Then he woke up and began to recover.<br>Speech: They baptized you while you were out cold! Can you believe it?</p><p><span class="n">Panel 11.</span> His friend, sitting up in bed, recoils from young Augustine and raises his OWN open hand between them like a wall, his eyes fierce and his jaw set, warning him. Augustine, sitting on the edge of the bed, has his hands down and looks startled and taken aback. Only the friend raises a hand.<br>Augustine: He shrank back from me as from an enemy.<br>Speech: If you want to stay my friend, stop saying such things to me.</p><p><span class="n">Panel 12.</span> A close view of young Augustine, stunned and troubled, his mouth closed tight, holding back his feelings.<br>Augustine: Stunned and troubled, I held back all my feelings until he recovered.</p><p><span class="n">Panel 13.</span> Young Augustine walking away along a road out of Thagaste with a travel bag, seen from behind. Behind him, a house with a single open window.<br>Augustine: A few days later, while I was away, the fevers returned and he died.</p><p><span class="n">Panel 14.</span> The bishop at his desk by lamplight, his eyes closed, lips pressed together, hands folded on the page in quiet grief and trust.<br>Augustine: He was snatched away from my madness, kept with you for my comfort.</p><p><span class="n">Panel 15.</span> Seen from a doorway: An empty bed with rumpled sheets in a dark room, and beside it young Augustine as a dark silhouette, standing very still.<br>Augustine: My heart was darkened by grief, and everything I looked at was death.</p><p><span class="n">Panel 16.</span> Looking down into the courtyard of a modest Thagaste house. Young Augustine sits small and alone on the rim of a well in the middle, head down.<br>Augustine: My hometown was a torture to me, my father’s house a strange misery.</p><p><span class="n">Panel 17.</span> A crowded market at dusk. Young Augustine turns sharply toward a young man in the crowd seen from behind, his face caught between hope and loss.<br>Augustine: My eyes searched for him everywhere, and he was nowhere to be found.</p><p><span class="n">Panel 18.</span> A tight close view of young Augustine, half of his face in deep shadow, his eyes hollow and questioning.<br>Augustine: I had become a great question to myself.</p><p><span class="n">Panel 19.</span> Young Augustine sitting alone on a flat rooftop at night under the stars, weeping into his hands.<br>Augustine: Only weeping was sweet to me; it had taken my friend’s place in the pleasures of my mind.</p><p><span class="n">Panel 20.</span> A plaster wall in late afternoon sun. Young Augustine and his friend walk side by side, and their long shadows on the wall merge into one single shadow.<br>Narrator: A poet once called his friend ‘half of my soul.’<br>Augustine: I felt that my soul and his soul were one soul in two bodies. Life horrified me because I did not want to live as half a person.</p><p><span class="n">Panel 21.</span> A lamplit banquet where guests recline and laugh. Young Augustine sits apart at the edge, holding an untouched cup, grieving.<br>Augustine: I was carrying around my cut-up, bloody soul, unwilling to be carried by me, and I could find nowhere to set it down.</p><p><span class="n">Panel 22.</span> The stone gate of a small hill town at dusk. Young Augustine is a small figure standing in the archway, neither going in nor out.<br>Augustine: I remained an unhappy place to myself, where I could neither stay nor leave.</p><p><span class="n">Panel 23.</span> Young Augustine, bareheaded with his short dark curly hair uncovered and his cream cloak over his shoulders, a young man and clearly male, walking on a dusty road over golden hills with a bag on his shoulder, the white walls of Carthage on the horizon.<br>Narrator: He hoped a new city would give his eyes fewer places to look for his friend.<br>Augustine: So from the town of Thagaste, I came to Carthage.</p><p><span class="n">Panel 24.</span> A sunlit Carthage courtyard. Young Augustine laughs with a group of young men reading a scroll together, Nebridius among them. At the side, one friend arrives and is welcomed with an embrace.<br>Narrator: Time passed, and new friends filled the days.<br>Augustine: Talking and laughing together, doing kindnesses for one another, reading charming books together.</p><p><span class="n">Panel 25.</span> The bishop at his desk by lamplight, gazing at the lamp flame, rueful and wise.<br>Augustine: I had poured my soul out onto sand, loving a man who would die as if he would never die.</p><p><span class="n">Panel 26.</span> The bishop at his desk by lamplight, at first light, dawn through the window behind him, writing steadily and at peace.<br>Augustine: Blessed is the one who loves you, and loves his friend in you, and his enemy for your sake. He alone never loses anyone dear, because all are dear to him in the One who cannot be lost.</p><p><span class="n">Panel 27.</span> Pause card with three questions for reflection.<br>Pause<br>&quot;I had become a great question to myself.&quot; When has grief made you a question to yourself?<br>&quot;He shrank back from me as from an enemy.&quot; His friend would not laugh at what God had done. When have you had to stand firm like that in front of a friend?<br>&quot;Blessed is the one who loves you, and loves his friend in you.&quot; What changes when you love people in God, and not in place of him?<br>That is the end of Episode 2. Next: beauty, pride, and a book Augustine understood too well.</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

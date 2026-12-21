@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="Led Without Knowing It: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 3 of 3. Augustine&#x27;s Confessions, Book 5, chapters 10 to 14, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/led-without-knowing-it/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Book 5, Episode 3</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 3 of 3 &middot; Book 5, chapters 10 to 14</p>
@@ -244,9 +273,36 @@ nav.epnav span.gap{flex:1 1 0}
 <script src="/assets/signup.js?v=lib2" defer></script>
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Book 5, Episode 3, Led Without Knowing It. A recap of the story so far.<br>Book 5, Episode 3: Led Without Knowing It<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. He lied to his mother, sailed to Rome, and nearly died of fever. Now he is well again, but his mind is still stuck.<br>Retold in plain modern English from Book 5, part 3 of 3.<br>Scroll down to begin.</p><p><span class="n">Panel 2.</span> The bishop at his desk by lamplight, writing, his hand at his chin, thoughtful.<br>Narrator: Hippo, about the year 397.<br>Augustine: So you restored me from that illness, saving the son of your maidservant in body for the time being, so there would be someone left to receive a better and surer salvation.</p><p><span class="n">Panel 3.</span> Rome. Young Augustine sits at a lamplit table with his stout host and two gaunt Manichee holy men in white robes and tall white caps.<br>Narrator: Rome, about the year 384. He still kept company with the Manichees, even their inner circle, the ‘elect.’<br>Augustine: It still seemed to me that it is not we who sin, but some other nature inside us that sins.</p><p><span class="n">Panel 4.</span> Young Augustine points at his own shadow on a lamplit wall as if he is blaming someone else.<br>Augustine: I loved to excuse myself and blame something else that was with me yet was not me.</p><p><span class="n">Panel 5.</span> The bishop at his desk by lamplight, one hand on his chest, honest and sorrowful.<br>Augustine: The truth was that I was all one person, and my own impiety had split me against myself.</p><p><span class="n">Panel 6.</span> A Roman garden. Young Augustine frowns over a scroll beside a marble bust of an old bearded philosopher.<br>Narrator: Some old philosophers, called the Academics, were said to teach that we can never be sure of anything. Augustine began to think they were the wisest.<br>Augustine: That is how they seemed to me, following the popular understanding, since I did not yet grasp their real intention.</p><p><span class="n">Panel 7.</span> Allegorical: a vast swirl of golden light fills the sky, and a smaller dark mass presses against it from below. Young Augustine stands tiny between them.<br>Narrator: He could not imagine anything that was not a physical thing, not even God.<br>Augustine: I pictured two infinite masses facing each other, the evil narrower and the good larger.</p><p><span class="n">Panel 8.</span> Allegorical: young Augustine gasps for air, hemmed in and pressed down by huge heavy stones.<br>Augustine: Above all, thinking in physical terms kept me trapped and suffocated, crushed under those imagined masses, gasping and unable to breathe the clear, simple air of your truth.</p><p><span class="n">Panel 9.</span> The bishop at his desk by lamplight, with a gentle, self-mocking smile.<br>Augustine: Your spiritual people will smile gently and lovingly if they read these confusions of mine. Still, that is who I was.</p><p><span class="n">Panel 10.</span> A crowded public square in Carthage. Elpidius, a broad-shouldered man with a full black beard, holds an open book and debates two Manichee speakers in white. Young Augustine listens in the crowd, unsettled.<br>Narrator: Back in Carthage, he had heard a Christian named Elpidius debate the Manichees in public.<br>Augustine: …he brought up Scripture passages they could not easily answer.</p><p><span class="n">Panel 11.</span> The atrium of a modest Roman house. Young Augustine teaches a handful of students sitting around him.<br>Augustine: First I gathered a few students at my house, becoming known through them.</p><p><span class="n">Panel 12.</span> A Roman street. A group of young students sneaks out together, holding their purses tight and glancing back.<br>Narrator: Roman students did not riot. They did something else.<br>Augustine: …to dodge paying their teacher’s fee, groups of students would suddenly conspire and walk out together to join another teacher…</p><p><span class="n">Panel 13.</span> The bishop at his desk by lamplight, with a wry, honest look, as if he has caught himself out.<br>Augustine: I probably hated what I stood to lose from them more than the fact that they were cheating someone.</p><p><span class="n">Panel 14.</span> A Roman office with marble walls. A messenger reads a scroll to two seated officials while young Augustine listens with interest in the background.<br>Narrator: Milan, where the emperor lived, asked Rome for a teacher of public speaking, travel paid.<br>Augustine: I applied through those very acquaintances drunk on Manichaean emptiness (leaving them behind without either side realizing it).</p><p><span class="n">Panel 15.</span> A grand marble hall. Young Augustine gives a speech with a sweeping gesture before Symmachus, who sits in a carved chair and judges him.<br>Narrator: Symmachus, governor of the city of Rome, heard him give a trial speech.<br>Augustine: After testing me with a set speech, Symmachus, the prefect at the time, appointed and sent me.</p><p><span class="n">Panel 16.</span> A Roman travel wagon with a cloth canopy, pulled by two mules, heads along a paved road through green hills toward distant mountains.<br>Narrator: Milan, about the year 384. Its bishop was Ambrose.<br>Augustine: Without knowing it, I was being led to him by you, so that through him I might be led to you knowingly.</p><p><span class="n">Panel 17.</span> The doorway of a house in Milan. Bishop Ambrose, gray-bearded in a brown cloak, welcomes young Augustine with open hands.<br>Narrator: Ambrose was famous across the empire.<br>Augustine: That man of God received me like a father and showed a bishop’s kindness to me as a stranger.</p><p><span class="n">Panel 18.</span> Young Augustine walks down a Milan street, half smiling to himself.<br>Augustine: I began to love him, at first not as a teacher of truth (since I had completely given up finding that in your Church), but simply as a man who was kind to me.</p><p><span class="n">Panel 19.</span> Inside a tall brick church with high windows, Ambrose preaches from a raised place to a standing crowd. To one side, young Augustine stands with his arms crossed like a critic.<br>Augustine: I hung intently on his words while standing carelessly and scornfully aside from his subject matter.</p><p><span class="n">Panel 20.</span> A picture split in two. On the left, Faustus smiles in a Carthage hall. On the right, Ambrose preaches earnestly in a church.<br>Narrator: He couldn’t help comparing the two speakers.<br>Augustine: Faustus wandered through Manichaean deceits; Ambrose taught salvation in the most healing way.</p><p><span class="n">Panel 21.</span> Inside a plain brick church, young Augustine stands in the crowd, his arms no longer crossed, listening.<br>Augustine: Still, salvation is far from sinners, and I stood there a sinner. Even so, little by little, without knowing it, I was drawing near.</p><p><span class="n">Panel 22.</span> A close view of young Augustine listening as thin threads of golden light drift toward him.<br>Augustine: Yet the ideas I ignored slipped into my mind right alongside the words I loved.</p><p><span class="n">Panel 23.</span> Ambrose preaches with one hand raised, unrolling a scroll with the other.<br>Narrator: Like Elpidius years before, Ambrose took on the hard Old Testament passages. He read them for their spiritual meaning, and stories Augustine had mocked began to make sense.<br>Augustine: …passages that had killed me whenever I took them literally.</p><p><span class="n">Panel 24.</span> Young Augustine paces in his room at night, his hands gripping his head.<br>Augustine: If I could only conceive of a spiritual substance, all their inventions would have unraveled and dropped straight out of my mind. I could not.</p><p><span class="n">Panel 25.</span> Young Augustine walks away from the door of a meeting house where two Manichee holy men in white stand watching him go.<br>Narrator: So he left the Manichees. But he would not trust the philosophers either.<br>Augustine: …because those philosophers lacked the saving name of Christ, I flatly refused to trust them with healing my soul’s sickness.</p><p><span class="n">Panel 26.</span> A church with high windows. Young Augustine stands holding a small scroll among other learners, looking toward the light.<br>Narrator: A catechumen is someone learning the faith before baptism. ‘Catholic’ here means the one universal Church.<br>Augustine: I resolved to remain a catechumen in the catholic Church recommended to me by my parents, until something certain shone out to set my course.</p><p><span class="n">Panel 27.</span> Pause card with three questions for reflection.<br>Pause<br>“The truth was that I was all one person, and my own impiety had split me against myself.” What sin do you blame on something that is “not really you”?<br>“I began to love him… simply as a man who was kind to me.” Who might meet Christ first through your kindness?<br>“Without knowing it, I was being led to him by you, so that through him I might be led to you knowingly.” Looking back, who was God leading you toward before you knew it?<br>That is the end of Book 5. Next: Book 6, and Monica comes to Milan.</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

@@ -181,6 +181,10 @@ def pick_related(slug, topic, count=4):
     return picked
 
 
+def topic_phrase(name):
+    return name.lower().replace("christ", "Christ")
+
+
 def build_related_html(slug, topic):
     step = SLUG_OVERRIDES.get(slug) or TOPIC_NEXT_STEPS[topic["slug"]]
     p_href, p_label = step["primary"]
@@ -207,10 +211,10 @@ def build_related_html(slug, topic):
     </div>
   </div>
   <p class="kicker">Keep reading</p>
-  <h2 class="related-title">More on {esc(topic["name"].lower())}</h2>
+  <h2 class="related-title">More on {esc(topic_phrase(topic["name"]))}</h2>
   <div class="rows">
 {rows}  </div>
-  <p class="more"><a href="/topics/{topic["slug"]}">All articles on {esc(topic["name"].lower())}</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
+  <p class="more"><a href="/topics/{topic["slug"]}">All articles on {esc(topic_phrase(topic["name"]))}</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
 </section>
 <!-- /wh-related -->'''
 
@@ -235,7 +239,7 @@ def link_article(filepath):
     if re.search(r'<div class="top-back-link">.*?</div>', out, re.S):
         out = re.sub(r'<div class="top-back-link">.*?</div>', crumb, out, count=1, flags=re.S)
     else:
-        out = re.sub(r'(<main>\s*)', r'\1' + crumb + '\n\n  ', out, count=1)
+        out = re.sub(r'(<main(?:\s+id="main")?>\s*)', r'\1' + crumb + '\n\n  ', out, count=1)
 
     # 2. Related articles & next-step resource block right before <section class="author">
     rel_block = build_related_html(slug, topic)

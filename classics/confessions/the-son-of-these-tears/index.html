@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="The Son of These Tears: Augustine&#x27;s Confessions as a Web Comic | Word and Hope">
 <meta name="twitter:description" content="Episode 3 of 3. Augustine&#x27;s Confessions, Book 3, chapters 7 to 12, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.">
 <meta name="twitter:image" content="https://www.wordandhope.com/classics/confessions/the-son-of-these-tears/img/p02-1200.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -72,13 +73,20 @@ img{height:auto}
 .wide{max-width:1040px;margin:0 auto;padding:0 20px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule)}
-header.site .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--ink);text-decoration:none}
-nav a{font-family:var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--accent)}
-nav a.btn{background:var(--forest);color:var(--paper);padding:9px 16px;border-radius:0;font-weight:600}
-nav a.btn:hover{background:var(--accent);color:var(--paper)}
+.site-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+header.site{background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.site-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--ink)}
+nav.primary{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+nav.primary a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav.primary a:hover,nav.primary a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){
+  .site-head-row{padding-top:16px;padding-bottom:12px}
+  .brand{font-size:23px}
+  nav.primary{width:100%;gap:2px 18px;font-size:14px}
+  nav.primary a{white-space:nowrap;padding:7px 0}
+}
 
 /* hero */
 .hero{padding:64px 0 32px}
@@ -129,19 +137,27 @@ details p{margin:10px 0 0;color:var(--ink)}
 .stickybar[hidden]{display:none}
 .stickybar .cta{margin:0;font-size:17px;padding:10px 22px}
 .stickytext{font-family:var(--serif);font-size:18px}
-nav a[aria-current]{border-bottom:1px solid var(--accent)}
 .small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 
-footer.site{margin-top:72px;background:var(--forest);padding:48px 0 96px;font-size:15px;color:#c9d3cd}
-footer.site .wide{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer.site h3{font-family:var(--serif);font-weight:500;color:#f1eee6;font-size:20px;margin:0 0 6px}
-footer.site a{color:#f1eee6}
-footer.site .small{color:#c9d3cd}
-footer.site ul{list-style:none;margin:0;padding:0}
-footer.site li{margin:4px 0}
+footer.site{margin-top:72px;background:var(--forest);color:#c9d3cd;padding:52px 0 96px;font-size:16px}
+footer.site a{color:#f1eee6;text-decoration:none}
+footer.site a:hover{color:var(--brass);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:26px;color:#f1eee6;margin:0 0 14px;line-height:1.1}
+.foot-desc{max-width:44ch;margin:0 0 18px;line-height:1.6;color:#c9d3cd}
+.foot-contact{margin:0;font-family:var(--sans);font-size:14px}
+.foot-h{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:4px 0 14px}
+.foot-list{list-style:none;margin:0;padding:0;font-size:16px}
+.foot-list li{margin:0 0 9px;line-height:1.4}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(241,238,230,.22);
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:#c9d3cd;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-grid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   body{font-size:17px}
-  nav a{margin-left:12px;font-size:13.5px}
   .stickytext{display:none}
   .stickybar .cta{width:100%;text-align:center}
   .box{padding:20px}
@@ -184,12 +200,25 @@ nav.epnav span.gap{flex:1 1 0}
 .booklist li{margin:.3em 0}
 @media (max-width:520px){.booklist{columns:1}}
 .totop{font-family:var(--sans);font-size:13px;text-align:right;margin:.4em 0 0}
+footer.site{padding:52px 0 32px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<header class="site">
+  <div class="site-wrap site-head-row">
+    <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="/#topics">Topics</a>
+      <a href="/library">Articles</a>
+      <a href="/classics/" aria-current="page">Classics</a>
+      <a href="/printables">Printables</a>
+      <a href="/topics/pastors">For Pastors</a>
+      <a href="/counseling">Counseling</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; Book 3, Episode 3</p>
 <section class="hero" style="padding:28px 0 20px"><p class="kicker">Episode 3 of 3 &middot; Book 3, chapters 7 to 12</p>
@@ -244,9 +273,36 @@ nav.epnav span.gap{flex:1 1 0}
 <script src="/assets/signup.js?v=lib2" defer></script>
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p><p><span class="n">Panel 1.</span> Title card: Confessions, Book 3, Episode 3, The Son of These Tears. A recap of the story so far.<br>Book 3, Episode 3: The Son of These Tears<br>Previously<br>Augustine is a bishop writing his life as a prayer to God. At eighteen, a book by Cicero set him on fire for wisdom, and a sect called the Manichees caught him. Now he argues for them.<br>Retold in plain modern English from Book 3, part 3 of 3.<br>Scroll down to begin.</p><p><span class="n">Panel 2.</span> The bishop at his desk by lamplight, rubbing his forehead with a rueful wince, as if remembering his own foolishness..<br>Augustine: They asked clever questions, and I thought I was moving toward the truth.</p><p><span class="n">Panel 3.</span> A sunlit public courtyard: young Augustine, standing confidently facing an older plainly dressed Christian man in a brown tunic, a simple tradesman with rough hands, while a crowd of onlookers gathers in a half circle to watch.<br>Narrator: He became one of the sect&#x27;s sharpest debaters, and he took on ordinary believers in public.</p><p><span class="n">Panel 4.</span> Young Augustine, mid-argument, one finger raised, leaning forward with a sharp clever smile, pressing his point at an older man in a brown tunic who stands flustered.<br>Speech: If God made everything, where does evil come from?</p><p><span class="n">Panel 5.</span> The crowd in a sunlit courtyard laughing loudly, while the older plainly dressed Christian man in a brown tunic looks down, embarrassed. young Augustine grins at the crowd with his arms spread.<br>Speech: Does your God have a body? Hair? Fingernails?</p><p><span class="n">Panel 6.</span> The older Christian man in a brown tunic walking away through the crowd with his head bowed, while young Augustine smirks and his young friends clap him on the shoulder.<br>Speech: Abraham had many wives. David killed men. You call them righteous?</p><p><span class="n">Panel 7.</span> The bishop at his desk by lamplight, looking down at the page with a regretful, humble expression, his pen set down..<br>Augustine: I did not yet know that evil is not a thing at all, only good gone missing. Or that you are spirit, not a body.</p><p><span class="n">Panel 8.</span> In a Roman armory, a puzzled burly middle-aged man in a plain brown tunic sits on a bench trying to push a bronze Roman soldier&#x27;s helmet onto his bare foot as if it were a shoe.<br>Augustine: I judged the old fathers by the habits of my own day. Like a man who puts a helmet on his foot and complains it does not fit.</p><p><span class="n">Panel 9.</span> Young Augustine, offering a basket of figs with respectful eagerness to the gaunt clean-shaven Manichee holy man in a pure white robe and tall white cap, who receives it solemnly in a plain room.<br>Narrator: The sect&#x27;s holy men, the Elect, ate special foods to set free the light trapped inside. Followers like Augustine brought the food.</p><p><span class="n">Panel 10.</span> A single ripe purple fig resting in an open young man&#x27;s palm, with a single small drop of milky white sap on its broken stem like a tear.<br>Augustine: I believed a fig wept when it was picked, and its mother tree cried tears of milk.</p><p><span class="n">Panel 11.</span> The bishop at his desk by lamplight, shaking his head with a small embarrassed smile at his own past foolishness..<br>Augustine: I thought a fig deserved more mercy than a hungry man.</p><p><span class="n">Panel 12.</span> Monica in her widow&#x27;s veil, standing in the doorway of a modest home in a small hill town at evening, one hand on the door frame blocking the way, her eyes wet but her face firm.<br>Narrator: Back home, Monica could not bear to hear him mock her faith. She would not even share a table with him.</p><p><span class="n">Panel 13.</span> Monica in her widow&#x27;s veil, kneeling alone on a stone floor at night in prayer, her hands raised, tears falling from her face onto the floor, a small oil lamp beside her.<br>Augustine: She wept for me more than mothers weep over a dead child. She could see the death I was in.</p><p><span class="n">Panel 14.</span> In a dream, Monica in her widow&#x27;s veil, standing alone on a long straight strip of plain wood like a carpenter&#x27;s measuring rule that stretches into soft grey dawn light, with mist all around. Her head is bowed in grief.<br>Narrator: Then Monica had a dream. She was standing on a wooden ruler, full of grief.</p><p><span class="n">Panel 15.</span> In the same misty grey dawn dream, a cheerful young man in a plain white tunic walks toward Monica in her widow&#x27;s veil, who stands on the long wooden rule, her face wet with tears. He is smiling kindly.<br>Speech: Why do you weep every day?<br>Speech: For my son. He is lost.</p><p><span class="n">Panel 16.</span> The cheerful young man in a plain white tunic gently pointing beside Monica in her widow&#x27;s veil on the long wooden rule in the misty dawn dream, his face kind and confident. She is starting to turn to look.<br>Speech: Look. Where you are, there he is too.</p><p><span class="n">Panel 17.</span> In the misty dawn dream, Monica in her widow&#x27;s veil, turning to see young Augustine standing right beside her on the same long wooden rule. Her face fills with astonished joy. He looks ahead calmly.</p><p><span class="n">Panel 18.</span> A plain table in a modest home in morning light, bread and a jug on it. Monica in her widow&#x27;s veil, leaning forward, earnestly telling something.<br>Narrator: She told him the dream.<br>Speech: So it means you will end up where I am!<br>Speech: No. It did not say where he is, you are. It said where you are, he is.</p><p><span class="n">Panel 19.</span> Young Augustine, at the breakfast table, his smirk gone, caught off guard and quietly struck by what he just heard.<br>Augustine: Her answer moved me more than the dream. She saw at once what I had missed.</p><p><span class="n">Panel 20.</span> The years pass: in the foreground Monica in her widow&#x27;s veil, praying at a window; behind her through the window a road where a slightly older Augustine in a blue tunic walks away with a satchel; dry autumn leaves and a bare branch.<br>Narrator: She let him eat at her table again. Nine more years would pass.<br>Augustine: I lay in that deep mud. I tried to rise and fell harder.</p><p><span class="n">Panel 21.</span> Monica in her widow&#x27;s veil, at the open door of a simple house, clasping her hands and pleading with the old white-bearded bishop, who listens with a kind face.<br>Narrator: Monica went to a bishop who knew the Scriptures well, and begged him to talk her son out of his errors.</p><p><span class="n">Panel 22.</span> The old white-bearded bishop, one hand raised gently but firmly, refusing, his face kind but resolute. A plain room with a shelf of codices behind him.<br>Speech: He is not ready. He is too proud of something new. Leave him alone for a while. Just pray for him. He will find the error himself by reading.</p><p><span class="n">Panel 23.</span> The old white-bearded bishop, looking off to the side, remembering his own youth, a faint knowing smile, one hand on a stack of old books.<br>Speech: My own mother gave me to the Manichees when I was a boy. I read their books and saw through them myself.</p><p><span class="n">Panel 24.</span> Monica in her widow&#x27;s veil, weeping openly and reaching out with both hands, while the old white-bearded bishop, a little exasperated but softening, puts a gentle hand on her shoulder.<br>Speech: Go now, and God bless you. The son of these tears cannot be lost.</p><p><span class="n">Panel 25.</span> Monica in her widow&#x27;s veil, walking out of a doorway into bright daylight in a sunny street, her hands pressed to her heart, tears on her face but her eyes shining with hope.<br>Augustine: She took it as if it had come from heaven.</p><p><span class="n">Panel 26.</span> The bishop at his desk by lamplight, his pen laid down, clear wet tears running down both cheeks and glistening in the lamplight, his eyes shining, his face full of gratitude and love as he remembers his mother.<br>Augustine: She was right, Lord. You heard her.</p><p><span class="n">Panel 27.</span> Pause card with three questions for reflection.<br>Pause<br>Augustine won arguments and lost his way. When has being clever kept you from the truth?<br>Monica would not let her clever son twist what God had shown her. What promise of God do you need to hold on to just as it is?<br>Someone wept for Augustine for years before he knew it. Who prayed for you? Who are you praying for like that?<br>Next: Book 4, Augustine the teacher, and the friend he lost.</p></details></div>
 </main>
-<footer class="site"><div class="wide">
-<div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
-</div></footer>
+<footer class="site">
+  <div class="site-wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Word and Hope</p>
+        <p class="foot-desc">Bible-based articles, printables, and pastoral answers from Matthew Schaefer, pastor at First Baptist Church of Wellston.</p>
+        <p class="foot-contact"><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Read</h3>
+        <ul class="foot-list">
+          <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
+          <li><a href="/printables">Free printables</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Books &amp; Ministry</h3>
+        <ul class="foot-list">
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
+          <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
+          <li><a href="/fasting-book/">The fasting book</a></li>
+          <li><a href="/partner">Support this ministry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Retold from Augustine, <em>Confessions</em> (public domain).</span>
+    </div>
+  </div>
+</footer>
 </body></html>

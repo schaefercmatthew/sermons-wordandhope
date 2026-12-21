@@ -12,8 +12,10 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
-      - name: Rebuild the front page and topic pages
-        run: python3 scripts/build_pages.py
+      - name: Rebuild the front page, topic pages, and served sitemap
+        run: |
+          python3 scripts/build_pages.py
+          python3 scripts/update_site.py backfill
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
