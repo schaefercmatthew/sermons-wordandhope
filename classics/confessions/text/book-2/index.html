@@ -48,14 +48,18 @@
 }</script>
 <style>
 :root{
-  --paper:#f1eee6; --ink:#1c2b27; --accent:#a8532f; --rule:#cdc6b6;
-  --muted:#4f5f59; --card:#dfe5da; --forest:#1f3a34; --brass:#d2a54a;
+  --paper:#f1eee6; --ink:#1c2b27; --accent:#944422; --rule:#cdc6b6;
+  --muted:#4b5a54; --card:#dfe5da; --forest:#1f3a34; --brass:#d2a54a;
   --serif:'Newsreader',Georgia,serif; --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:200;background:#12241f;color:#f1eee6!important;font-family:var(--sans);font-size:14px;font-weight:600;padding:12px 18px;text-decoration:none;border:2px solid var(--brass)}
+.skip-link:focus{left:12px;outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 img,video,iframe{max-width:100%;display:block}
 img{height:auto}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
@@ -177,9 +181,10 @@ nav.epnav span.gap{flex:1 1 0}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
-<main>
+<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<main id="main">
 <div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; <a href="/classics/confessions/">Confessions</a> &rsaquo; <a href="/classics/confessions/text/">Plain-English text</a> &rsaquo; Book 2</p>
 <section class="hero" style="padding:28px 0 12px"><p class="kicker">Augustine, Confessions &middot; Book 2 of 13</p>
 <h1>Confessions, Book 2</h1>
@@ -222,20 +227,23 @@ nav.epnav span.gap{flex:1 1 0}
 </div>
 <nav class="epnav" aria-label="Books (bottom)"><a class="prev" href="/classics/confessions/text/book-1/" rel="prev" title="Book 1">&lsaquo; Book 1</a><a class="next" href="/classics/confessions/text/book-3/" rel="next" title="Book 3">Book 3 &rsaquo;</a></nav>
 <div class="wrap"><p class="endnote"><a href="/classics/confessions/text/">All 13 books</a></p></div>
-<link rel="stylesheet" href="/assets/signup.css?v=wb2">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="downloads"><div class="wh-in">
 <div class="wh-copy"><p class="wh-kicker">Free downloads</p>
 <h2>Get the printable guides</h2>
 <p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the link to my free library. It has the Reading Companion for each book we have finished, with a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a short reading plan, along with my other printables.</p></div>
-<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<div class="wh-act"><form novalidate>
+<div class="wh-fields"><label for="wh-email-conf" class="sr-only">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-fine-conf"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-conf-consent"><input id="wh-email-conf-consent" type="checkbox" required><span>I agree to receive the requested free guides and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p></div>
+<p class="wh-fine" id="wh-fine-conf">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p></div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 </main>
 <footer class="site"><div class="wide">
 <div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
 <div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope. Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
+<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
 </div></footer>
 </body></html>

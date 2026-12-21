@@ -14,7 +14,7 @@ sys.path.insert(0, "scripts")
 from build_pages import CSS_V, FONTS, MARRIAGE_ENDPOINT, FASTING_ENDPOINT, signup_block, marriage_signup, fasting_signup  # noqa: E402
 
 home = open("pages/home.html", encoding="utf-8").read()
-HEADER = re.search(r'<header class="site">.*?</header>', home, re.S).group(0)
+HEADER = re.search(r'<a class="skip-link"[^>]*>.*?</a>\s*<header class="site">.*?</header>', home, re.S).group(0)
 FOOTER = re.search(r'<footer class="site">.*?</footer>', home, re.S).group(0)
 CSS = f'''<link rel="stylesheet" href="/assets/base.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/hub.css?v={CSS_V}">
@@ -27,8 +27,9 @@ def restyle(s):
     s, n = re.subn(r'(?:<link rel="stylesheet" href="/assets/(?:base|hub|article)\.css[^"]*">\s*)+',
                    lambda m: CSS + "\n", s, count=1)
     assert n == 1, "no stylesheet links"
-    s, n = re.subn(r'<header class="site">.*?</header>', lambda m: HEADER, s, count=1, flags=re.S)
+    s, n = re.subn(r'(?:<a class="skip-link"[^>]*>.*?</a>\s*)?<header class="site">.*?</header>', lambda m: HEADER, s, count=1, flags=re.S)
     assert n == 1, "no header"
+    s = re.sub(r'<main(?:\s+id="main")?>', '<main id="main">', s, count=1)
     s, n = re.subn(r'<footer class="site">.*?</footer>', lambda m: FOOTER, s, count=1, flags=re.S)
     assert n == 1, "no footer"
     s = re.sub(r'(<div class="top-back-link">\s*<a href=")/(">)&larr; All Articles', r'\1/library\2&larr; All articles', s)

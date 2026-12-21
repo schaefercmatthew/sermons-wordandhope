@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb4">
-<link rel="stylesheet" href="/assets/hub.css?v=wb4">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free printables", "url": "https://www.wordandhope.com/printables", "isPartOf": {"@type": "WebSite", "name": "Word and Hope", "url": "https://www.wordandhope.com"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -35,14 +36,14 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap topic-head">
   <p class="kicker">Free printables</p>
   <h1>Printables for the week</h1>
   <p class="deck">One-page sheets to use with your Bible open, one for each topic. They are all in one free library. Enter your email once and I will send you the link, and you can download every sheet.</p>
 </div>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb4">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="printables-top"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable library</p>
@@ -50,12 +51,15 @@
 <p>Seven one-page sheets for your Bible study, plus the Reading Companions for Augustine's Confessions, all in one place. Enter your email once and I will send you the link. New printables are added to the same page.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-printables-top" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-printables-top" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-printables-top" class="sr-only">Email address</label><input id="wh-email-printables-top" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-printables-top-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-printables-top-consent"><input id="wh-email-printables-top-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
+<p class="wh-fine" id="wh-email-printables-top-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="block">
@@ -133,7 +137,7 @@
   </div>
 </section>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb4">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="printables-bottom"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable library</p>
@@ -141,12 +145,15 @@
 <p>Seven one-page sheets for your Bible study, plus the Reading Companions for Augustine's Confessions, all in one place. Enter your email once and I will send you the link. New printables are added to the same page.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-printables-bottom" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-printables-bottom" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-printables-bottom" class="sr-only">Email address</label><input id="wh-email-printables-bottom" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-printables-bottom-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-printables-bottom-consent"><input id="wh-email-printables-bottom-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
+<p class="wh-fine" id="wh-email-printables-bottom-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="block band-sage">
@@ -186,12 +193,14 @@
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>

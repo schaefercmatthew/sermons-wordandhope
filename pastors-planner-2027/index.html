@@ -22,14 +22,18 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f1eee6; --ink:#1c2b27; --accent:#a8532f; --rule:#cdc6b6;
-  --muted:#4f5f59; --card:#dfe5da; --forest:#1f3a34; --brass:#d2a54a;
+  --paper:#f1eee6; --ink:#1c2b27; --accent:#944422; --rule:#cdc6b6;
+  --muted:#4b5a54; --card:#dfe5da; --forest:#1f3a34; --brass:#d2a54a;
   --serif:'Newsreader',Georgia,serif; --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:200;background:#12241f;color:#f1eee6!important;font-family:var(--sans);font-size:14px;font-weight:600;padding:12px 18px;text-decoration:none;border:2px solid var(--brass)}
+.skip-link:focus{left:12px;outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 img,video,iframe{max-width:100%;display:block}
 img{height:auto}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
@@ -252,11 +256,11 @@ footer.site li{margin:4px 0}
 </script>
 </head>
 <body>
-
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wide">
     <a class="brand" href="/">Word and Hope</a>
-    <nav>
+    <nav aria-label="Primary">
       <a href="/library">Articles</a>
       <a href="/topics/pastors">For Pastors</a>
       <a href="/pastors-planner-2027/" aria-current="page">Pastor&rsquo;s Planner</a>
@@ -265,7 +269,7 @@ footer.site li{margin:4px 0}
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <p class="kicker">Ministry Resources</p>
@@ -325,7 +329,7 @@ footer.site li{margin:4px 0}
 <p class="cta-row"><a class="cta" href="https://www.etsy.com/listing/4581257320/pastors-planner-2027-digital-ministry" rel="noopener">Get the 2027 planner</a><span class="small">Instant digital download &middot; 154 pages &middot; for GoodNotes and PDF apps</span></p>
 
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb2">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" style="margin:40px 0" data-ok="Almost there. Check your email and confirm your address, and the sample will follow." id="free-sample" data-endpoint="https://assets.mailerlite.com/jsonp/2843084/forms/207132074914612335/subscribe"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free sample</p>
@@ -333,12 +337,15 @@ footer.site li{margin:4px 0}
 <p>The cover, Home, the first week of January, and its Sermon Prep page, with the tabs linked the same way as the full planner. Import it into GoodNotes or Notability and tap around. Enter your email and I will send it to you.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-planner-sample" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-planner-sample" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send it to me</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-planner-sample" class="sr-only">Email address</label><input id="wh-email-planner-sample" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-fine-planner-sample"><button type="submit">Email me the free sample</button></div>
+<label class="wh-consent" for="wh-email-planner-sample-consent"><input id="wh-email-planner-sample-consent" type="checkbox" required><span>I agree to receive the free planner sample and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>
+<p class="wh-fine" id="wh-fine-planner-sample">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=wb2" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 <div class="video">
   <video controls muted playsinline preload="metadata" poster="img/hero.jpg">
@@ -414,7 +421,7 @@ footer.site li{margin:4px 0}
 </details>
 <details>
   <summary>Can I get a refund?</summary>
-  <p>Because it is an instant digital download, all sales are final. If something is wrong with your file, write to me and I will make it right.</p>
+  <p>Because it is an instant digital download, all sales are final. If something is wrong with your file or you accidentally bought twice, write to me and I will make it right. See our full <a href="/refunds">Refund Policy</a>.</p>
 </details>
 
 <p class="cta-row"><a class="cta" href="https://www.etsy.com/listing/4581257320/pastors-planner-2027-digital-ministry" rel="noopener">Get the Pastor&rsquo;s Planner 2027</a><span class="small">Instant digital download &middot; 154 pages &middot; for GoodNotes and PDF apps</span></p>
@@ -448,7 +455,8 @@ footer.site li{margin:4px 0}
       </ul>
     </div>
     <div style="max-width:320px">
-      <p class="small">&copy; 2026 Word and Hope. Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway.</p>
+      <p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p>
+      <p class="small">Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway.</p>
     </div>
   </div>
 </footer>

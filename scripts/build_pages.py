@@ -14,7 +14,7 @@ SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
 # Workbook direction (Dec 2026): Newsreader + IBM Plex Sans. Bump CSS_V when the stylesheets change.
-CSS_V = "wb4"
+CSS_V = "wb5"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
 
 def load(p):
@@ -60,7 +60,8 @@ def head(title, desc, path, extra=""):
 <body>
 '''
 
-HEADER = '''<header class="site">
+HEADER = '''<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
     <nav class="primary" aria-label="Primary">
@@ -73,7 +74,7 @@ HEADER = '''<header class="site">
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 '''
 
 def footer():
@@ -102,12 +103,14 @@ def footer():
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>
@@ -176,14 +179,16 @@ def page(path, title, desc, body, extra=""):
           head(title, desc, "/" + path.replace(".html", "").replace("home", "").lstrip("/"), extra) + HEADER + body + footer())
 
 # ---------------- Home ----------------
-SIGNUP_V = "lib1"
+SIGNUP_V = "lib2"
 # One MailerLite form and one welcome email serve every printable. The email links to the unlisted /free-library page.
 LIB_ASK = "Enter your email and I will send you the link to my free printable library, which includes this one."
 
 def signup_block(kicker="Free printable", title="Anxiety and Philippians 4",
                  desc="One sheet, front and back, with five short steps and room to write out your answers. " + LIB_ASK,
-                 endpoint=None, uid="wh-email", also="", sid="free-printable", button="Send me the link"):
+                 endpoint=None, uid="wh-email", also="", sid="free-printable", button="Email me the free library link"):
     ep = f' data-endpoint="{endpoint}"' if endpoint else ""
+    cid = f"{uid}-consent"
+    fid = f"{uid}-fine"
     return f'''<!-- wh-signup -->
 <link rel="stylesheet" href="/assets/signup.css?v={CSS_V}">
 <section class="wh-signup" id="{sid}"{ep}><div class="wh-in">
@@ -193,9 +198,12 @@ def signup_block(kicker="Free printable", title="Anxiety and Philippians 4",
 <p>{desc}</p>
 </div>
 <div class="wh-act">
-<form><label for="{uid}" style="position:absolute;left:-9999px">Email address</label><input id="{uid}" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">{button}</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="{uid}" class="sr-only">Email address</label><input id="{uid}" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="{fid}"><button type="submit">{button}</button></div>
+<label class="wh-consent" for="{cid}"><input id="{cid}" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>{also}
+<p class="wh-fine" id="{fid}">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p>{also}
 </div>
 </div></section>
 <script src="/assets/signup.js?v={SIGNUP_V}" defer></script>
@@ -223,7 +231,7 @@ def planner_sample_signup(sid="free-sample"):
     """Free five-page sample of the Pastor's Planner 2027 (PDF from scripts/make_planner_sample.py)."""
     return signup_block("Free sample", "Try five pages first",
         "The cover, Home, the first week of January, and its Sermon Prep page, with the tabs linked the same way as the full planner. Import it into GoodNotes or Notability and tap around. Enter your email and I will send it to you.",
-        PLANNER_SAMPLE_ENDPOINT, "wh-email-planner-sample", sid=sid, button="Send it to me").replace(
+        PLANNER_SAMPLE_ENDPOINT, "wh-email-planner-sample", sid=sid, button="Email me the free sample").replace(
         '<section class="wh-signup"', '<section class="wh-signup" data-ok="Almost there. Check your email and confirm your address, and the sample will follow."', 1)
 
 # One free printable per topic (besides anxiety and marriage above). PDFs come from scripts/make_printables.py.
@@ -283,7 +291,7 @@ def build_home():
 
 <section class="block">
   <div class="wrap feature" style="flex-direction:row-reverse">
-    <div class="feature-media"><a href="/classics/confessions/a-restless-heart/" tabindex="-1" aria-hidden="true"><img src="/classics/home-feature.webp" alt="" loading="lazy" width="1200" height="900"></a></div>
+    <div class="feature-media"><a href="/classics/confessions/a-restless-heart/" tabindex="-1" aria-hidden="true"><img src="/classics/home-feature.webp" alt="Illustrated panel from Augustine's Confessions web comic" loading="lazy" width="1200" height="900"></a></div>
     <div class="feature-text">
       <p class="kicker">Classics of the Faith</p>
       <h2 class="block-h">Augustine&rsquo;s <em>Confessions</em>, retold</h2>
@@ -297,7 +305,7 @@ def build_home():
   <div class="wrap latest">
     <div class="latest-media">
       <p class="kicker">Latest</p>
-      <a href="/{top["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="{big(top["image"], 1200)}" alt="" loading="lazy" width="1200" height="900"></a>
+      <a href="/{top["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="{big(top["image"], 1200)}" alt="Featured photo for {esc(top["title"])}" loading="lazy" width="1200" height="900"></a>
     </div>
     <div class="latest-text">
       <p class="latest-ref">{esc(top["scripture"])}</p>
@@ -311,7 +319,7 @@ def build_home():
 
 <section class="block">
   <div class="wrap feature">
-    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="" loading="lazy" width="1600" height="1600"></a></div>
+    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="The Pastor's Planner 2027 digital ministry planner displayed on a tablet" loading="lazy" width="1600" height="1600"></a></div>
     <div class="feature-text">
       <p class="kicker">For pastors</p>
       <h2 class="block-h">Planning a year of ministry?</h2>
@@ -416,7 +424,7 @@ def build_topic(t, planner=False):
       <h1>{esc(t["name"])}</h1>
       <p class="deck">{esc(t["intro"])}</p>
     </div>
-    <figure class="ph-photo"><img src="{big(arts[0]["image"], 1200)}" alt="" width="1200" height="900"></figure>
+    <figure class="ph-photo"><img src="{big(arts[0]["image"], 1200)}" alt="Topic header photograph for {esc(t["name"])}" width="1200" height="900"></figure>
   </div>
 </section>
 {extra_box and '<div class="wrap">'+extra_box+'</div>'}
@@ -438,7 +446,7 @@ def build_topic(t, planner=False):
     write(f'topics/{t["slug"]}.html', head(TOPIC_SEO[t["slug"]][0] + " | Word and Hope", TOPIC_SEO[t["slug"]][1], f'/topics/{t["slug"]}',
         f'<script type="application/ld+json">{ld}</script>') + HEADER + body + footer())
 
-# ---------------- Counseling / Contact / Partner / Privacy ----------------
+# ---------------- Counseling / Contact / Partner / Legal Policies ----------------
 COUNSELING_ISSUE_LINKS = {
     "Emotional and Mental Struggles": '<a href="/topics/anxiety-and-waiting">Anxiety &amp; waiting articles</a> &middot; <a href="/anxiety-workbook/">30-day workbook</a> &middot; <a href="/anxiety-printable">Free worksheet</a>',
     "Relational and Family Issues": '<a href="/topics/marriage">Marriage articles</a> &middot; <a href="/marriage-checkin">Weekly Marriage Check-In</a>',
@@ -465,7 +473,7 @@ def build_counseling():
       <p class="deck">{esc(c["hero"]["body"][0])}</p>
       <p class="hero-actions"><a class="btn" href="/contact">Reach out</a> <a class="btn-link" href="#availability">A note on availability</a></p>
     </div>
-    <figure class="ph-photo"><img src="/assets/counseling-hero.jpg" alt="" width="1200" height="1500"></figure>
+    <figure class="ph-photo"><img src="/assets/counseling-hero.jpg" alt="An open Bible turned to Matthew 5, the Sermon on the Mount, resting on a wooden desk" width="1200" height="1500"></figure>
   </div>
 </section>
 
@@ -482,12 +490,16 @@ def build_counseling():
     <h2 class="block-h left">Struggles biblical counseling addresses</h2>
     <p class="lead">{esc(c["issuesIntro"])}</p>
     <div class="issues">{issues}</div>
+    <div class="crisis-box" role="note" aria-label="Important pastoral care and emergency notice">
+      <p><strong>Pastoral care, not clinical or emergency services.</strong> Biblical counseling at Word and Hope is Christ-centered pastoral guidance from Scripture. Matthew Schaefer is a pastor, not a state-licensed clinical counselor, psychologist, or medical doctor, and this ministry does not diagnose or treat medical or psychiatric conditions.</p>
+      <p><strong>If you are in immediate crisis or considering self-harm:</strong> please call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, free and available 24/7 in the U.S. and Canada), call <strong>911</strong>, or go to the nearest emergency room. See our <a href="/terms">Terms &amp; Conditions</a> and <a href="/privacy">Privacy Policy</a> for full disclosures.</p>
+    </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap about">
-    <img class="portrait" src="/assets/matthew.jpg" alt="Matthew Schaefer" width="320" height="320" loading="lazy">
+    <img class="portrait" src="/assets/matthew.jpg" alt="Portrait of Matthew Schaefer" width="320" height="320" loading="lazy">
     <div class="prose">
       <p class="kicker">Your counselor</p>
       <h2 class="block-h left">{esc(c["counselor"]["name"])}</h2>
@@ -552,13 +564,17 @@ def build_contact():
   <p class="deck">Questions about an article, about counseling availability, or anything else.</p>
 </div>
 <section class="block"><div class="wrap narrow prose">
+  <div class="crisis-box" role="note" aria-label="Emergency notice">
+    <p><strong>Not for emergencies.</strong> This email form is not monitored 24/7 and cannot provide emergency medical or mental-health intervention. If you are in crisis, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) or call <strong>911</strong>.</p>
+  </div>
   <form id="contact-form" novalidate>
-    <label>Your name<input type="text" name="name" required></label>
-    <label>Your email<input type="email" name="email" required></label>
-    <label>Your message<textarea name="message" rows="6" required></textarea></label>
-    <p id="form-msg" role="status" class="form-msg"></p>
-    <button class="btn" type="submit">Send message</button>
-    <p class="fine">This form opens your email application with your message ready to send. Nothing is stored on this site. You can also email <a href="mailto:{em}">{em}</a> directly.</p>
+    <label for="contact-name">Your name<input id="contact-name" type="text" name="name" autocomplete="name" required aria-required="true"></label>
+    <label for="contact-email">Your email<input id="contact-email" type="email" name="email" autocomplete="email" required aria-required="true"></label>
+    <label for="contact-message">Your message<textarea id="contact-message" name="message" rows="6" required aria-required="true" aria-describedby="contact-hint"></textarea></label>
+    <label class="form-consent" for="contact-consent"><input id="contact-consent" type="checkbox" name="consent" required aria-required="true"><span>I understand this form opens my email application (nothing is stored on this website) and is not for emergency or clinical care, and I have read the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a>.</span></label>
+    <p id="form-msg" role="status" aria-live="polite" class="form-msg"></p>
+    <button class="btn" type="submit">Open email draft</button>
+    <p class="fine" id="contact-hint">We collect only what you choose to send. This button opens your email application with your message ready to send. Nothing is stored on this site. You can also email <a href="mailto:{em}">{em}</a> directly.</p>
   </form>
   <p class="fine" style="margin-top:32px;border-top:1px solid var(--rule);padding-top:20px">Looking for something specific? Read about <a href="/counseling">biblical counseling</a>, browse <a href="/library">all articles</a>, see the <a href="/printables">free printables</a>, or check out the <a href="/anxiety-workbook/">30-day anxiety workbook</a>.</p>
 </div></section>
@@ -566,9 +582,13 @@ def build_contact():
 document.getElementById('contact-form').addEventListener('submit', function(e){{
   e.preventDefault();
   var f=e.target, m=document.getElementById('form-msg');
-  if(!f.name.value||!f.email.value||!f.message.value){{ m.textContent='Please fill in your name, email, and a short message.'; return; }}
-  var s=encodeURIComponent('Message from '+f.name.value);
-  var b=encodeURIComponent('Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\n\\n'+f.message.value);
+  [f.name, f.email, f.message, f.consent].forEach(function(el){{ el.removeAttribute('aria-invalid'); }});
+  if(!f.name.value.trim()){{ f.name.setAttribute('aria-invalid','true'); f.name.focus(); m.textContent='Please enter your name.'; return; }}
+  if(!f.email.value.trim() || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(f.email.value.trim())){{ f.email.setAttribute('aria-invalid','true'); f.email.focus(); m.textContent='Please enter a valid email address.'; return; }}
+  if(!f.message.value.trim()){{ f.message.setAttribute('aria-invalid','true'); f.message.focus(); m.textContent='Please enter a short message.'; return; }}
+  if(!f.consent.checked){{ f.consent.setAttribute('aria-invalid','true'); f.consent.focus(); m.textContent='Please check the acknowledgment box before opening your email draft.'; return; }}
+  var s=encodeURIComponent('Message from '+f.name.value.trim());
+  var b=encodeURIComponent('Name: '+f.name.value.trim()+'\\nEmail: '+f.email.value.trim()+'\\n\\n'+f.message.value.trim());
   window.location.href='mailto:{em}?subject='+s+'&body='+b;
   m.textContent='Your email application should now be open with your message ready to send.';
 }});
@@ -592,20 +612,167 @@ def build_partner():
   <h2>Suggested amounts</h2><ul class="plain-list">{amounts}</ul>
   {sec(p["doreanPrinciple"])}{sec(p["whyNoCharge"])}{sec(p["whyNotStandardRate"])}
   <h2>{esc(p["generosity"]["heading"])}</h2>{paras(p["generosity"]["body"])}<ul class="plain-list">{gen}</ul>
-  <p class="more" style="margin-top:36px"><a href="/counseling">About biblical counseling</a> &nbsp;&middot;&nbsp; <a href="/contact">Get in touch</a> &nbsp;&middot;&nbsp; <a href="/library">Browse all articles</a></p>
+  <p class="more" style="margin-top:36px"><a href="/counseling">About biblical counseling</a> &nbsp;&middot;&nbsp; <a href="/refunds">Refund policy</a> &nbsp;&middot;&nbsp; <a href="/contact">Get in touch</a> &nbsp;&middot;&nbsp; <a href="/library">Browse all articles</a></p>
 </div></section>
 '''
     write("pages/partner.html", head("Support Word and Hope | Free Biblical Help Online", "Word and Hope offers biblical counseling and Bible articles on a donation basis. See how you can pray for and support this ministry.", "/partner", ldjson("WebPage", "Support Word and Hope", "/partner")) + HEADER + body + footer())
 
+POLICY_UPDATED = "December 20, 2026"
+
 def build_privacy():
     p = C["privacy"]
+    em = C["site"]["email"]
     pts = "".join(f"<li>{esc(x)}</li>" for x in p["points"])
-    body = f'''<div class="wrap narrow topic-head"><p class="kicker">Confidentiality</p><h1>{esc(p["heading"])}</h1></div>
+    body = f'''<div class="wrap narrow topic-head">
+  <p class="kicker">Privacy &amp; Confidentiality</p>
+  <h1>{esc(p["heading"])}</h1>
+  <p class="fine">Last updated: {POLICY_UPDATED} &middot; Operated by Matthew Schaefer (Word and Hope), Wellston, Ohio, USA</p>
+</div>
 <section class="block"><div class="wrap narrow prose">
-  <p>{esc(p["intro"])}</p><p>{esc(p["subIntro"])}</p><ol class="plain-list num">{pts}</ol><p>{esc(p["closing"])}</p>
+  <h2>1. Data minimization: what this website collects</h2>
+  <p>Word and Hope is designed to collect as little personal data as possible. You can read every article, Bible study page, and web comic without creating an account or entering any personal information.</p>
+  <ul class="plain-list">
+    <li><strong>Email signups (free printables &amp; samples):</strong> When you voluntarily check the consent box and submit a signup form, we collect <em>only your email address</em> so we can send you the requested free library link, reading companions, or planner sample and occasional updates from Word and Hope. Email signups use double opt-in and are processed by MailerLite. You can unsubscribe in one click at the bottom of any email.</li>
+    <li><strong>Contact page:</strong> The <a href="/contact">contact form</a> opens your own email application; this website does not store form submissions on a server. If you email <a href="mailto:{em}">{em}</a>, we keep your email correspondence only as long as needed to reply or provide requested pastoral care.</li>
+    <li><strong>Purchases &amp; donations:</strong> Digital downloads are purchased through Etsy, and books are purchased through Amazon. We do not collect or see your credit card or payment details.</li>
+  </ul>
+
+  <h2>2. Hosting, third-party services, and tracking</h2>
+  <p>This website does not run Google Analytics, advertising pixels, or behavioral tracking. See our <a href="/cookies">Cookie Policy</a> for details.</p>
+  <ul class="plain-list">
+    <li><strong>Cloudflare Pages:</strong> Hosts this website and processes standard technical connection data (such as IP address and request headers) to deliver pages securely and protect against abuse.</li>
+    <li><strong>MailerLite:</strong> Processes email addresses submitted through our signup forms and manages confirmations and unsubscribes.</li>
+    <li><strong>Google Fonts:</strong> Delivers typography stylesheets used on our pages, which sends a standard web request to Google servers.</li>
+    <li><strong>Embedded media &amp; external links:</strong> The Pastor&rsquo;s Planner page includes a privacy-enhanced YouTube embed (<code>youtube-nocookie.com</code>) and a preview video hosted on Etsy&rsquo;s media CDN. Links to Etsy, Amazon, and SermonAudio take you to third-party sites governed by their own privacy policies.</li>
+  </ul>
+
+  <h2>3. Biblical counseling confidentiality &amp; legal exceptions</h2>
+  <p>{esc(p["intro"])}</p>
+  <p>{esc(p["subIntro"])}</p>
+  <ol class="plain-list num">{pts}</ol>
+  <p><strong>Legal reporting obligations:</strong> In addition to biblical principles, Matthew Schaefer complies with applicable Ohio and federal law, including mandatory reporting of known or suspected abuse or neglect of a child or vulnerable adult (such as Ohio Revised Code &sect; 2151.421), credible threats of imminent harm to yourself or others, or valid court orders.</p>
+  <p><strong>Video session recordings:</strong> Online counseling sessions are recorded only with your prior written consent. You may decline recording at any time. If you consent to recording for pastoral review, recordings are stored securely, are never shared publicly, and will be deleted upon your written request.</p>
+  <p>{esc(p["closing"])}</p>
+
+  <h2>4. Your privacy rights &amp; data deletion</h2>
+  <p>Regardless of where you live (including U.S. states with consumer privacy laws and the EU/UK), we never sell or rent your personal information. You may ask at any time to see what email or correspondence data we hold about you, correct it, or have it permanently deleted by emailing <a href="mailto:{em}">{em}</a>.</p>
+
+  <h2>5. Children&rsquo;s privacy</h2>
+  <p>This website is not directed to children under 13, and we do not knowingly collect personal information from anyone under 13. If you believe a child has submitted an email address here, please email <a href="mailto:{em}">{em}</a> and we will delete it promptly.</p>
+
+  <p class="more" style="margin-top:36px"><a href="/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp; <a href="/cookies">Cookie Policy</a> &nbsp;&middot;&nbsp; <a href="/refunds">Refund Policy</a></p>
 </div></section>
 '''
-    write("pages/privacy.html", head("Privacy Policy | Word and Hope", "How Word and Hope handles your email address, counseling information, and site data, and what stays confidential.", "/privacy", ldjson("WebPage", "Privacy Policy", "/privacy")) + HEADER + body + footer())
+    write("pages/privacy.html", head("Privacy Policy | Word and Hope", "How Word and Hope handles your email address, counseling confidentiality, third-party services, and your privacy rights.", "/privacy", ldjson("WebPage", "Privacy Policy", "/privacy")) + HEADER + body + footer())
+
+def build_terms():
+    em = C["site"]["email"]
+    body = f'''<div class="wrap narrow topic-head">
+  <p class="kicker">Legal</p>
+  <h1>Terms &amp; Conditions</h1>
+  <p class="fine">Last updated: {POLICY_UPDATED} &middot; Word and Hope (www.wordandhope.com)</p>
+</div>
+<section class="block"><div class="wrap narrow prose">
+  <div class="crisis-box" role="note" aria-label="Emergency and non-medical notice">
+    <p><strong>Not medical, psychiatric, or emergency care.</strong> All articles, workbooks, printables, books, and biblical counseling offered through Word and Hope are Christian pastoral and educational resources grounded in Scripture. Matthew Schaefer is a pastor, not a licensed physician, clinical psychologist, psychiatrist, or state-licensed professional counselor. Nothing on this site is medical advice, clinical psychotherapy, or a substitute for professional medical or mental-health care.</p>
+    <p><strong>In an emergency:</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline), call <strong>911</strong>, or go to your nearest emergency room.</p>
+  </div>
+
+  <h2>1. Acceptance of these terms</h2>
+  <p>By using www.wordandhope.com (&ldquo;Word and Hope&rdquo;), downloading free printables, or purchasing digital resources linked from this site, you agree to these Terms &amp; Conditions and our <a href="/privacy">Privacy Policy</a>.</p>
+
+  <h2>2. Pastoral, educational, and health disclaimers</h2>
+  <p>Content on this site reflects Christian biblical teaching for spiritual growth and personal reflection. Outcomes vary for every person, and no particular emotional, relational, or spiritual result is guaranteed.</p>
+  <p><strong>Fasting notice:</strong> Articles, printables, and books on biblical fasting are for spiritual instruction only. Fasting is not appropriate for everyone, including pregnant or nursing women, children, people with a history of eating disorders, or anyone managing a medical condition or taking medication. Consult a qualified healthcare provider before fasting.</p>
+
+  <h2>3. Intellectual property &amp; usage licenses</h2>
+  <ul class="plain-list">
+    <li><strong>Site writing &amp; Classics adaptations:</strong> Unless otherwise noted, all articles, guides, plain-English retellings, and original illustrations on Word and Hope are owned by Matthew Schaefer. You may quote brief excerpts with attribution and a link back to www.wordandhope.com.</li>
+    <li><strong>Free printables:</strong> Free one-page worksheets in the Word and Hope printable library are licensed for personal and local church use (you may print and share copies freely without selling or modifying them).</li>
+    <li><strong>Paid digital workbooks &amp; planners:</strong> Paid PDFs (including <em>The Pastor&rsquo;s Planner 2027</em>, <em>Steadfast in the Valley</em>, and <em>Rooted in Peace</em>) are licensed for <strong>individual personal use only</strong>. You may print copies for your own personal study, and you may not resell, redistribute, upload publicly, or share the digital files with others. Pastors, small groups, and counselors seeking multi-copy church licenses may email <a href="mailto:{em}">{em}</a>.</li>
+    <li><strong>Scripture quotations:</strong> Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</li>
+  </ul>
+
+  <h2>4. Affiliate links, Etsy sales, and donations</h2>
+  <p><strong>Amazon Associates disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Links to recommended books on Amazon may earn a small commission at no extra cost to you.</p>
+  <p><strong>Etsy purchases &amp; refunds:</strong> Digital workbooks and planners are sold and delivered through Etsy. See our <a href="/refunds">Refund Policy</a> for full details.</p>
+  <p><strong>Donations:</strong> Counseling is offered free of charge on a voluntary donation basis. Matthew Schaefer and Word and Hope are not a registered 501(c)(3) nonprofit organization, so gifts are not tax-deductible and no tax receipts can be issued.</p>
+
+  <h2>5. External links</h2>
+  <p>This site links to external websites (such as Etsy, Amazon, SermonAudio, and YouTube). Word and Hope is not responsible for the content, availability, or privacy practices of external sites.</p>
+
+  <h2>6. Disclaimer of warranties &amp; limitation of liability</h2>
+  <p>This website and all resources are provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo; without warranties of any kind, express or implied. To the fullest extent permitted by law, Matthew Schaefer and Word and Hope are not liable for any indirect, incidental, consequential, or special damages arising from your use of this website or its resources.</p>
+
+  <h2>7. Governing law &amp; contact</h2>
+  <p>These terms are governed by the laws of the State of Ohio, United States, without regard to conflict-of-law rules. Questions about these terms may be sent to <a href="mailto:{em}">{em}</a>.</p>
+
+  <p class="more" style="margin-top:36px"><a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/cookies">Cookie Policy</a> &nbsp;&middot;&nbsp; <a href="/refunds">Refund Policy</a></p>
+</div></section>
+'''
+    write("pages/terms.html", head("Terms & Conditions | Word and Hope", "Terms of use, pastoral care and health disclaimers, digital product licenses, affiliate disclosures, and governing law for Word and Hope.", "/terms", ldjson("WebPage", "Terms & Conditions", "/terms")) + HEADER + body + footer())
+
+def build_cookies():
+    em = C["site"]["email"]
+    body = f'''<div class="wrap narrow topic-head">
+  <p class="kicker">Transparency</p>
+  <h1>Cookie &amp; Storage Policy</h1>
+  <p class="fine">Last updated: {POLICY_UPDATED} &middot; Word and Hope (www.wordandhope.com)</p>
+</div>
+<section class="block"><div class="wrap narrow prose">
+  <h2>1. Short version: we do not track you</h2>
+  <p>Word and Hope does <strong>not</strong> use Google Analytics, Meta/Facebook pixels, advertising networks, cross-site trackers, or first-party marketing cookies. Because we do not set non-essential tracking or advertising cookies, we do not display an intrusive cookie popup banner.</p>
+
+  <h2>2. Browser storage used on this site</h2>
+  <ul class="plain-list">
+    <li><strong>Strictly functional local storage:</strong> Our Greek vocabulary practice game (<a href="/vocabula-fidei">Vocabula Fidei</a>) uses your browser&rsquo;s <code>localStorage</code> solely to save your own study progress on your device. That data never leaves your browser and is not sent to any server.</li>
+  </ul>
+
+  <h2>3. Third-party services and embedded media</h2>
+  <p>A few pages load standard third-party resources that may process basic technical information (such as your IP address) under their own policies:</p>
+  <ul class="plain-list">
+    <li><strong>Cloudflare Pages:</strong> Serves our site and may apply strictly necessary security measures (such as bot/DDoS protection) to keep the site available.</li>
+    <li><strong>Google Fonts:</strong> Serves the Newsreader and IBM Plex Sans fonts used across the site.</li>
+    <li><strong>YouTube (privacy-enhanced mode):</strong> The <a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a> page embeds a walkthrough video using <code>youtube-nocookie.com</code>. According to YouTube, privacy-enhanced mode does not set cookies until you choose to play the video.</li>
+    <li><strong>Etsy media preview:</strong> The Pastor&rsquo;s Planner page includes a short MP4 navigation preview hosted on Etsy&rsquo;s media CDN.</li>
+    <li><strong>External links:</strong> Clicking links to Etsy, Amazon, or SermonAudio leaves Word and Hope; those sites use their own cookies under their own policies.</li>
+  </ul>
+
+  <h2>4. Managing cookies &amp; local storage</h2>
+  <p>You can block or clear cookies and browser storage at any time in your browser settings. Because Word and Hope relies on zero tracking cookies, every article, topic hub, and printable page will continue to work normally even with all cookies disabled.</p>
+  <p>If you have questions about cookies or privacy on this site, email <a href="mailto:{em}">{em}</a>.</p>
+
+  <p class="more" style="margin-top:36px"><a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp; <a href="/refunds">Refund Policy</a></p>
+</div></section>
+'''
+    write("pages/cookies.html", head("Cookie Policy | Word and Hope", "How Word and Hope handles cookies, browser local storage, and third-party embeds (with zero analytics or ad tracking).", "/cookies", ldjson("WebPage", "Cookie Policy", "/cookies")) + HEADER + body + footer())
+
+def build_refunds():
+    em = C["site"]["email"]
+    body = f'''<div class="wrap narrow topic-head">
+  <p class="kicker">Purchases &amp; Support</p>
+  <h1>Refund &amp; Returns Policy</h1>
+  <p class="fine">Last updated: {POLICY_UPDATED} &middot; Word and Hope (www.wordandhope.com)</p>
+</div>
+<section class="block"><div class="wrap narrow prose">
+  <h2>1. Instant digital PDF downloads (Etsy)</h2>
+  <p>Digital products linked from Word and Hope (including <a href="/pastors-planner-2027/">The Pastor&rsquo;s Planner 2027</a> and the <a href="/anxiety-workbook/">30-Day Biblical Anxiety Workbook: Steadfast in the Valley &amp; Rooted in Peace</a>) are sold and delivered as instant digital downloads through Etsy.</p>
+  <ul class="plain-list">
+    <li><strong>All sales are final:</strong> Because digital files cannot be returned once downloaded, all digital download sales are final.</li>
+    <li><strong>Damaged, unreadable, or missing files:</strong> If you have any trouble downloading your PDF, if a link or file does not open properly in your app, or if you accidentally purchased the same listing twice, email <a href="mailto:{em}">{em}</a> (or message Matthew through Etsy). I will fix the file, resend it directly, or refund accidental duplicate purchases.</li>
+    <li><strong>Try before you buy:</strong> You can test the approach free before purchasing using our <a href="/anxiety-printable">free Anxiety &amp; Philippians 4 printable</a> or the <a href="/pastors-planner-2027/#free-sample">free five-page Pastor&rsquo;s Planner sample</a>.</li>
+  </ul>
+
+  <h2>2. Books purchased on Amazon</h2>
+  <p>Physical and Kindle copies of <a href="/fasting-book/"><em>The Overlooked Spiritual Discipline: Fasting</em></a> are fulfilled by Amazon. Returns, exchanges, and refunds for Amazon purchases are handled directly through your Amazon account under Amazon&rsquo;s return policy.</p>
+
+  <h2>3. Voluntary ministry donations</h2>
+  <p><a href="/counseling">Biblical counseling</a> at Word and Hope is free with no required fee. Voluntary gifts made to <a href="/partner">support this ministry</a> are non-tax-deductible and generally non-refundable. If you made a gift in error or were charged twice by mistake, email <a href="mailto:{em}">{em}</a> within 30 days and I will make it right.</p>
+
+  <p class="more" style="margin-top:36px"><a href="/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/contact">Contact Matthew</a></p>
+</div></section>
+'''
+    write("pages/refunds.html", head("Refund Policy | Word and Hope", "Refund and support policy for digital PDF downloads on Etsy, books on Amazon, and voluntary ministry donations at Word and Hope.", "/refunds", ldjson("WebPage", "Refund Policy", "/refunds")) + HEADER + body + footer())
 
 def build_marriage_checkin():
     t, arts = topic_articles("marriage")
@@ -870,7 +1037,7 @@ def build_free_library():
   <a class="lib-img" href="/assets/{pdf}" aria-label="Download {esc(t)} (PDF)"><img src="/assets/{img}" alt="{esc(t)} printable" width="600" height="777" loading="lazy"></a>
   <h3>{esc(t)}</h3>
   <p>{esc(d)}</p>
-  <p class="lib-links"><a class="btn" href="/assets/{pdf}">Download the PDF</a> <a class="btn-link" href="{about}">About it</a></p>
+  <p class="lib-links"><a class="btn" href="/assets/{pdf}">Download {esc(t)} PDF</a> <a class="btn-link" href="{about}">View sheet details</a></p>
 </article>''' for t, d, pdf, img, about in items)
         secs += f'''<section class="block lib-sec"><div class="wrap"><p class="kicker">{esc(heading)}</p><div class="lib-grid">{cards}</div></div></section>\n'''
     comp = "".join(f'<li><a href="/classics/confessions/book-{n}-reading-companion.pdf">Book {n} Reading Companion (PDF)</a></li>' for n in range(1, 6))
@@ -914,7 +1081,7 @@ def build_404():
       <p class="kicker">Page not found</p>
       <h1>This link is broken.</h1>
       <p class="deck">Which, honestly, is on-brand for a world under the curse. Nothing works perfectly this side of glory.</p>
-      <p class="hero-actions"><a class="btn" href="/">Go somewhere that works</a> <a class="btn-link" href="/library">Browse all articles</a></p>
+      <p class="hero-actions"><a class="btn" href="/">Go to the homepage</a> <a class="btn-link" href="/library">Browse all articles</a></p>
       <p class="fine" style="margin-top:32px">If you followed a link from elsewhere on the site, let me know at <a href="mailto:{C["site"]["email"]}">{C["site"]["email"]}</a>.</p>
     </div>
   </div>
@@ -932,6 +1099,7 @@ if __name__ == "__main__":
     build_home()
     for t in ALL_TOPICS: build_topic(t)
     build_topic(TOPICS["pastors"], planner=True)
-    build_counseling(); build_contact(); build_partner(); build_privacy(); build_marriage_checkin(); build_printables(); build_free_library(); build_404()
+    build_counseling(); build_contact(); build_partner(); build_privacy(); build_terms(); build_cookies(); build_refunds()
+    build_marriage_checkin(); build_printables(); build_free_library(); build_404()
     for lp in LANDING_PAGES: build_landing(lp)
-    print("built home, %d topic pages, counseling, contact, partner, privacy, marriage check-in, printables" % (len(ALL_TOPICS) + 1))
+    print("built home, %d topic pages, counseling, contact, partner, privacy, terms, cookies, refunds, marriage check-in, printables" % (len(ALL_TOPICS) + 1))

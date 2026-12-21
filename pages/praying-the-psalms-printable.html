@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb4">
-<link rel="stylesheet" href="/assets/hub.css?v=wb4">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Praying the Psalms for a Week", "url": "https://www.wordandhope.com/praying-the-psalms-printable", "isPartOf": {"@type": "WebSite", "name": "Word and Hope", "url": "https://www.wordandhope.com"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -35,14 +36,14 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap narrow topic-head">
   <p class="kicker">Free printable</p>
   <h1>How to pray the Psalms: a free 7-day prayer guide</h1>
   <p class="deck">Praying the Psalms for a Week gives you one psalm for each day and two simple ways to pray it back to God. A few minutes a day, with a line to write what you prayed.</p>
 </div>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb4">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="free-printable"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable</p>
@@ -50,12 +51,15 @@
 <p>Seven psalms, one for each day, and two simple ways to pray them back to God. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-praying-the-psalms-for-a-week" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-praying-the-psalms-for-a-week" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-praying-the-psalms-for-a-week" class="sr-only">Email address</label><input id="wh-email-praying-the-psalms-for-a-week" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-praying-the-psalms-for-a-week-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-praying-the-psalms-for-a-week-consent"><input id="wh-email-praying-the-psalms-for-a-week-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">More free printables: <a href="/printables">see them all</a></p>
+<p class="wh-fine" id="wh-email-praying-the-psalms-for-a-week-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">More free printables: <a href="/printables">see them all</a></p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="block">
@@ -119,12 +123,14 @@
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>

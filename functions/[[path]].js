@@ -35,7 +35,7 @@ import { ROOT_FILES } from "./_root-files.js";
 
 const SLUGS = new Set(ARTICLE_SLUGS.articles.map((a) => a.slug));
 
-const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/api/", "/assets/", "/pastors-planner-2027/", "/anxiety-workbook/", "/fasting-book/", "/topics/", "/classics/"];
+const PASSTHROUGH_PREFIXES = ["/articles/", "/tools/", "/assets/", "/pastors-planner-2027/", "/anxiety-workbook/", "/fasting-book/", "/topics/", "/classics/"];
 const PASSTHROUGH_EXACT = new Set([
   "/",
   "/articles-data.json",
@@ -48,7 +48,7 @@ const PASSTHROUGH_EXACT = new Set([
 
 // Hub pages (built by scripts/build_pages.py into pages/). Root-level assets
 // can't be fetched from this Function, so these paths map to pages/*.html.
-const HUB_PAGES = ["home", "counseling", "contact", "partner", "privacy", "marriage-checkin", "printables",
+const HUB_PAGES = ["home", "counseling", "contact", "partner", "privacy", "terms", "cookies", "refunds", "marriage-checkin", "printables",
   "anxiety-printable", "psalm-51-printable", "praying-the-psalms-printable", "psalm-73-printable", "philippians-3-printable",
   "fasting-printable", "free-library"];
 
@@ -112,14 +112,6 @@ export async function onRequest(context) {
   // Private travel map. Unlinked and noindex on purpose: keep it out of the sitemap.
   if (path === "/countries" || path === "/countries.html" || path === "/countries/") {
     return fetchAsset(env, request, "/tools/countries.html");
-  }
-
-  if (path === "/chat") {
-    return fetchAsset(env, request, "/tools/chat.html");
-  }
-
-  if (path.startsWith("/api/")) {
-    return env.ASSETS.fetch(request);
   }
 
   if (
