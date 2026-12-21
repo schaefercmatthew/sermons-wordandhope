@@ -79,7 +79,7 @@ article.body .listen-box{margin:40px 0}
 section.books{max-width:720px;margin:44px auto 0;padding:0 clamp(20px,4vw,40px)}
 section.books h2{font-size:1.45rem;margin:0 0 6px}
 .books-intro{margin:0 0 18px;color:var(--ink-soft);font-size:17px}
-.book-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,156px));gap:20px}
+.book-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px}
 .book-grid li{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .book-cover{display:block;width:100%;max-width:112px;aspect-ratio:2/3;background:#fff;box-shadow:0 1px 2px rgba(28,43,39,.25)}
 .book-cover img{width:100%;height:100%;object-fit:contain;display:block}
