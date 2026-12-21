@@ -354,6 +354,7 @@ def build_home():
 '''
     write("pages/home.html", head("Word and Hope | Bible-Based Help for Hard Days",
         "Plain, Scripture-centered articles on anxiety, discouragement, sin, prayer, and knowing Christ. Written by pastor Matthew Schaefer.", "/",
+        '<meta name="p:domain_verify" content="f8b8c9b62f61502f6a906cf957d12fb8"/>\n' +
         ldjson("WebSite", "Word and Hope", "/", {"description": "Bible-based articles and biblical counseling from pastor Matthew Schaefer.",
             "publisher": {"@type": "Person", "name": "Matthew Schaefer", "jobTitle": "Pastor", "affiliation": {"@type": "Organization", "name": "First Baptist Church of Wellston"}}})) + HEADER + body + footer())
 
