@@ -74,15 +74,16 @@ def page(path,title,desc,body,og,ld,extra_head=""):
 <style>{css}{EXTRA}</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
-<main>
+<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<main id="main">
 {body}
 </main>
 <footer class="site"><div class="wide">
 <div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope. Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
+<div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
+<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
 </div></footer>
 </body></html>
 '''
@@ -102,7 +103,10 @@ EPS3=[("in-love-with-loving",1,"In Love with Loving","Carthage, the theater, and
 EPS4=[("not-a-fly",1,"Not a Fly","A teacher for hire, a refused sacrifice, and an old doctor's warning.","Chapters 1 to 3"),
 ("one-soul-in-two-bodies",2,"One Soul in Two Bodies","A friend baptized, a joke refused, and a grief with nowhere to rest.","Chapters 4 to 9"),
 ("back-turned-to-the-light",3,"Back Turned to the Light","A lost book on beauty, a hunger for praise, and a mind facing the wrong way.","Chapters 10 to 16")]
-BK={1:EPS,2:EPS2,3:EPS3,4:EPS4}
+EPS5=[("a-stylish-waiter",1,"A Stylish Waiter","A famous Manichee teacher, a polished speech, and questions he could not answer.","Chapters 1 to 7"),
+("the-night-ship",2,"The Night Ship","Rowdy students, a lie at the harbor, and a fever in Rome.","Chapters 8 to 9"),
+("led-without-knowing-it",3,"Led Without Knowing It","Doubts in Rome, a job in Milan, and a bishop named Ambrose.","Chapters 10 to 14")]
+BK={1:EPS,2:EPS2,3:EPS3,4:EPS4,5:EPS5}
 # --- the plain-English translation (Matthew's), one page per book
 import sys; sys.path.insert(0,"scripts")
 import confessions_text as CT
@@ -113,16 +117,19 @@ def text_url(bn,c=None): return f"/{TX}/book-{bn}/"+(f"#c{bn}-{c}" if c else "")
 GUIDE=f"/{CF}/book-1-reading-companion.pdf"
 ENDPOINT="https://assets.mailerlite.com/jsonp/2843084/forms/207059235892102653/subscribe"
 def signup(ep=None):
-    return f'''<link rel="stylesheet" href="/assets/signup.css?v=wb2">
+    return f'''<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="downloads"><div class="wh-in">
 <div class="wh-copy"><p class="wh-kicker">Free downloads</p>
 <h2>Get the printable guides</h2>
 <p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the link to my free library. It has the Reading Companion for each book we have finished, with a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a short reading plan, along with my other printables.</p></div>
-<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<div class="wh-act"><form novalidate>
+<div class="wh-fields"><label for="wh-email-conf" class="sr-only">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-fine-conf"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-conf-consent"><input id="wh-email-conf-consent" type="checkbox" required><span>I agree to receive the requested free guides and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p></div>
+<p class="wh-fine" id="wh-fine-conf">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p></div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>'''
+<script src="/assets/signup.js?v=lib2" defer></script>'''
 def fig(slug,p,first):
     f=p["file"]; E=f"/{CF}/{slug}/img"
     load='fetchpriority="high"' if first else 'loading="lazy"'
@@ -233,7 +240,7 @@ w(f"{TX}/index.html",page(f"{TX}/","Augustine's Confessions in Plain Modern Engl
 cards="".join(f'<h2>Book {bn}</h2>'+"".join(f'<h3>Episode {ep}: {e(name)}</h3><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EL) for bn,EL in BK.items())
 t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
 sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 to 4</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 to 5</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
 <p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
 <img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
 <h2>Who was Augustine?</h2>
@@ -244,9 +251,9 @@ sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the 
 {booklist()}
 <div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a short reading plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
 <h2>Coming next</h2>
-<p>Book 5 follows Augustine to the famous Manichee bishop Faustus, and then by ship to Rome.</p></div>'''
+<p>Book 6 follows Augustine in Milan: his mother arrives, his friend Alypius is caught by the games, and his partner is sent away.</p></div>'''
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
-w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 to 4, free to read with a printable reading companion.",sb,OG,sld))
+w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 to 5, free to read with a printable reading companion.",sb,OG,sld))
 
 # --- hub: the front door for Classics of the Faith
 BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
@@ -264,7 +271,11 @@ dict(n=3,work="Confessions",title="Book 3: Carthage",blurb="Augustine at eightee
 dict(n=4,work="Confessions",title="Book 4: The Friend He Lost",blurb="Augustine in his twenties: a teacher for hire, a partner he never married, a friend whose death broke his heart, and a brilliant mind facing away from the light.",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS4],
  text=4,
- guide="Book 4 Reading Companion, an 11-page printable for all three episodes.")]
+ guide="Book 4 Reading Companion, an 11-page printable for all three episodes."),
+dict(n=5,work="Confessions",title="Book 5: The Road to Milan",blurb="Augustine at twenty-nine: a famous teacher with no answers, a night ship to Rome behind his mother's back, a fever, and a bishop in Milan.",
+ eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS5],
+ text=5,
+ guide="Book 5 Reading Companion, an 11-page printable for all three episodes.")]
 def book_card(b):
     eps="".join(f'<li><a href="/{CF}/{slug}/">Episode {ep}: {e(name)}</a> <span class="n">{e(chap)}</span></li>' for slug,ep,name,chap in b["eps"])
     return f'''<div class="card"><h2 style="margin-top:0">{e(b["title"])}</h2><p>{e(b["blurb"])}</p>

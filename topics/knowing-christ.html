@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb3">
-<link rel="stylesheet" href="/assets/hub.css?v=wb3">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Knowing Christ, Identity, and Pressing On", "url": "https://www.wordandhope.com/topics/knowing-christ", "isPartOf": {"@type": "WebSite", "name": "Word and Hope"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -35,7 +36,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="page-hero short">
   <div class="wrap">
     <div class="ph-text">
@@ -43,7 +44,7 @@
       <h1>Knowing Christ, Identity, and Pressing On</h1>
       <p class="deck">Knowing Christ is the center of the Christian life, and it changes who you are and how you keep going. Most of these articles come from a sermon series through Philippians, with others on finding Christ across the Bible.</p>
     </div>
-    <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1694608816234-40940c0dcb43?q=80&w=1600&auto=format&fit=crop" alt="" width="1200" height="900"></figure>
+    <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1694608816234-40940c0dcb43?q=80&w=1600&auto=format&fit=crop" alt="Topic header photograph for Knowing Christ, Identity, and Pressing On" width="1200" height="900"></figure>
   </div>
 </section>
 
@@ -117,10 +118,11 @@
   <span class="acard-excerpt">It&#x27;s easy to read past a letter&#x27;s opening greeting. Paul packs four load-bearing truths about identity and the church into just two verses.</span>
 </a>
 </div>
+    <p class="more">Related resources: <a href="/philippians-3-printable">Free Philippians 3 printable (Gain and Loss)</a> &nbsp;&middot;&nbsp; <a href="/classics/">Classics of the Faith: Augustine&#x27;s Confessions</a> &nbsp;&middot;&nbsp; <a href="/printables">All free printables</a></p>
   </div>
 </section>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb3">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="free-printable"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable</p>
@@ -128,12 +130,15 @@
 <p>Knowing Christ in Philippians 3. One page with room to write. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-philippians-3-gain-and-loss" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-philippians-3-gain-and-loss" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-philippians-3-gain-and-loss" class="sr-only">Email address</label><input id="wh-email-philippians-3-gain-and-loss" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-philippians-3-gain-and-loss-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-philippians-3-gain-and-loss-consent"><input id="wh-email-philippians-3-gain-and-loss-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">More free printables: <a href="/printables">see them all</a></p>
+<p class="wh-fine" id="wh-email-philippians-3-gain-and-loss-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">More free printables: <a href="/printables">see them all</a></p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="block band-forest">
@@ -159,17 +164,21 @@
         <h3 class="foot-h">More</h3>
         <ul class="foot-list">
           <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
           <li><a href="/printables">Free printables</a></li>
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>

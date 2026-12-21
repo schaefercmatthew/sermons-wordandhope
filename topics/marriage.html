@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb3">
-<link rel="stylesheet" href="/assets/hub.css?v=wb3">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Marriage", "url": "https://www.wordandhope.com/topics/marriage", "isPartOf": {"@type": "WebSite", "name": "Word and Hope"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -35,7 +36,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="page-hero short">
   <div class="wrap">
     <div class="ph-text">
@@ -43,7 +44,7 @@
       <h1>Marriage</h1>
       <p class="deck">Two articles for now, on faithfulness within marriage and on what God says about divorce. More will be added over time.</p>
     </div>
-    <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1664398117643-723b32770af7?auto=format&fit=crop&w=1200&q=80" alt="" width="1200" height="900"></figure>
+    <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1664398117643-723b32770af7?auto=format&fit=crop&w=1200&q=80" alt="Topic header photograph for Marriage" width="1200" height="900"></figure>
   </div>
 </section>
 
@@ -69,10 +70,11 @@
   <span class="acard-excerpt">Adultery has touched nearly every family in some way. Jesus says the seventh commandment was never just about the act itself. It starts in the heart, long before it reaches the hand.</span>
 </a>
 </div>
+    <p class="more">Related resources: <a href="/marriage-checkin">Free Weekly Marriage Check-In printable</a> &nbsp;&middot;&nbsp; <a href="/counseling">Free online biblical counseling</a> &nbsp;&middot;&nbsp; <a href="/printables">All free printables</a></p>
   </div>
 </section>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb3">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="free-printable"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable</p>
@@ -80,12 +82,15 @@
 <p>One page for the two of you, about 15 to 20 minutes a week. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-marriage" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-marriage" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-marriage" class="sr-only">Email address</label><input id="wh-email-marriage" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-marriage-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-marriage-consent"><input id="wh-email-marriage-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>
+<p class="wh-fine" id="wh-email-marriage-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="block band-forest">
@@ -111,17 +116,21 @@
         <h3 class="foot-h">More</h3>
         <ul class="foot-list">
           <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
           <li><a href="/printables">Free printables</a></li>
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>

@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb3">
-<link rel="stylesheet" href="/assets/hub.css?v=wb3">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free printables", "url": "https://www.wordandhope.com/printables", "isPartOf": {"@type": "WebSite", "name": "Word and Hope", "url": "https://www.wordandhope.com"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -35,14 +36,14 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="wrap topic-head">
   <p class="kicker">Free printables</p>
   <h1>Printables for the week</h1>
   <p class="deck">One-page sheets to use with your Bible open, one for each topic. They are all in one free library. Enter your email once and I will send you the link, and you can download every sheet.</p>
 </div>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb3">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="printables-top"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable library</p>
@@ -50,12 +51,15 @@
 <p>Seven one-page sheets for your Bible study, plus the Reading Companions for Augustine's Confessions, all in one place. Enter your email once and I will send you the link. New printables are added to the same page.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-printables-top" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-printables-top" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-printables-top" class="sr-only">Email address</label><input id="wh-email-printables-top" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-printables-top-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-printables-top-consent"><input id="wh-email-printables-top-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
+<p class="wh-fine" id="wh-email-printables-top-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="block">
@@ -64,7 +68,7 @@
     <div class="printable-text">
       <p class="kicker">For anxious days</p>
       <h2 class="block-h">Anxiety and Philippians 4</h2>
-      <p class="deck">One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href="/topics/anxiety-and-waiting">anxiety and waiting</a>.</p>
+      <p class="deck">One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href="/topics/anxiety-and-waiting">anxiety and waiting</a> and the <a href="/anxiety-workbook/">30-day anxiety workbook</a>.</p>
       <p><a class="btn-link" href="/anxiety-printable">See what is on the page</a></p>
     </div>
   </div>
@@ -75,7 +79,7 @@
     <div class="printable-text">
       <p class="kicker">For couples</p>
       <h2 class="block-h">Weekly Marriage Check-In</h2>
-      <p class="deck">A page to fill in together once a week: thankful, honest, and ready to serve each other, with Scripture to keep the conversation on solid ground. It takes about 15 to 20 minutes.</p>
+      <p class="deck">A page to fill in together once a week: thankful, honest, and ready to serve each other, with Scripture to keep the conversation on solid ground. It goes with the articles on <a href="/topics/marriage">marriage</a>.</p>
       <p><a class="btn-link" href="/marriage-checkin">See what is on the page</a></p>
     </div>
   </div>
@@ -127,13 +131,13 @@
     <div class="printable-text">
       <p class="kicker">For fasting</p>
       <h2 class="block-h">A Simple First Fast</h2>
-      <p class="deck">A one-page guide for planning a fast from Matthew 6: why you are fasting, when and how, what to do when hunger comes, and room to write afterward. It goes with the article <a href="/jesus-assumes-you-will-fast.html">Jesus Assumes You Will Fast</a>.</p>
+      <p class="deck">A one-page guide for planning a fast from Matthew 6: why you are fasting, when and how, what to do when hunger comes, and room to write afterward. It goes with the article <a href="/jesus-assumes-you-will-fast.html">Jesus Assumes You Will Fast</a> and <a href="/fasting-book/">my book on fasting</a>.</p>
       <p><a class="btn-link" href="/fasting-printable">See what is on the page</a></p>
     </div>
   </div>
 </section>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb3">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="printables-bottom"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable library</p>
@@ -141,14 +145,31 @@
 <p>Seven one-page sheets for your Bible study, plus the Reading Companions for Augustine's Confessions, all in one place. Enter your email once and I will send you the link. New printables are added to the same page.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-printables-bottom" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-printables-bottom" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-printables-bottom" class="sr-only">Email address</label><input id="wh-email-printables-bottom" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-printables-bottom-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-printables-bottom-consent"><input id="wh-email-printables-bottom-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
+<p class="wh-fine" id="wh-email-printables-bottom-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">Free to print and share for personal and church use.</p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
-</main>
+
+<section class="block band-sage">
+  <div class="wrap narrow">
+    <p class="kicker">Go deeper</p>
+    <h2 class="block-h">Longer workbooks, books, and classics</h2>
+    <p class="lead">Looking for more than a single sheet? Explore the full workbooks and reading guides across Word and Hope.</p>
+    <ul class="link-list">
+      <li><a href="/anxiety-workbook/">30-Day Biblical Anxiety Workbook (Steadfast in the Valley &amp; Rooted in Peace)</a></li>
+      <li><a href="/classics/">Classics of the Faith: Augustine&rsquo;s Confessions comic &amp; plain-English text</a></li>
+      <li><a href="/pastors-planner-2027/">The Pastor&rsquo;s Planner 2027 (for GoodNotes &amp; PDF apps)</a></li>
+      <li><a href="/fasting-book/">The Overlooked Spiritual Discipline: Fasting</a></li>
+      <li><a href="/counseling">Free online biblical counseling</a></li>
+    </ul>
+  </div>
+</section></main>
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
@@ -165,17 +186,21 @@
         <h3 class="foot-h">More</h3>
         <ul class="foot-list">
           <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
           <li><a href="/printables">Free printables</a></li>
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>

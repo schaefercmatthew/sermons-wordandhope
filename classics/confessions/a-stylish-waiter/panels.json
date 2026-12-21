@@ -1,0 +1,238 @@
+{
+ "episode": 1,
+ "book": 5,
+ "title": "A Stylish Waiter",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 5, Episode 1, A Stylish Waiter. A recap of the story so far.",
+   "text": [
+    "Book 5, Episode 1: A Stylish Waiter",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. For nine years he has followed the Manichees, a sect that promised to explain everything. Now he is twenty-nine, and their most famous teacher is coming.",
+    "Retold in plain modern English from Book 5, part 1 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, writing, his reed pen moving across the page, intent and humble.",
+   "narrator": "Hippo, North Africa, about the year 397.",
+   "augustine": "Accept the sacrifice of my confessions from the hand of my tongue, which you shaped and stirred up to confess to your name."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking out into the darkness beyond the lamp, searching.",
+   "augustine": "Where was I when I was looking for you? You stood right in front of me, yet I had walked away even from myself. I could not find myself, much less you."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A busy Carthage street in daylight. A herald in a white tunic stands on a step and reads out news to an excited crowd. In the crowd, young Augustine listens eagerly, a scroll of questions in his hand.",
+   "narrator": "Carthage, about the year 383. The Manichees’ famous bishop, Faustus, was finally coming. Augustine had a list of questions only he could answer.",
+   "augustine": "…a huge snare of the devil, and many were trapped by the lure of his smooth speech."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine at a table in a small rented room at night. He holds a sheet of astronomical circles in one hand and a thick leather book in the other, frowning as he compares them.",
+   "narrator": "He had read philosophers who measured the sky, and their numbers worked. Mani, the sect’s founder, wrote about the sky too, and his books did not match.",
+   "augustine": "I was simply told to believe it, even when it flatly contradicted calculations and what I could see with my own eyes."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Three astronomers on a flat Carthage rooftop. One points up at the darkening sun, another checks a tablet of figures, and the light over the city is dim and eerie.",
+   "narrator": "Astronomers could predict an eclipse years ahead, to the day and the hour. Augustine admired that. What he faults is their pride.",
+   "augustine": "…they predict a solar eclipse long in advance without noticing their own eclipse right in the present…"
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: a wide staircase of golden light comes down from the sky to a dusty village street. The stairs are empty. Ordinary people stand at the foot looking up in wonder, and one woman steps onto the first stair.",
+   "narrator": "The way to God is not a ladder of facts. It is a person.",
+   "augustine": "They do not know this way: coming down from themselves to him, and climbing through him up to him."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, writing steadily, calm and certain.",
+   "augustine": "A person is miserable if he knows all of them and does not know you. A person is blessed if he knows you, even if he knows none of them."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "An orchard in daylight. A humble farmer kneels under his fig tree with his face lifted in thanks, while a self-important surveyor measures the same tree with a long rod and ignores the fruit.",
+   "augustine": "Think of a man who owns a tree and thanks you for its fruit, though he has no idea how many cubits tall it stands or how wide its branches spread."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Imagined scene: the Persian teacher Mani, with a long black beard and a flowing white and blue robe, points to a hanging cloth painted with the sun, the moon and stars while a crowd sits before him.",
+   "narrator": "Mani claimed the Holy Spirit spoke through him. So if he was wrong about the sky, why trust him about God?",
+   "augustine": "Professing worldly facts, even accurate ones, is vanity; confessing to you is devotion."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine unrolls a long scroll of questions and argues. Behind him two gaunt Manichee holy men in white robes and tall white caps shrug helplessly.",
+   "augustine": "For almost nine years, listening to them with a wandering mind, I waited eagerly for Faustus.",
+   "bubbles": [
+    "Wait for Faustus. He will clear it all up."
+   ]
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A packed lecture hall with stone columns. Faustus, in white robes, speaks gracefully from a raised platform to a rapt crowd. Young Augustine stands among them.",
+   "narrator": "At last Faustus came.",
+   "augustine": "I found a pleasant, charming speaker who chattered the exact same points the others usually made, just much more smoothly."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: an elegant waiter in an embroidered tunic tilts an ornate silver pitcher over a jeweled golden cup, but nothing comes out. A thin, parched man reaches for the empty cup.",
+   "augustine": "What good was a stylish waiter serving fancy cups to a man dying of thirst?"
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Four dishes on a wooden table. An ornate silver platter and a rough clay bowl both hold fresh bread. Below them, the same platter and bowl both hold gray stones.",
+   "narrator": "Smooth words don’t make a thing true. Plain words don’t make it false.",
+   "augustine": "Wisdom and foolishness are like nourishing and useless food: either one can be served in fine city dishes or plain country bowls."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine in an applauding crowd, looking down at his scroll of questions with frustration. Faustus stands far behind him on the platform.",
+   "narrator": "But in a packed hall there was no way to ask his questions.",
+   "augustine": "I enjoyed it and praised him along with everyone else, even ahead of many."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A quiet room with a window. Young Augustine and two young friends sit at a table with Faustus, star charts spread out between them.",
+   "narrator": "Up close, Faustus had read a little Cicero, a little Seneca, some poetry. Beyond that, very little.",
+   "augustine": "When I finally got the chance, sitting down with him and my friends at an appropriate time for debate, I laid out several problems that troubled me."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Faustus, seen over Augustine's shoulder, holds his hands open with a modest, honest look, admitting that he does not know.",
+   "augustine": "He knew he did not know them, and he was not ashamed to admit it.",
+   "bubbles": [
+    "Does Mani’s account of the eclipses match the calculations?",
+    "I can’t answer that, and I won’t pretend I can."
+   ]
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of young Augustine, surprised, the start of a respectful smile on his face.",
+   "augustine": "I actually liked him more for that. The restraint of a mind willing to admit its limits is more beautiful than the facts I wanted to learn."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two hands close a thick leather book on a wooden table, and a little dust rises.",
+   "augustine": "My enthusiasm for Mani’s writings broke right there."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A sunny courtyard with a fig tree. Young Augustine and Faustus sit on a stone bench reading a scroll of poetry together, friendly and relaxed.",
+   "narrator": "They kept meeting, but only to read the books Faustus loved. Augustine stayed a Manichee, for now.",
+   "augustine": "I did not break with them completely, because I had not found anything better than what I had stumbled into."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine walks along a dusty path while a rope snare slips loose and falls away behind his foot. He does not notice.",
+   "augustine": "In that way Faustus, who had been a deadly trap for so many, began loosening the snare around me without meaning to or even knowing it."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica kneels alone at night beside a small oil lamp, her hands clasped in prayer.",
+   "narrator": "His mother Monica had not stopped praying.",
+   "augustine": "Day and night my mother offered a sacrifice for me from the blood of her heart, through her tears."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, one hand resting flat on the open page, his eyes closed in gratitude.",
+   "augustine": "Even then you were working with me in the hidden depths of your providence, turning my shameful errors right in front of my face so I would see them and hate them."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk at dawn, pale light in the window, his face peaceful.",
+   "augustine": "What care for our salvation exists except your hand, remaking what you made?"
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“You stood right in front of me, yet I had walked away even from myself.” Where are you busy searching for answers while avoiding an honest look at yourself?",
+    "“What good was a stylish waiter serving fancy cups to a man dying of thirst?” Which polished voices do you listen to that leave you just as thirsty?",
+    "“The restraint of a mind willing to admit its limits is more beautiful than the facts I wanted to learn.” When did you last say “I don’t know”?",
+    "That is the end of Episode 1. Next: a lie at the harbor, and a ship in the night."
+   ]
+  }
+ ]
+}

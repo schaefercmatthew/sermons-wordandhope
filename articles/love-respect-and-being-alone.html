@@ -47,12 +47,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/base.css?v=wb2">
-<link rel="stylesheet" href="/assets/hub.css?v=wb2">
-<link rel="stylesheet" href="/assets/article.css?v=wb2">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
+<link rel="stylesheet" href="/assets/article.css?v=wb5">
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -67,8 +68,10 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
+
+  <div class="top-back-link"><a href="/library">&larr; All articles</a><span class="crumb-sep">&middot;</span><a href="/topics/marriage">Marriage</a></div>
 
   <div class="article-head">
     <p class="kicker">Marriage &middot; Love and Respect</p>
@@ -172,7 +175,7 @@
 
   
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb3">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="free-printable"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable</p>
@@ -180,12 +183,15 @@
 <p>One page for the two of you, about 15 to 20 minutes a week. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-marriage" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-marriage" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-marriage" class="sr-only">Email address</label><input id="wh-email-marriage" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-marriage-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-marriage-consent"><input id="wh-email-marriage-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p>
+<p class="wh-fine" id="wh-email-marriage-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="books" aria-labelledby="books-h">
@@ -195,13 +201,36 @@
     <p class="affiliate">As an Amazon Associate I earn from qualifying purchases.</p>
   </section>
 
+<!-- wh-related -->
+<section class="related-block" aria-label="Related resources and articles">
+  <div class="next-resource">
+    <p class="kicker">Free printable for couples</p>
+    <h2>Weekly Marriage Check-In</h2>
+    <p>A one-page sheet for husbands and wives to sit down together once a week for 15 to 20 minutes: thankful, honest, and ready to serve each other.</p>
+    <div class="next-resource-links">
+      <a class="btn" href="/marriage-checkin">See the Weekly Marriage Check-In</a>
+      <a class="btn-link" href="/counseling">Biblical counseling</a><a class="btn-link" href="/printables">All free printables</a>
+    </div>
+  </div>
+  <p class="kicker">Keep reading</p>
+  <h2 class="related-title">More on marriage</h2>
+  <div class="rows">
+<a class="row" href="/malachi-2-10-16.html"><span>What Malachi 2:10-16 Says About Divorce</span><span class="row-ref">Malachi 2:10-16</span></a>
+<a class="row" href="/the-seventh-commandment.html"><span>The Seventh Commandment: What &quot;Do Not Commit Adultery&quot; Means</span><span class="row-ref">Exodus 20:14; Matthew 5:27-28</span></a>
+<a class="row" href="/psalm-51.html"><span>Psalm 51 Explained: How to Confess Sin to God</span><span class="row-ref">Psalm 51</span></a>
+<a class="row" href="/rehearsing-conversation.html"><span>Dreading a Hard Conversation? What Jesus Says to Do</span><span class="row-ref">Matthew 18:15; Matthew 5:23-24</span></a>
+  </div>
+  <p class="more"><a href="/topics/marriage">All articles on marriage</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
+</section>
+<!-- /wh-related -->
+
   <section class="author">
     <div class="author-card">
       <img src="/assets/matthew.jpg" alt="Matthew Schaefer" width="84" height="84" loading="lazy">
       <div>
         <p class="name">Matthew Schaefer</p>
         <p class="role">Pastor, First Baptist Church of Wellston</p>
-        <p class="bio">Matthew Schaefer serves as a pastor at First Baptist Church of Wellston, with a focus on preaching the Word, shepherding God's people, and helping believers grow in practical obedience to Christ. He is married and has four children, whom he and his wife homeschool.</p>
+        <p class="bio">Matthew Schaefer serves as a pastor at First Baptist Church of Wellston, with a focus on preaching the Word, shepherding God's people, and helping believers grow in practical obedience to Christ. He is married and has four children, whom he and his wife homeschool. He also offers free online <a href="/counseling">biblical counseling</a> on a donation basis, along with <a href="/printables">free Bible printables</a> and <a href="/contact">pastoral answers</a>.</p>
       </div>
     </div>
   </section>
@@ -225,17 +254,21 @@
         <h3 class="foot-h">More</h3>
         <ul class="foot-list">
           <li><a href="/library">All articles</a></li>
+          <li><a href="/classics/">Classics of the Faith</a></li>
           <li><a href="/printables">Free printables</a></li>
+          <li><a href="/anxiety-workbook/">Anxiety Workbook</a></li>
           <li><a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a></li>
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 
