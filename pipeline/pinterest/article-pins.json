@@ -1,0 +1,337 @@
+{
+ "boards": {
+  "Prayer and the Psalms": "How to pray the Psalms, what each psalm means, and simple guides for praying Scripture back to God.",
+  "Bible Verses for Hard Times": "Bible verses and plain explanations for anxiety, discouragement, sadness, and waiting on God.",
+  "Bible Study & Devotional Planning": null,
+  "Christian Marriage": null
+ },
+ "pins": [
+  {
+   "n": 1,
+   "slug": "psalm-145",
+   "board": "Prayer and the Psalms",
+   "headline": "How to Pray a Psalm: 2 Simple Ways",
+   "points": [
+    "Pray it almost word for word, speaking it to God",
+    "Pray its themes in your own words"
+   ],
+   "title": "How to Pray the Psalms: 2 Simple Ways to Start",
+   "description": "Two simple ways to pray Scripture back to God, using Psalm 145. A short article on praying the Psalms, with a free 7-day prayer guide you can print.",
+   "photo": "praying-the-psalms-for-a-week-photo.jpg",
+   "crop": [
+    380,
+    330,
+    900,
+    642
+   ],
+   "link": "https://www.wordandhope.com/psalm-145.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=01-psalm-145",
+   "alt": "Photo of a Bible study on a table, above the heading \"How to Pray a Psalm: 2 Simple Ways\" and these points: Pray it almost word for word, speaking it to God; Pray its themes in your own words. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 2,
+   "slug": "philippians-4-6-9",
+   "board": "Bible Verses for Hard Times",
+   "headline": "Anxious? 3 Things to Put On from Philippians 4:6",
+   "points": [
+    "Prayer",
+    "Supplication: specific, honest requests",
+    "Thanksgiving"
+   ],
+   "title": "Philippians 4:6-7 Meaning: What to Do with Anxiety",
+   "description": "What Philippians 4:6-7 says about anxiety, and why it has to be replaced and not only removed. Includes a free printable worksheet for praying through worry.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/philippians-4-6-9.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=02-philippians-4-6-9",
+   "alt": "Text graphic with the heading \"Anxious? 3 Things to Put On from Philippians 4:6\" and these points: Prayer; Supplication: specific, honest requests; Thanksgiving. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 3,
+   "slug": "psalms-90-1-17",
+   "board": "Prayer and the Psalms",
+   "headline": "Psalm 90: Teach Us to Number Our Days",
+   "points": [
+    "What it means to count your days",
+    "Why Moses asks God to teach him",
+    "A prayer for the work of your hands"
+   ],
+   "title": "Psalm 90 Meaning: Teach Us to Number Our Days",
+   "description": "A plain look at Psalm 90 and what it means to number our days. A good psalm to read and pray at the start of a new year.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/psalms-90-1-17.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=03-psalms-90-1-17",
+   "alt": "Text graphic with the heading \"Psalm 90: Teach Us to Number Our Days\" and these points: What it means to count your days; Why Moses asks God to teach him; A prayer for the work of your hands. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 4,
+   "slug": "love-respect-and-being-alone",
+   "board": "Christian Marriage",
+   "headline": "Do Men Need Respect and Women Need Love?",
+   "points": [
+    "What the famous survey really asked",
+    "What Ephesians 5 actually says",
+    "What it looks like in a marriage"
+   ],
+   "title": "Do Men Need Respect and Women Need Love? What Ephesians 5 Says",
+   "description": "A careful look at the popular love and respect idea, the survey behind it, and what Ephesians 5 asks of husbands and wives. For Christian couples and counselors.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/love-respect-and-being-alone.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=04-love-respect-and-being-alone",
+   "alt": "Text graphic with the heading \"Do Men Need Respect and Women Need Love?\" and these points: What the famous survey really asked; What Ephesians 5 actually says; What it looks like in a marriage. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 5,
+   "slug": "psalm-42-43",
+   "board": "Bible Verses for Hard Times",
+   "headline": "5 Ways to Pray When You Feel Cast Down",
+   "points": [
+    "Talk to God honestly",
+    "Talk to your own soul",
+    "Move between complaint and praise",
+    "Ask God to be near",
+    "Anchor your prayer in Christ"
+   ],
+   "title": "Psalm 42: 5 Ways to Pray When You Feel Cast Down",
+   "description": "Five ways to pray when you are sad or discouraged, drawn from Psalm 42 and 43. Bible help for hard days from a pastor.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/psalm-42-43.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=05-psalm-42-43",
+   "alt": "Text graphic with the heading \"5 Ways to Pray When You Feel Cast Down\" and these points: Talk to God honestly; Talk to your own soul; Move between complaint and praise; Ask God to be near; Anchor your prayer in Christ. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 6,
+   "slug": "what-does-the-bible-say-about-the-parable-of-the-sower",
+   "board": "Bible Study & Devotional Planning",
+   "headline": "The 4 Soils in the Parable of the Sower",
+   "points": [
+    "The path: hearing without receiving",
+    "Rocky ground: joy without root",
+    "Thorns: choked by other loves",
+    "Good soil: hearing that bears fruit"
+   ],
+   "title": "Parable of the Sower Explained: What the 4 Soils Mean",
+   "description": "What each of the four soils means in Mark 4 and the question the parable asks you. A clear Bible study on the Parable of the Sower.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/what-does-the-bible-say-about-the-parable-of-the-sower.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=06-what-does-the-bible-say-about-the-parabl",
+   "alt": "Text graphic with the heading \"The 4 Soils in the Parable of the Sower\" and these points: The path: hearing without receiving; Rocky ground: joy without root; Thorns: choked by other loves; Good soil: hearing that bears fruit. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 7,
+   "slug": "for-the-sake-of-your-prayers-part-3",
+   "board": "Christian Marriage",
+   "headline": "Can the Way You Treat Your Wife Hinder Your Prayers?",
+   "points": [
+    "What 1 Peter 3:7 says to husbands",
+    "What “hindered” means",
+    "What to do about it"
+   ],
+   "title": "1 Peter 3:7: Can Your Marriage Hinder Your Prayers?",
+   "description": "What 1 Peter 3:7 says about husbands, honor, and hindered prayers. A biblical marriage article for couples who want to pray well.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/for-the-sake-of-your-prayers-part-3.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=07-for-the-sake-of-your-prayers-part-3",
+   "alt": "Text graphic with the heading \"Can the Way You Treat Your Wife Hinder Your Prayers?\" and these points: What 1 Peter 3:7 says to husbands; What “hindered” means; What to do about it. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 8,
+   "slug": "psalm-13-1-6",
+   "board": "Bible Verses for Hard Times",
+   "headline": "When God Feels Far Away: The 3 Parts of Psalm 13",
+   "points": [
+    "Complaint: “How long, O Lord?”",
+    "Petition: “Answer me”",
+    "Praise, before anything changes"
+   ],
+   "title": "Psalm 13: What to Pray When God Feels Far Away",
+   "description": "How Psalm 13 moves from complaint to petition to praise, and how to pray it when God feels distant. Bible verses for hard times.",
+   "photo": "anxiety-and-philippians-4-photo.jpg",
+   "crop": [
+    0,
+    170,
+    470,
+    522
+   ],
+   "link": "https://www.wordandhope.com/psalm-13-1-6.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=08-psalm-13-1-6",
+   "alt": "Photo of a Bible study on a table, above the heading \"When God Feels Far Away: The 3 Parts of Psalm 13\" and these points: Complaint: “How long, O Lord?”; Petition: “Answer me”; Praise, before anything changes. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 9,
+   "slug": "philippians-4-6-9-part-2",
+   "board": "Bible Study & Devotional Planning",
+   "headline": "Philippians 4:8: 8 Things to Think About",
+   "points": [
+    "True",
+    "Honorable",
+    "Just",
+    "Pure",
+    "Lovely",
+    "Commendable",
+    "Excellent",
+    "Worthy of praise"
+   ],
+   "title": "Philippians 4:8 Bible Study: 8 Things to Think About",
+   "description": "What Paul means by “think about these things” in Philippians 4:8, and how right thinking shapes daily life. A short Bible study.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/philippians-4-6-9-part-2.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=09-philippians-4-6-9-part-2",
+   "alt": "Text graphic with the heading \"Philippians 4:8: 8 Things to Think About\" and these points: True; Honorable; Just; Pure; Lovely; Commendable; Excellent; Worthy of praise. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 10,
+   "slug": "psalm-63",
+   "board": "Bible Verses for Hard Times",
+   "headline": "Feeling Spiritually Dry? How Psalm 63 Teaches Us to Pray",
+   "points": [
+    "Remember what God has already shown you",
+    "Praise him before you feel it",
+    "Rest in his hold on you"
+   ],
+   "title": "Psalm 63: How to Pray When You Feel Spiritually Dry",
+   "description": "David wrote Psalm 63 in the wilderness. How to pray it when you feel spiritually dry and far from God.",
+   "photo": "psalm-73-my-portion-photo.jpg",
+   "crop": [
+    0,
+    430,
+    500,
+    805
+   ],
+   "link": "https://www.wordandhope.com/psalm-63.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=10-psalm-63",
+   "alt": "Photo of a Bible study on a table, above the heading \"Feeling Spiritually Dry? How Psalm 63 Teaches Us to Pray\" and these points: Remember what God has already shown you; Praise him before you feel it; Rest in his hold on you. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 11,
+   "slug": "psalm-19",
+   "board": "Prayer and the Psalms",
+   "headline": "4 Things Psalm 19 Says About God’s Word",
+   "points": [
+    "Perfect: it revives the soul",
+    "Sure: it makes the simple wise",
+    "Right: it gives joy to the heart",
+    "Pure: it opens the eyes"
+   ],
+   "title": "Psalm 19 Bible Study: 4 Things It Says About God’s Word",
+   "description": "What Psalm 19 teaches about creation and Scripture, and what God’s word does in us. A simple Psalms Bible study.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/psalm-19.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=11-psalm-19",
+   "alt": "Text graphic with the heading \"4 Things Psalm 19 Says About God’s Word\" and these points: Perfect: it revives the soul; Sure: it makes the simple wise; Right: it gives joy to the heart; Pure: it opens the eyes. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 12,
+   "slug": "rehearsing-conversation",
+   "board": "Bible Verses for Hard Times",
+   "headline": "Dreading a Hard Conversation? What Jesus Says to Do",
+   "points": [
+    "Why we keep putting it off",
+    "What Matthew 18:15 tells us",
+    "What Matthew 5:23-24 tells us"
+   ],
+   "title": "Dreading a Hard Conversation? What Jesus Says to Do",
+   "description": "Why Christians put off hard conversations and what Jesus says in Matthew 18:15 and 5:23-24. Biblical help for conflict.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/rehearsing-conversation.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=12-rehearsing-conversation",
+   "alt": "Text graphic with the heading \"Dreading a Hard Conversation? What Jesus Says to Do\" and these points: Why we keep putting it off; What Matthew 18:15 tells us; What Matthew 5:23-24 tells us. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 13,
+   "slug": "psalm-51",
+   "board": "Prayer and the Psalms",
+   "headline": "3 Words David Uses for Sin in Psalm 51",
+   "points": [
+    "Transgression: crossing the line",
+    "Iniquity: what sin bends in us",
+    "Sin: missing the mark"
+   ],
+   "title": "Psalm 51 Explained: How to Confess Sin to God",
+   "description": "What David’s three words for sin mean in Psalm 51 and how to pray a prayer of repentance. Includes a free guided confession page to print.",
+   "photo": "psalm-51-confession-photo.jpg",
+   "crop": [
+    0,
+    330,
+    620,
+    795
+   ],
+   "link": "https://www.wordandhope.com/psalm-51.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=13-psalm-51",
+   "alt": "Photo of a Bible study on a table, above the heading \"3 Words David Uses for Sin in Psalm 51\" and these points: Transgression: crossing the line; Iniquity: what sin bends in us; Sin: missing the mark. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 14,
+   "slug": "psalm-107",
+   "board": "Prayer and the Psalms",
+   "headline": "4 Rescue Stories in Psalm 107",
+   "points": [
+    "Wanderers lost in the desert",
+    "Prisoners in the dark",
+    "Fools brought near death",
+    "Sailors caught in a storm"
+   ],
+   "title": "Psalm 107 Bible Study: 4 Rescue Stories and How to Give Thanks",
+   "description": "The four rescues in Psalm 107 and what they teach about being thankful to God when life is hard.",
+   "photo": "praying-the-psalms-for-a-week-photo.jpg",
+   "crop": [
+    0,
+    300,
+    620,
+    765
+   ],
+   "link": "https://www.wordandhope.com/psalm-107.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=14-psalm-107",
+   "alt": "Photo of a Bible study on a table, above the heading \"4 Rescue Stories in Psalm 107\" and these points: Wanderers lost in the desert; Prisoners in the dark; Fools brought near death; Sailors caught in a storm. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 15,
+   "slug": "philippians-4-10-23",
+   "board": "Bible Study & Devotional Planning",
+   "headline": "What Philippians 4:13 Is Really About",
+   "points": [
+    "Why Paul had to learn contentment",
+    "Where his strength came from",
+    "How God supplies what we need"
+   ],
+   "title": "Philippians 4:11-13 Meaning: How Paul Learned Contentment",
+   "description": "What “I can do all things” means in its setting. A Bible study on Philippians 4:11-13 and learning to be content.",
+   "photo": "philippians-3-gain-and-loss-photo.jpg",
+   "crop": [
+    0,
+    260,
+    620,
+    725
+   ],
+   "link": "https://www.wordandhope.com/philippians-4-10-23.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=15-philippians-4-10-23",
+   "alt": "Photo of a Bible study on a table, above the heading \"What Philippians 4:13 Is Really About\" and these points: Why Paul had to learn contentment; Where his strength came from; How God supplies what we need. From wordandhope.com.",
+   "status": "ready"
+  },
+  {
+   "n": 16,
+   "slug": "psalm-23",
+   "board": "Prayer and the Psalms",
+   "headline": "Psalm 23 Meaning: A Shepherd, Not an Easy Life",
+   "points": [
+    "Rest is given, not earned",
+    "He is with you in the valley",
+    "His goodness follows you home"
+   ],
+   "title": "Psalm 23 Meaning: A Shepherd, Not an Easy Life",
+   "description": "What Psalm 23 promises and what it does not. A plain explanation of the shepherd psalm for hard times.",
+   "photo": null,
+   "crop": null,
+   "link": "https://www.wordandhope.com/psalm-23.html?utm_source=pinterest&utm_medium=social&utm_campaign=articles&utm_content=16-psalm-23",
+   "alt": "Text graphic with the heading \"Psalm 23 Meaning: A Shepherd, Not an Easy Life\" and these points: Rest is given, not earned; He is with you in the valley; His goodness follows you home. From wordandhope.com.",
+   "status": "ready"
+  }
+ ]
+}
