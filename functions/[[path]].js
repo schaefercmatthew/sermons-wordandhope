@@ -48,7 +48,7 @@ const PASSTHROUGH_EXACT = new Set([
 
 // Hub pages (built by scripts/build_pages.py into pages/). Root-level assets
 // can't be fetched from this Function, so these paths map to pages/*.html.
-const HUB_PAGES = ["home", "counseling", "contact", "partner", "privacy", "terms", "cookies", "refunds", "marriage-checkin", "printables",
+const HUB_PAGES = ["counseling", "contact", "partner", "privacy", "terms", "cookies", "refunds", "marriage-checkin", "printables",
   "anxiety-printable", "psalm-51-printable", "praying-the-psalms-printable", "psalm-73-printable", "philippians-3-printable",
   "fasting-printable", "free-library"];
 
@@ -77,11 +77,20 @@ export async function onRequest(context) {
   if (internal && SLUGS.has(internal[1])) {
     return Response.redirect(`${url.origin}/${internal[1]}.html${url.search}`, 301);
   }
+  if (path === "/home" || path === "/home.html" || path === "/home/") {
+    return Response.redirect(url.origin + "/" + url.search, 301);
+  }
   if (path === "/library/") return Response.redirect(url.origin + "/library" + url.search, 301);
   if (path === "/pastors-planner-2027") return Response.redirect(url.origin + "/pastors-planner-2027/" + url.search, 301);
   if (path === "/anxiety-workbook") return Response.redirect(url.origin + "/anxiety-workbook/" + url.search, 301);
-  if (["/classics", "/classics/confessions", "/classics/confessions/a-restless-heart", "/classics/confessions/the-boy-who-prayed-not-to-be-beaten", "/classics/confessions/smoke-and-wind"].includes(path)) return Response.redirect(url.origin + path + "/" + url.search, 301);
+  if (path === "/classics" || (path.startsWith("/classics/") && !path.endsWith("/") && !/\.[a-z0-9]+$/i.test(path))) {
+    return Response.redirect(url.origin + path + "/" + url.search, 301);
+  }
   if (path === "/fasting-book") return Response.redirect(url.origin + "/fasting-book/" + url.search, 301);
+
+  if (path === "/favicon.ico") {
+    return fetchAsset(env, request, "/assets/favicon.ico");
+  }
 
   if (Object.hasOwn(ROOT_FILES, path)) {
     const file = ROOT_FILES[path];

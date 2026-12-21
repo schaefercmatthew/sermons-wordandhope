@@ -277,7 +277,7 @@ def build_home():
     <div class="ph-text">
       <p class="kicker">Sermons, printables, pastoral answers</p>
       <h1>Start with what you are facing.</h1>
-      <p class="deck">Bible based help from Word and Hope</p>
+      <p class="deck">Bible-based help from Word and Hope</p>
       <p class="hero-actions"><a class="btn" href="#topics">Browse by topic</a> <a class="btn-link" href="/library">All articles</a></p>
     </div>
     <figure class="ph-photo"><img src="{HOME_HERO}" alt="An open Bible on a light wooden table beside a potted plant" width="1200" height="1500"></figure>
@@ -335,7 +335,7 @@ def build_home():
 {signup_block(also=also)}
 
 <div class="wrap closing">
-  <p>I am Matthew Schaefer, pastor at First Baptist Church of Wellston. These articles grow out of sermons I have preached. If you need to talk with someone, I offer biblical counseling online on a donation basis.</p>
+  <p>I am Matthew Schaefer, pastor at First Baptist Church of Wellston. These articles grow out of sermons I have preached. If you need to talk with someone, I offer free online biblical counseling, supported by optional donations.</p>
   <p class="hero-actions" style="margin:0;font-size:inherit"><a class="btn-link" href="/counseling">About counseling</a> <a class="btn-link" href="/anxiety-workbook/">Anxiety workbook</a> <a class="btn-link" href="/fasting-book/">My book on fasting</a></p>
 </div>
 '''
@@ -938,9 +938,12 @@ def landing_link(topic_slug):
 def printable_card(topic_slug):
     p = TOPIC_PRINTABLES[topic_slug]
     t = next(x for x in ALL_TOPICS if x["slug"] == topic_slug)
+    lp = next((x for x in LANDING_PAGES if x["topic"] == topic_slug), None)
+    img = f'<img src="/assets/{p["slug"]}-photo.jpg" alt="A printed copy of the {esc(p["title"])} printable on a desk" width="600" height="800" loading="lazy">'
+    media = f'<a href="/{lp["path"]}">{img}</a>' if lp else img
     return f'''<section class="block">
   <div class="wrap printable">
-    <div class="printable-media"><img src="/assets/{p["slug"]}-photo.jpg" alt="A printed copy of the {esc(p["title"])} printable on a desk" width="600" height="800" loading="lazy"></div>
+    <div class="printable-media">{media}</div>
     <div class="printable-text">
       <p class="kicker">{p["kicker"]}</p>
       <h2 class="block-h">{esc(p["title"])}</h2>
