@@ -328,7 +328,7 @@ def build_home():
         <span class="res-card-body">
           <span class="kicker">30-Day Workbook</span>
           <h3>Biblical Anxiety Workbook</h3>
-          <p>Thirty guided days in Scripture for anxiety, discouragement, and waiting. Available in paperback on Amazon in two visual editions.</p>
+          <p>Thirty guided days in Scripture for anxiety, discouragement, and waiting. Available in paperback on Amazon and digital PDF on Etsy.</p>
           <span class="res-card-cta">See both editions &rarr;</span>
         </span>
       </a>
@@ -386,7 +386,7 @@ def build_topic(t, planner=False):
 <p class="hero-actions" style="margin:14px 0 0"><a class="btn" href="/pastors-planner-2027/">See the planner</a> <a class="btn-link" href="/pastors-planner-2027/#free-sample">Get the free sample</a></p></div>'''
     elif t["slug"] == "anxiety-and-waiting":
         extra_box = '''<div class="callout" style="margin-top:44px"><h2>30-Day Biblical Anxiety Workbook</h2>
-<p>Thirty guided days in Scripture for anxiety, discouragement, and waiting. Available in paperback on Amazon as <em>Steadfast in the Valley</em> and <em>Rooted in Peace</em>.</p>
+<p>Thirty guided days in Scripture for anxiety, discouragement, and waiting. Available in paperback on Amazon and instant digital PDF on Etsy as <em>Steadfast in the Valley</em> and <em>Rooted in Peace</em>.</p>
 <p class="hero-actions" style="margin:14px 0 0"><a class="btn" href="/anxiety-workbook/">See the workbook</a> <a class="btn-link" href="/counseling">Free biblical counseling</a></p></div>'''
     if t["slug"] == "anxiety-and-waiting":
         signup_html = signup_block(also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')
@@ -630,7 +630,7 @@ def build_privacy():
     <li><strong>Cloudflare Pages:</strong> Hosts this website and processes standard technical connection data (such as IP address and request headers) to deliver pages securely and protect against abuse.</li>
     <li><strong>MailerLite:</strong> Processes email addresses submitted through our signup forms and manages confirmations and unsubscribes.</li>
     <li><strong>Google Fonts:</strong> Delivers typography stylesheets used on our pages, which sends a standard web request to Google servers.</li>
-    <li><strong>Embedded media &amp; external links:</strong> The Pastor&rsquo;s Planner page includes a privacy-enhanced YouTube embed (<code>youtube-nocookie.com</code>) and a preview video hosted on Etsy&rsquo;s media CDN. Links to Etsy, Amazon, and SermonAudio take you to third-party sites governed by their own privacy policies.</li>
+    <li><strong>Embedded media &amp; external links:</strong> The Pastor&rsquo;s Planner and Anxiety Workbook pages include privacy-enhanced YouTube embeds (<code>youtube-nocookie.com</code>). Links to Etsy, Amazon, and SermonAudio take you to third-party sites governed by their own privacy policies.</li>
   </ul>
 
   <h2>3. Biblical counseling confidentiality &amp; legal exceptions</h2>
@@ -720,8 +720,7 @@ def build_cookies():
   <ul class="plain-list">
     <li><strong>Cloudflare Pages:</strong> Serves our site and may apply strictly necessary security measures (such as bot/DDoS protection) to keep the site available.</li>
     <li><strong>Google Fonts:</strong> Serves the Newsreader and IBM Plex Sans fonts used across the site.</li>
-    <li><strong>YouTube (privacy-enhanced mode):</strong> The <a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a> page embeds a walkthrough video using <code>youtube-nocookie.com</code>. According to YouTube, privacy-enhanced mode does not set cookies until you choose to play the video.</li>
-    <li><strong>Etsy media preview:</strong> The Pastor&rsquo;s Planner page includes a short MP4 navigation preview hosted on Etsy&rsquo;s media CDN.</li>
+    <li><strong>YouTube (privacy-enhanced mode):</strong> The <a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a> and <a href="/anxiety-workbook/">30-Day Anxiety Workbook</a> pages embed preview videos using <code>youtube-nocookie.com</code>. According to YouTube, privacy-enhanced mode does not set cookies until you choose to play the video.</li>
     <li><strong>External links:</strong> Clicking links to Etsy, Amazon, or SermonAudio leaves Word and Hope; those sites use their own cookies under their own policies.</li>
   </ul>
 
