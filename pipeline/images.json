@@ -424,5 +424,26 @@
   "themes": "",
   "extra_themes": "barn manger light stable Christmas Psalm 110",
   "used_by": []
+ },
+ {
+  "image_base": "https://images.unsplash.com/photo-1762689744386-47ae3fe44f9b",
+  "alt": "Dew drops on green grass in a field at sunrise",
+  "themes": "",
+  "extra_themes": "dew morning sunrise grass Psalm 110 verse 3",
+  "used_by": []
+ },
+ {
+  "image_base": "https://images.unsplash.com/photo-1762442675475-89205021686e",
+  "alt": "Ancient stone ruins with columns and stacked stone walls on a hillside",
+  "themes": "",
+  "extra_themes": "ancient ruins stone Melchizedek Salem",
+  "used_by": []
+ },
+ {
+  "image_base": "https://images.unsplash.com/photo-1720967154273-eb95249373f3",
+  "alt": "A dirt road running beside a stream of water",
+  "themes": "",
+  "extra_themes": "brook road stream drink Psalm 110 verse 7",
+  "used_by": []
  }
 ]

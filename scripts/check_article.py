@@ -149,6 +149,23 @@ def main():
 
     # length (prose + quotes, body only)
     n = len(words(strip_tags(body)))
+
+    # inline images: long articles need images spread through the text (hero image is separate)
+    figs = re.findall(r'<figure class="inline-img">.*?</figure>', body, re.S)
+    need = max(1, round(n / 1500)) if n >= 1200 else 0
+    if len(figs) < need:
+        fails.append(f"{len(figs)} inline images in {n} words (need at least {need}, about one per 1500 words, spread through the article)")
+    bases = []
+    for f in figs:
+        im = re.search(r'<img src="([^"?]+)[^"]*" alt="([^"]*)"', f)
+        if not im or not im.group(2).strip():
+            fails.append("inline image without alt text")
+            continue
+        if 'loading="lazy"' not in f:
+            fails.append("inline image missing loading=lazy")
+        bases.append(im.group(1))
+    if len(bases) != len(set(bases)):
+        fails.append("the same inline image is used twice")
     if not a.min_words <= n <= a.max_words:
         fails.append(f"body is {n} words (allowed {a.min_words} to {a.max_words})")
 

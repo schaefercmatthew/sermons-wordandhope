@@ -36,7 +36,7 @@ Write the body HTML to a scratch file, then write `pipeline/meta/<slug>.json`. C
 - `topics`: one or more topic page slugs from `pipeline/topics.json` (use `pastors` for the For Pastors page). `update_site.py` adds the article to those pages.
 - Series only: `series` (a key in `pipeline/series.json`, which holds the series `title` and `excerpt`) and `series_part` (a number). The front page shows a series as one card linking to its first part.
 - `verse_quote` / `verse_ref`: one or two sentences already quoted in the article, ESV.
-- `image_base`, `hero_alt`, `hero_caption`: see "Hero image" below.
+- `image_base`, `hero_alt`, `hero_caption`: see "Hero image" below. `inline_images`: see "Inline images".
 
 ### Hero image
 
@@ -49,6 +49,20 @@ Write the body HTML to a scratch file, then write `pipeline/meta/<slug>.json`. C
 3. Skip any photo already listed in `pipeline/images.json`. Write an accurate `hero_alt` describing what the photo shows, and a short
    `hero_caption` (usually the key verse reference or a short phrase from the sermon). Then run
    `python3 scripts/pick_image.py add <image_base> "<alt>" "<theme words>"` so it is not chosen twice.
+### Inline images (required for long articles)
+
+One image at the top of a 4,000-word article is not enough. Readers scan, and images break up the text and mark where a new thought starts.
+`check_article.py` fails an article that has fewer inline images than about one per 1,500 words (4,500 words needs 3, 3,000 needs 2, 1,500 needs 1).
+- Place them between paragraphs inside the body, spread evenly, usually near the end of a section or where Matthew uses a concrete picture
+  (the hike, the goat, dew on the grass, a stream beside a road). Never two in a row, never in the first section right under the hero.
+- Find each one the same way as the hero (steps 1 to 3 above): Unsplash License only, `og:image` URL from the photo page, not already in
+  `pipeline/images.json`, not the same as the hero or any other inline image, no identifiable faces, no text or logos, and **no images of Jesus**.
+  Run `pick_image.py add` for each.
+- In the body put a marker `<!--IMG:1-->`, `<!--IMG:2-->`, and so on. In the meta file add
+  `"inline_images": [{"image_base": "...", "alt": "..."}, ...]` in the same order. `build_article.py` writes the `figure.inline-img` markup
+  with lazy loading. Optional `"caption"` per image. Alt text must describe what the photo shows, never the sermon point.
+- If photos cannot be found for some slots, still place fewer and say so in the report. Do not reuse the hero or invent a URL.
+
 4. If no suitable photo turns up after a few searches, or the fetch fails, use the fallback: set `"image_local": true` in the meta file
    and run `python3 scripts/make_image.py pipeline/meta/<slug>.json assets/heroes`. It draws a branded verse card from `verse_quote`
    and `verse_ref`. Commit the two PNGs in `assets/heroes/` with the article, and mention the fallback in the report.

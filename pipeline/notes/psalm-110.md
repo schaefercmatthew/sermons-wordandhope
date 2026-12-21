@@ -30,3 +30,6 @@ Unsplash photo-1640188886273-86aff07ee9f5 (empty barn with beams of light; no pe
 - "this week" removed from "I know what I did this week" and "who has struggled this week" (evergreen).
 - Small asides dropped, none carrying an argument: "That's something we know is true, right? Amen to that," "Jesus rules," "starting in verse 8," "Look, ...", verse-turning cues.
 - The pull quote repeats his closing contrast and sits after "That is who Christmas is about," as he preached it.
+
+## Inline images
+Three inline photos added (dew at sunrise, stone ruins, road beside a stream), matching his dew image (v3), Melchizedek's city, and the brook (v7). None depict Jesus. Alt text is from the Unsplash page titles and descriptions, not from viewing the images.

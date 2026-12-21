@@ -38,6 +38,7 @@ phrases, pulpit-only references ("turn with me"), and anything tied to the day i
 - Use local or private details known only to the congregation (names of families, local places).
   Replace with a universal image or drop the detail.
 
+- Long articles need inline images spread through the text, about one per 1,500 words (the script checks this).
 - No images of Jesus anywhere: no hero photo, figurine, painting, or icon of him, including baby Jesus (rule from Matthew, Dec 21). The reviewer fails any article whose hero depicts him.
 
 ## Voice

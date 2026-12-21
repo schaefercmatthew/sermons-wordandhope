@@ -21,5 +21,19 @@
     "prayer-and-worship"
   ],
   "verse_quote": "The LORD says to my Lord: Sit at my right hand, until I make your enemies your footstool.",
-  "verse_ref": "Psalm 110:1"
+  "verse_ref": "Psalm 110:1",
+  "inline_images": [
+    {
+      "image_base": "https://images.unsplash.com/photo-1762689744386-47ae3fe44f9b",
+      "alt": "Dew drops on green grass in a field at sunrise"
+    },
+    {
+      "image_base": "https://images.unsplash.com/photo-1762442675475-89205021686e",
+      "alt": "Ancient stone ruins with columns and stacked stone walls on a hillside"
+    },
+    {
+      "image_base": "https://images.unsplash.com/photo-1720967154273-eb95249373f3",
+      "alt": "A dirt road running beside a stream of water"
+    }
+  ]
 }

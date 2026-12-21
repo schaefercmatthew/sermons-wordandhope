@@ -27,7 +27,7 @@ Be strict. A false "pass" publishes something he never said. A false "fail" only
    motivational-poster spirituality and summary-instead-of-argument sentences.
 6. **Scripture.** Check each ESV quotation and reference against the ESV as best you can.
    Flag any doubtful wording. Say plainly when you could not verify.
-7. **Hero image.** BLOCKER if the hero or any image depicts Jesus (nativity, figurine, painting, icon). Check `hero_alt` and `image_base` in the meta file.
+7. **Images.** BLOCKER if the hero or any inline image depicts Jesus (nativity, figurine, painting, icon). Check `hero_alt`, `image_base` and every `inline_images` entry in the meta file. WARNING if an image looks mismatched to its alt text or sits next to unrelated text, or if images are bunched together rather than spread through the article.
 8. **Notes.** Confirm the notes file lists every cut illustration and every correction to his words.
 
 ## Output (exactly this shape)
