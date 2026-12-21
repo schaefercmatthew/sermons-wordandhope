@@ -74,15 +74,16 @@ def page(path,title,desc,body,og,ld,extra_head=""):
 <style>{css}{EXTRA}</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site"><div class="wide"><a class="brand" href="/">Word and Hope</a>
-<nav><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
-<main>
+<nav aria-label="Primary"><a href="/library">Articles</a><a href="/classics/" aria-current="page">Classics of the Faith</a><a href="/counseling">Counseling</a></nav></div></header>
+<main id="main">
 {body}
 </main>
 <footer class="site"><div class="wide">
 <div><h3>Word and Hope</h3><p>Free Biblical Counseling<br><a href="mailto:matthew@wordandhope.com">matthew@wordandhope.com</a></p></div>
 <div><h3>Explore</h3><ul><li><a href="/library">Sermon Articles</a></li><li><a href="/classics/">Classics of the Faith</a></li><li><a href="/printables">Free Printables</a></li><li><a href="/anxiety-workbook/">Anxiety Workbook</a></li><li><a href="/topics/knowing-christ">Knowing Christ</a></li><li><a href="/counseling">Counseling</a></li><li><a href="/contact">Contact</a></li></ul></div>
-<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope. Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
+<div style="max-width:320px"><p class="small">&copy; 2026 Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></p><p class="small">Retold from Augustine, <em>Confessions</em> (public domain).</p></div>
 </div></footer>
 </body></html>
 '''
@@ -116,16 +117,19 @@ def text_url(bn,c=None): return f"/{TX}/book-{bn}/"+(f"#c{bn}-{c}" if c else "")
 GUIDE=f"/{CF}/book-1-reading-companion.pdf"
 ENDPOINT="https://assets.mailerlite.com/jsonp/2843084/forms/207059235892102653/subscribe"
 def signup(ep=None):
-    return f'''<link rel="stylesheet" href="/assets/signup.css?v=wb2">
+    return f'''<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="downloads"><div class="wh-in">
 <div class="wh-copy"><p class="wh-kicker">Free downloads</p>
 <h2>Get the printable guides</h2>
 <p>Reading the comic is free and always will be. If you want the PDFs, enter your email and I will send you the link to my free library. It has the Reading Companion for each book we have finished, with a chapter map, key lines retold, deeper questions for a group or for yourself, a glossary, and a short reading plan, along with my other printables.</p></div>
-<div class="wh-act"><form><label for="wh-email-conf" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<div class="wh-act"><form novalidate>
+<div class="wh-fields"><label for="wh-email-conf" class="sr-only">Email address</label><input id="wh-email-conf" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-fine-conf"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-conf-consent"><input id="wh-email-conf-consent" type="checkbox" required><span>I agree to receive the requested free guides and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p></div>
+<p class="wh-fine" id="wh-fine-conf">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p></div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>'''
+<script src="/assets/signup.js?v=lib2" defer></script>'''
 def fig(slug,p,first):
     f=p["file"]; E=f"/{CF}/{slug}/img"
     load='fetchpriority="high"' if first else 'loading="lazy"'

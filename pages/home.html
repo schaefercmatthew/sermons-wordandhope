@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb4">
-<link rel="stylesheet" href="/assets/hub.css?v=wb4">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Word and Hope", "url": "https://www.wordandhope.com/", "isPartOf": {"@type": "WebSite", "name": "Word and Hope", "url": "https://www.wordandhope.com"}, "description": "Bible-based articles and biblical counseling from pastor Matthew Schaefer.", "publisher": {"@type": "Person", "name": "Matthew Schaefer", "jobTitle": "Pastor", "affiliation": {"@type": "Organization", "name": "First Baptist Church of Wellston"}}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -35,7 +36,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="page-hero">
   <div class="wrap">
     <div class="ph-text">
@@ -58,7 +59,7 @@
 
 <section class="block">
   <div class="wrap feature" style="flex-direction:row-reverse">
-    <div class="feature-media"><a href="/classics/confessions/a-restless-heart/" tabindex="-1" aria-hidden="true"><img src="/classics/home-feature.webp" alt="" loading="lazy" width="1200" height="900"></a></div>
+    <div class="feature-media"><a href="/classics/confessions/a-restless-heart/" tabindex="-1" aria-hidden="true"><img src="/classics/home-feature.webp" alt="Illustrated panel from Augustine's Confessions web comic" loading="lazy" width="1200" height="900"></a></div>
     <div class="feature-text">
       <p class="kicker">Classics of the Faith</p>
       <h2 class="block-h">Augustine&rsquo;s <em>Confessions</em>, retold</h2>
@@ -72,7 +73,7 @@
   <div class="wrap latest">
     <div class="latest-media">
       <p class="kicker">Latest</p>
-      <a href="/jesus-assumes-you-will-fast.html" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1643229901819-5631ef3893b6?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" width="1200" height="900"></a>
+      <a href="/jesus-assumes-you-will-fast.html" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1643229901819-5631ef3893b6?auto=format&fit=crop&w=1200&q=80" alt="Featured photo for Does the Bible Command Fasting? Matthew 6:16-18" loading="lazy" width="1200" height="900"></a>
     </div>
     <div class="latest-text">
       <p class="latest-ref">Matthew 6:16-18</p>
@@ -86,7 +87,7 @@
 
 <section class="block">
   <div class="wrap feature">
-    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="" loading="lazy" width="1600" height="1600"></a></div>
+    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="The Pastor's Planner 2027 digital ministry planner displayed on a tablet" loading="lazy" width="1600" height="1600"></a></div>
     <div class="feature-text">
       <p class="kicker">For pastors</p>
       <h2 class="block-h">Planning a year of ministry?</h2>
@@ -97,7 +98,7 @@
 </section>
 
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb4">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="free-printable"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable</p>
@@ -105,12 +106,15 @@
 <p>One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email" style="position:absolute;left:-9999px">Email address</label><input id="wh-email" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email" class="sr-only">Email address</label><input id="wh-email" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-consent"><input id="wh-email-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">The library also has a marriage check-in, prayer, and fasting printables. <a href="/printables">See them all</a></p>
+<p class="wh-fine" id="wh-email-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">The library also has a marriage check-in, prayer, and fasting printables. <a href="/printables">See them all</a></p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 
@@ -142,12 +146,14 @@
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>

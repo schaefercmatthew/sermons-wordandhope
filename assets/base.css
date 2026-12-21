@@ -9,7 +9,7 @@
   --paper:#fbf9f4;
   --ink:#1c2b27;
   --ink-soft:#3a4a45;
-  --muted:#5b6a64;
+  --muted:#4b5a54;
   --rule:#cdc6b6;
   --forest:#1f3a34;
   --forest-2:#2a4a42;
@@ -18,8 +18,8 @@
   --on-dark-soft:#c9d3cd;
   --sage:#dfe5da;
   --sage-rule:#a9b5a3;
-  --clay:#a8532f;
-  --clay-dark:#8c4224;
+  --clay:#944422;
+  --clay-dark:#753418;
   --cream:#f7f1e6;
   --brass:#d2a54a;
   --serif:'Newsreader', Georgia, 'Times New Roman', serif;
@@ -44,10 +44,31 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
+.skip-link{
+  position:absolute;left:-9999px;top:8px;z-index:200;
+  background:var(--forest-deep);color:var(--on-dark)!important;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:12px 18px;text-decoration:none;border:2px solid var(--brass);
+}
+.skip-link:focus{left:12px;outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--clay);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--clay-dark);text-decoration-thickness:2px}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.form-consent{
+  display:flex!important;align-items:flex-start;gap:12px;margin:0 0 22px;
+  font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--ink-soft);cursor:pointer;
+}
+.form-consent input[type="checkbox"]{
+  width:20px;height:20px;margin:2px 0 0;flex:0 0 20px;accent-color:var(--forest);cursor:pointer;
+}
+.crisis-box{
+  background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--clay);
+  padding:20px 24px;margin:28px 0;font-size:16.5px;line-height:1.6;
+}
+.crisis-box p{margin:0 0 10px}
+.crisis-box p:last-child{margin:0}
 
 .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 .narrow{max-width:800px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}

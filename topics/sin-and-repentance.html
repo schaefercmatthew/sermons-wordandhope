@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/base.css?v=wb4">
-<link rel="stylesheet" href="/assets/hub.css?v=wb4">
+<link rel="stylesheet" href="/assets/base.css?v=wb5">
+<link rel="stylesheet" href="/assets/hub.css?v=wb5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Sin, Repentance, and Obedience", "url": "https://www.wordandhope.com/topics/sin-and-repentance", "isPartOf": {"@type": "WebSite", "name": "Word and Hope"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
@@ -35,7 +36,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="page-hero short">
   <div class="wrap">
     <div class="ph-text">
@@ -43,7 +44,7 @@
       <h1>Sin, Repentance, and Obedience</h1>
       <p class="deck">Scripture speaks plainly about sin, and just as plainly about mercy. These articles cover confession, repentance, partial obedience, and what it looks like to actually do what God says, not only to hear it.</p>
     </div>
-    <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1756229463912-7ed352bc94df?auto=format&fit=crop&w=1200&q=80" alt="" width="1200" height="900"></figure>
+    <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1756229463912-7ed352bc94df?auto=format&fit=crop&w=1200&q=80" alt="Topic header photograph for Sin, Repentance, and Obedience" width="1200" height="900"></figure>
   </div>
 </section>
 
@@ -103,7 +104,7 @@
   </div>
 </section>
 <!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb4">
+<link rel="stylesheet" href="/assets/signup.css?v=wb5">
 <section class="wh-signup" id="free-printable"><div class="wh-in">
 <div class="wh-copy">
 <p class="wh-kicker">Free printable</p>
@@ -111,12 +112,15 @@
 <p>Confession with Psalm 51. One page to work through alone with your Bible open. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
 </div>
 <div class="wh-act">
-<form><label for="wh-email-psalm-51-confession" style="position:absolute;left:-9999px">Email address</label><input id="wh-email-psalm-51-confession" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Send me the link</button></form>
+<form novalidate>
+<div class="wh-fields"><label for="wh-email-psalm-51-confession" class="sr-only">Email address</label><input id="wh-email-psalm-51-confession" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-psalm-51-confession-fine"><button type="submit">Email me the free library link</button></div>
+<label class="wh-consent" for="wh-email-psalm-51-confession-consent"><input id="wh-email-psalm-51-confession-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
+</form>
 <p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine">You will be asked to confirm your email. Unsubscribe any time.</p><p class="wh-also">More free printables: <a href="/printables">see them all</a></p>
+<p class="wh-fine" id="wh-email-psalm-51-confession-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p><p class="wh-also">More free printables: <a href="/printables">see them all</a></p>
 </div>
 </div></section>
-<script src="/assets/signup.js?v=lib1" defer></script>
+<script src="/assets/signup.js?v=lib2" defer></script>
 <!-- /wh-signup -->
 
 <section class="block band-forest">
@@ -149,12 +153,14 @@
           <li><a href="/fasting-book/">The fasting book</a></li>
           <li><a href="/counseling">Counseling</a></li>
           <li><a href="/partner">Support this ministry</a></li>
-          <li><a href="/privacy">Privacy policy</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; Word and Hope</span><span>Scripture quotations are from the ESV&reg;</span></div>
+    <div class="foot-bottom">
+      <span>&copy; Word and Hope &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a> &middot; <a href="/refunds">Refunds</a></span>
+      <span>Scripture quotations are from the ESV&reg;</span>
+    </div>
   </div>
 </footer>
 </body>
