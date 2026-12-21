@@ -188,11 +188,11 @@ def topic_phrase(name):
 def build_related_html(slug, topic):
     step = SLUG_OVERRIDES.get(slug) or TOPIC_NEXT_STEPS[topic["slug"]]
     p_href, p_label = step["primary"]
-    sec_html = "".join(
-        f'<a class="btn-link" href="{href}">{esc(label)}</a>'
-        for href, label in step["secondary"]
-    )
-    related = pick_related(slug, topic, count=4)
+    sec_html = ""
+    if step["secondary"]:
+        s_href, s_label = step["secondary"][0]
+        sec_html = f' <a class="btn-link" href="{s_href}">{esc(s_label)}</a>'
+    related = pick_related(slug, topic, count=3)
     rows = "".join(
         f'<a class="row" href="/{a["slug"]}.html">'
         f'<span>{esc(a["title"])}</span>'
@@ -201,19 +201,16 @@ def build_related_html(slug, topic):
     )
     return f'''<!-- wh-related -->
 <section class="related-block" aria-label="Related resources and articles">
-  <div class="next-resource">
-    <p class="kicker">{esc(step["kicker"])}</p>
-    <h2>{esc(step["heading"])}</h2>
-    <p>{esc(step["body"])}</p>
-    <div class="next-resource-links">
-      <a class="btn" href="{p_href}">{esc(p_label)}</a>
-      {sec_html}
-    </div>
-  </div>
   <p class="kicker">Keep reading</p>
   <h2 class="related-title">More on {esc(topic_phrase(topic["name"]))}</h2>
   <div class="rows">
 {rows}  </div>
+  <div class="next-resource">
+    <p class="next-resource-copy"><strong>{esc(step["heading"])}.</strong> {esc(step["body"])}</p>
+    <div class="next-resource-links">
+      <a class="btn" href="{p_href}">{esc(p_label)}</a>{sec_html}
+    </div>
+  </div>
   <p class="more"><a href="/topics/{topic["slug"]}">All articles on {esc(topic_phrase(topic["name"]))}</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
 </section>
 <!-- /wh-related -->'''

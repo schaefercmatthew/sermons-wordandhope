@@ -14,7 +14,7 @@ SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
 # Workbook direction (Dec 2026): Newsreader + IBM Plex Sans. Bump CSS_V when the stylesheets change.
-CSS_V = "wb6"
+CSS_V = "wb7"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
 
 def topic_phrase(name):
@@ -68,7 +68,8 @@ HEADER = '''<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>
@@ -356,44 +357,6 @@ TOPIC_SEO = {
     "pastors": ("Articles for Pastors and Preachers", "Articles for pastors on how Scripture speaks to those who lead, plus the Pastor's Planner 2027 for planning a year of ministry."),
 }
 
-TOPIC_RESOURCE_LINKS = {
-    "anxiety-and-waiting": [
-        ("/anxiety-workbook/", "30-Day Biblical Anxiety Workbook"),
-        ("/anxiety-printable", "Free Anxiety & Philippians 4 printable"),
-        ("/counseling", "Free online biblical counseling"),
-    ],
-    "envy-and-contentment": [
-        ("/psalm-73-printable", "Free Psalm 73 printable (My Portion)"),
-        ("/anxiety-workbook/", "30-Day Biblical Anxiety Workbook"),
-        ("/printables", "All free printables"),
-    ],
-    "sin-and-repentance": [
-        ("/psalm-51-printable", "Free Psalm 51 confession sheet"),
-        ("/counseling", "Free online biblical counseling"),
-        ("/printables", "All free printables"),
-    ],
-    "prayer-and-worship": [
-        ("/praying-the-psalms-printable", "Free 7-day Praying the Psalms guide"),
-        ("/fasting-printable", "Free guide to your first fast"),
-        ("/fasting-book/", "The fasting book"),
-    ],
-    "knowing-christ": [
-        ("/philippians-3-printable", "Free Philippians 3 printable (Gain and Loss)"),
-        ("/classics/", "Classics of the Faith: Augustine's Confessions"),
-        ("/printables", "All free printables"),
-    ],
-    "marriage": [
-        ("/marriage-checkin", "Free Weekly Marriage Check-In printable"),
-        ("/counseling", "Free online biblical counseling"),
-        ("/printables", "All free printables"),
-    ],
-    "pastors": [
-        ("/pastors-planner-2027/", "Pastor's Planner 2027"),
-        ("/classics/", "Classics of the Faith"),
-        ("/counseling", "About biblical counseling"),
-    ],
-}
-
 def build_topic(t, planner=False):
     arts = [ARTICLES[s] for s in t["articles"]]
     # Newest first, but a series stays together (dated by its newest part) and reads Part 1 onward.
@@ -406,18 +369,28 @@ def build_topic(t, planner=False):
     others = [x for x in ALL_TOPICS if x["slug"] != t["slug"]]
     extra_box = ""
     if planner:
-        extra_box = '''<div class="callout"><h2>Pastor&rsquo;s Planner 2027</h2>
+        extra_box = '''<div class="callout" style="margin-top:44px"><h2>Pastor&rsquo;s Planner 2027</h2>
 <p>A digital ministry planner for pastors. You can try a free five-page sample before you buy.</p>
-<p><a class="btn" href="/pastors-planner-2027/">See the planner</a> <a class="btn-link" href="/pastors-planner-2027/#free-sample">Get the free sample</a></p></div>'''
+<p class="hero-actions" style="margin:14px 0 0"><a class="btn" href="/pastors-planner-2027/">See the planner</a> <a class="btn-link" href="/pastors-planner-2027/#free-sample">Get the free sample</a></p></div>'''
     elif t["slug"] == "anxiety-and-waiting":
-        extra_box = '''<div class="callout"><h2>30-Day Biblical Anxiety Workbook</h2>
-<p>Thirty guided days in Scripture for anxiety, discouragement, and waiting. Available as <em>Steadfast in the Valley</em> and <em>Rooted in Peace</em>, with both the GoodNotes / iPad PDF and Print-Ready PDF included.</p>
-<p class="hero-actions" style="margin:14px 0 0"><a class="btn" href="/anxiety-workbook/">See the workbook</a> <a class="btn-link" href="/anxiety-printable">Try the free Philippians 4 printable</a> <a class="btn-link" href="/counseling">Biblical counseling</a></p></div>'''
-    res_links = TOPIC_RESOURCE_LINKS.get(t["slug"], [])
-    res_row = ""
-    if res_links:
-        links_html = " &nbsp;&middot;&nbsp; ".join(f'<a href="{href}">{esc(label)}</a>' for href, label in res_links)
-        res_row = f'<p class="more">Related resources: {links_html}</p>'
+        extra_box = '''<div class="callout" style="margin-top:44px"><h2>30-Day Biblical Anxiety Workbook</h2>
+<p>Thirty guided days in Scripture for anxiety, discouragement, and waiting. Available in paperback on Amazon as <em>Steadfast in the Valley</em> and <em>Rooted in Peace</em>.</p>
+<p class="hero-actions" style="margin:14px 0 0"><a class="btn" href="/anxiety-workbook/">See the workbook</a> <a class="btn-link" href="/counseling">Free biblical counseling</a></p></div>'''
+    if t["slug"] == "anxiety-and-waiting":
+        signup_html = signup_block(also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>')
+    elif t["slug"] == "marriage":
+        signup_html = marriage_signup()
+    elif t["slug"] == "prayer-and-worship":
+        p = TOPIC_PRINTABLES[t["slug"]]
+        signup_html = signup_block(
+            kicker=p["kicker"], title=p["title"],
+            desc=f'{p["short"]} {LIB_ASK}',
+            uid="wh-email-prayer-and-worship",
+            also='<p class="wh-also">Also see <a href="/fasting-printable">A Simple First Fast</a>, <a href="/fasting-book/">the fasting book</a>, or <a href="/printables">all printables</a>.</p>')
+    elif t["slug"] in TOPIC_PRINTABLES:
+        signup_html = topic_signup(t["slug"])
+    else:
+        signup_html = ""
     ld = json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":t["name"],
         "url":f'{SITE}/topics/{t["slug"]}',"isPartOf":{"@type":"WebSite","name":"Word and Hope"}})
     body = f'''<section class="page-hero short">
@@ -430,15 +403,14 @@ def build_topic(t, planner=False):
     <figure class="ph-photo"><img src="{big(arts[0]["image"], 1200)}" alt="Topic header photograph for {esc(t["name"])}" width="1200" height="900"></figure>
   </div>
 </section>
-{extra_box and '<div class="wrap">'+extra_box+'</div>'}
 <section class="block" style="padding-top:0">
   <div class="wrap">
     <p class="kicker">Articles</p>
     <div class="agrid">{"".join(card(a) for a in arts)}</div>
-    {res_row}
+    {extra_box}
   </div>
 </section>
-{signup_block(also='<p class="wh-also">More free printables: <a href="/printables">see them all</a></p>') if t["slug"] == "anxiety-and-waiting" else (marriage_signup() if t["slug"] == "marriage" else (topic_signup(t["slug"]) if t["slug"] in TOPIC_PRINTABLES else ""))}
+{signup_html}
 <section class="block band-forest">
   <div class="wrap">
     <p class="kicker">Other topics</p>
@@ -931,85 +903,71 @@ def build_landing(lp):
     write(f"pages/{lp['path']}.html", head(f"{lp['h1']} | Word and Hope", desc, "/" + lp["path"],
         ldjson("WebPage", title, "/" + lp["path"])) + HEADER + body + footer())
 
-def landing_link(topic_slug):
-    lp = next((x for x in LANDING_PAGES if x["topic"] == topic_slug), None)
-    return f'<p><a class="btn-link" href="/{lp["path"]}">See what is on the page</a></p>' if lp else ""
-
-def printable_card(topic_slug):
-    p = TOPIC_PRINTABLES[topic_slug]
-    t = next(x for x in ALL_TOPICS if x["slug"] == topic_slug)
-    lp = next((x for x in LANDING_PAGES if x["topic"] == topic_slug), None)
-    img = f'<img src="/assets/{p["slug"]}-photo.jpg" alt="A printed copy of the {esc(p["title"])} printable on a desk" width="600" height="800" loading="lazy">'
-    media = f'<a href="/{lp["path"]}">{img}</a>' if lp else img
-    return f'''<section class="block">
-  <div class="wrap printable">
-    <div class="printable-media">{media}</div>
-    <div class="printable-text">
-      <p class="kicker">{p["kicker"]}</p>
-      <h2 class="block-h">{esc(p["title"])}</h2>
-      <p class="deck">{esc(p["desc"])} It goes with the articles on <a href="/topics/{topic_slug}">{esc(topic_phrase(t["name"]))}</a>.</p>
-      {landing_link(topic_slug)}
+def printable_grid_card(img, alt, kicker, title, desc, href, topic_href, topic_label, w=600, h=800):
+    return f'''<article class="pcard">
+  <a class="pcard-media" href="{href}"><img src="/assets/{img}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a>
+  <div class="pcard-body">
+    <p class="kicker">{kicker}</p>
+    <h2>{title}</h2>
+    <p class="pcard-desc">{desc}</p>
+    <div class="pcard-links">
+      <a class="btn-link" href="{href}">Preview sheet</a>
+      <a class="pcard-topic" href="{topic_href}">{topic_label}</a>
     </div>
   </div>
-</section>'''
+</article>'''
 
 def library_band(sid, title="Get every printable", kicker="Free printable library"):
     return signup_block(kicker, title,
         "Seven one-page sheets for your Bible study, plus the Reading Companions for Augustine's Confessions, all in one place. Enter your email once and I will send you the link. New printables are added to the same page.",
         sid=sid, uid="wh-email-" + sid, also='<p class="wh-also">Free to print and share for personal and church use.</p>')
 
-def printable_row(img, alt, kicker, title, desc, href, loading=' loading="lazy"', w=600, h=800):
-    return f'''<section class="block">
-  <div class="wrap printable">
-    <div class="printable-media"><a href="{href}"><img src="/assets/{img}" alt="{alt}" width="{w}" height="{h}"{loading}></a></div>
-    <div class="printable-text">
-      <p class="kicker">{kicker}</p>
-      <h2 class="block-h">{title}</h2>
-      <p class="deck">{desc}</p>
-      <p><a class="btn-link" href="{href}">See what is on the page</a></p>
-    </div>
-  </div>
-</section>'''
-
 def build_printables():
-    anxiety = printable_row("anxiety-and-philippians-4-photo.jpg", "A printed copy of the Anxiety and Philippians 4 printable on a desk",
-        "For anxious days", "Anxiety and Philippians 4",
-        'One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers. It goes with the articles on <a href="/topics/anxiety-and-waiting">anxiety and waiting</a> and the <a href="/anxiety-workbook/">30-day anxiety workbook</a>.',
-        "/anxiety-printable")
-    marriage = printable_row("marriage-checkin-photo.jpg", "A printed Weekly Marriage Check-In on a table between two coffee mugs",
-        "For couples", "Weekly Marriage Check-In",
-        'A page to fill in together once a week: thankful, honest, and ready to serve each other, with Scripture to keep the conversation on solid ground. It goes with the articles on <a href="/topics/marriage">marriage</a>.',
-        "/marriage-checkin")
-    fasting = printable_row("a-simple-first-fast-preview.jpg", "The A Simple First Fast printable",
+    cards = [
+        printable_grid_card(
+            "anxiety-and-philippians-4-photo.jpg",
+            "A printed copy of the Anxiety and Philippians 4 printable on a desk",
+            "For anxious days", "Anxiety and Philippians 4",
+            "One sheet, front and back, with five short steps from Philippians 4:6-9 and room to write out your answers.",
+            "/anxiety-printable", "/topics/anxiety-and-waiting", "Anxiety &amp; waiting articles"),
+        printable_grid_card(
+            "marriage-checkin-photo.jpg",
+            "A printed Weekly Marriage Check-In on a table between two coffee mugs",
+            "For couples", "Weekly Marriage Check-In",
+            "A page to fill in together once a week: thankful, honest, and ready to serve each other with Scripture open.",
+            "/marriage-checkin", "/topics/marriage", "Marriage articles"),
+    ]
+    for topic_slug, p in TOPIC_PRINTABLES.items():
+        t = next(x for x in ALL_TOPICS if x["slug"] == topic_slug)
+        lp = next(x for x in LANDING_PAGES if x["topic"] == topic_slug)
+        cards.append(printable_grid_card(
+            f'{p["slug"]}-photo.jpg',
+            f'A printed copy of the {esc(p["title"])} printable on a desk',
+            p["kicker"], esc(p["title"]), esc(p["desc"]),
+            f'/{lp["path"]}', f'/topics/{topic_slug}', esc(t["name"])))
+    cards.append(printable_grid_card(
+        "a-simple-first-fast-preview.jpg",
+        "The A Simple First Fast printable",
         "For fasting", "A Simple First Fast",
-        'A one-page guide for planning a fast from Matthew 6: why you are fasting, when and how, what to do when hunger comes, and room to write afterward. It goes with the article <a href="/jesus-assumes-you-will-fast.html">Jesus Assumes You Will Fast</a> and <a href="/fasting-book/">my book on fasting</a>.',
-        "/fasting-printable", w=600, h=776)
-    more_band = '''<section class="block band-sage">
-  <div class="wrap narrow">
-    <p class="kicker">Go deeper</p>
-    <h2 class="block-h">Longer workbooks, books, and classics</h2>
-    <p class="lead">Looking for more than a single sheet? Explore the full workbooks and reading guides across Word and Hope.</p>
-    <ul class="link-list">
-      <li><a href="/anxiety-workbook/">30-Day Biblical Anxiety Workbook (Steadfast in the Valley &amp; Rooted in Peace)</a></li>
-      <li><a href="/classics/">Classics of the Faith: Augustine&rsquo;s Confessions comic &amp; plain-English text</a></li>
-      <li><a href="/pastors-planner-2027/">The Pastor&rsquo;s Planner 2027 (for GoodNotes &amp; PDF apps)</a></li>
-      <li><a href="/fasting-book/">The Overlooked Spiritual Discipline: Fasting</a></li>
-      <li><a href="/counseling">Free online biblical counseling</a></li>
-    </ul>
-  </div>
-</section>'''
+        "A one-page guide for planning a fast from Matthew 6: why you are fasting, when and how, and room to reflect afterward.",
+        "/fasting-printable", "/fasting-book/", "See the fasting book", w=600, h=776))
+
     body = f'''<div class="wrap topic-head">
   <p class="kicker">Free printables</p>
   <h1>Printables for the week</h1>
-  <p class="deck">One-page sheets to use with your Bible open, one for each topic. They are all in one free library. Enter your email once and I will send you the link, and you can download every sheet.</p>
+  <p class="deck">Seven one-page sheets to use with your Bible open, one for each topic. Enter your email once below and I will send you the link to download every sheet (plus the <em>Confessions</em> Reading Companions).</p>
 </div>
-{library_band("printables-top")}
-{anxiety}
-{marriage}
-{"".join(printable_card(k) for k in TOPIC_PRINTABLES)}
-{fasting}
-{library_band("printables-bottom", "Get the whole library")}
-{more_band}'''
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="pgrid">
+      {"".join(cards)}
+    </div>
+  </div>
+</section>
+{library_band("printables-library")}
+<div class="wrap printables-more">
+  <p>Looking for longer studies? Explore the <a href="/anxiety-workbook/">30-Day Anxiety Workbook</a>, <a href="/classics/">Classics of the Faith</a>, <a href="/pastors-planner-2027/">Pastor&rsquo;s Planner 2027</a>, or <a href="/fasting-book/">the fasting book</a>.</p>
+</div>'''
     write("pages/printables.html", head("Free Christian Printables | Word and Hope",
         "Free one-page Bible printables from pastor Matthew Schaefer on anxiety, marriage, confession, praying the Psalms, envy and contentment, knowing Christ, and fasting.", "/printables",
         ldjson("CollectionPage", "Free printables", "/printables")) + HEADER + body + footer())

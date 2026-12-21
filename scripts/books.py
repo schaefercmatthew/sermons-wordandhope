@@ -29,8 +29,6 @@ def cover_url(book):
 def books_block(books):
     """End-of-article 'Books Worth Reading' block: covers side by side, each linking to Amazon."""
     items = list(books)
-    if not any(b["title"] == OWN_BOOK["title"] for b in items):
-        items.append(OWN_BOOK)
     cells = "".join(
         '<li><a class="book-cover" href="{u}" target="_blank" rel="sponsored noopener noreferrer">'
         '<img src="{img}" alt="{alt}" width="107" height="160" loading="lazy"></a>'
@@ -51,10 +49,19 @@ _DATA = json.load(open(os.path.join(os.path.dirname(__file__), "..", "pipeline",
 
 
 def books_for(slug, tags=""):
-    """Picks for an article: slug override first, then the first matching tag, then the default set."""
+    """Picks for an article: slug override first, then the first matching tag, then the default set.
+    Only appends Matthew's fasting book when the article is about fasting or prayer."""
     if slug in _DATA["by_slug"]:
-        return _DATA["by_slug"][slug]
-    for t in [x.strip() for x in tags.split(",") if x.strip()]:
-        if t in _DATA["by_tag"]:
-            return _DATA["by_tag"][t]
-    return _DATA["default"]
+        picks = list(_DATA["by_slug"][slug])
+    else:
+        picks = None
+        for t in [x.strip() for x in tags.split(",") if x.strip()]:
+            if t in _DATA["by_tag"]:
+                picks = list(_DATA["by_tag"][t])
+                break
+        if picks is None:
+            picks = list(_DATA["default"])
+    low = (slug + " " + tags).lower()
+    if any(k in low for k in ("fast", "prayer", "praying")) and not any(b["title"] == OWN_BOOK["title"] for b in picks):
+        picks.append(OWN_BOOK)
+    return picks

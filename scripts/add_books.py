@@ -16,8 +16,11 @@ for f in sorted(glob.glob("articles/*.html")):
     block = books_block(books_for(slug, a.get("tags", "")))
     s = open(f, encoding="utf-8").read()
     s = BLOCK.sub("", s)
-    if '<section class="author">' not in s:
-        print("no author box:", f); continue
-    s = s.replace('<section class="author">', block + '\n\n  <section class="author">', 1)
+    if '<!-- wh-related -->' in s:
+        s = s.replace('<!-- wh-related -->', block + '\n\n<!-- wh-related -->', 1)
+    elif '<section class="author">' in s:
+        s = s.replace('<section class="author">', block + '\n\n  <section class="author">', 1)
+    else:
+        print("no anchor:", f); continue
     open(f, "w", encoding="utf-8").write(s)
 print("done")

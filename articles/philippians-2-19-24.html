@@ -48,9 +48,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/base.css?v=wb6">
-<link rel="stylesheet" href="/assets/hub.css?v=wb6">
-<link rel="stylesheet" href="/assets/article.css?v=wb6">
+<link rel="stylesheet" href="/assets/base.css?v=wb7">
+<link rel="stylesheet" href="/assets/hub.css?v=wb7">
+<link rel="stylesheet" href="/assets/article.css?v=wb7">
 </head>
 <body>
 
@@ -58,7 +58,8 @@
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>
@@ -193,28 +194,24 @@
   <section class="books" aria-labelledby="books-h">
     <h2 id="books-h">Books Worth Reading</h2>
     <p class="books-intro">If this passage has stayed with you, these will take you further.</p>
-    <ul class="book-grid"><li><a class="book-cover" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/087552608X.01._SL160_.jpg" alt="Cover of Seeing with New Eyes" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Seeing with New Eyes</a><span class="book-by">David Powlison</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/1934885533.01._SL160_.jpg" alt="Cover of How People Change" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">How People Change</a><span class="book-by">Timothy S. Lane and Paul David Tripp</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/0802808506.01._SL160_.jpg" alt="Cover of Created in God&#x27;s Image" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Created in God&#x27;s Image</a><span class="book-by">Anthony A. Hoekema</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/B09KNCWZH7?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/B09KNCWZH7.01._SL160_.jpg" alt="Cover of The Overlooked Spiritual Discipline: Fasting" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/B09KNCWZH7?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">The Overlooked Spiritual Discipline: Fasting</a><span class="book-by">Matthew Schaefer</span></li></ul>
+    <ul class="book-grid"><li><a class="book-cover" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/087552608X.01._SL160_.jpg" alt="Cover of Seeing with New Eyes" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/087552608X?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Seeing with New Eyes</a><span class="book-by">David Powlison</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/1934885533.01._SL160_.jpg" alt="Cover of How People Change" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/1934885533?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">How People Change</a><span class="book-by">Timothy S. Lane and Paul David Tripp</span></li><li><a class="book-cover" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer"><img src="https://m.media-amazon.com/images/P/0802808506.01._SL160_.jpg" alt="Cover of Created in God&#x27;s Image" width="107" height="160" loading="lazy"></a><a class="book-title" href="https://www.amazon.com/dp/0802808506?tag=schaefer0e-20" target="_blank" rel="sponsored noopener noreferrer">Created in God&#x27;s Image</a><span class="book-by">Anthony A. Hoekema</span></li></ul>
     <p class="affiliate">As an Amazon Associate I earn from qualifying purchases.</p>
   </section>
 
 <!-- wh-related -->
 <section class="related-block" aria-label="Related resources and articles">
-  <div class="next-resource">
-    <p class="kicker">For pastors</p>
-    <h2>The Pastor&#x27;s Planner 2027</h2>
-    <p>A 154-page linked digital planner for GoodNotes and PDF apps with facing sermon prep pages, a pastoral care log, a prayer list, and quarterly check-ins.</p>
-    <div class="next-resource-links">
-      <a class="btn" href="/pastors-planner-2027/">See the Pastor&#x27;s Planner</a>
-      <a class="btn-link" href="/pastors-planner-2027/#free-sample">Try a free sample</a><a class="btn-link" href="/topics/pastors">All articles for pastors</a>
-    </div>
-  </div>
   <p class="kicker">Keep reading</p>
   <h2 class="related-title">More on for pastors</h2>
   <div class="rows">
 <a class="row" href="/malachi-2-1-9.html"><span>Why Pastors Are Held to a Higher Standard (Malachi 2:1-9)</span><span class="row-ref">Malachi 2:1-9</span></a>
 <a class="row" href="/preaching-christ-from-the-old-testament.html"><span>Did the Prophets Know They Wrote About Jesus? Hosea 11:1</span><span class="row-ref">Hosea 11:1</span></a>
 <a class="row" href="/malachi-1-gods-covenant-love.html"><span>Why Did God Say He Hated Esau? Malachi 1 Explained</span><span class="row-ref">Malachi 1:1-5</span></a>
-<a class="row" href="/psalm-119-9-16.html"><span>Psalm 119:9-16: How Can a Young Man Keep His Way Pure?</span><span class="row-ref">Psalm 119:9-16</span></a>
+  </div>
+  <div class="next-resource">
+    <p class="next-resource-copy"><strong>The Pastor&#x27;s Planner 2027.</strong> A 154-page linked digital planner for GoodNotes and PDF apps with facing sermon prep pages, a pastoral care log, a prayer list, and quarterly check-ins.</p>
+    <div class="next-resource-links">
+      <a class="btn" href="/pastors-planner-2027/">See the Pastor&#x27;s Planner</a> <a class="btn-link" href="/pastors-planner-2027/#free-sample">Try a free sample</a>
+    </div>
   </div>
   <p class="more"><a href="/topics/pastors">All articles on for pastors</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
 </section>

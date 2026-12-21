@@ -31,16 +31,17 @@
   "mainEntityOfPage": "https://www.wordandhope.com/psalm-42-43.html"
 }
 </script>
-<link rel="stylesheet" href="/assets/base.css?v=wb6">
-<link rel="stylesheet" href="/assets/hub.css?v=wb6">
-<link rel="stylesheet" href="/assets/article.css?v=wb6">
+<link rel="stylesheet" href="/assets/base.css?v=wb7">
+<link rel="stylesheet" href="/assets/hub.css?v=wb7">
+<link rel="stylesheet" href="/assets/article.css?v=wb7">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap site-head-row">
     <a class="brand" href="/" aria-label="Word and Hope home">Word and Hope</a>
-    <nav class="primary" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu" onclick="var n=document.getElementById('site-nav'),o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="primary" id="site-nav" aria-label="Primary">
       <a href="/#topics">Topics</a>
       <a href="/library">Articles</a>
       <a href="/classics/">Classics</a>
@@ -151,22 +152,18 @@
 
 <!-- wh-related -->
 <section class="related-block" aria-label="Related resources and articles">
-  <div class="next-resource">
-    <p class="kicker">Next step for anxious days</p>
-    <h2>Walk through 30 days in Scripture</h2>
-    <p>If you want a steady daily guide for anxiety, discouragement, and waiting, see the 30-Day Biblical Anxiety Workbook (Steadfast in the Valley and Rooted in Peace). You can also start free with the one-page Philippians 4 worksheet.</p>
-    <div class="next-resource-links">
-      <a class="btn" href="/anxiety-workbook/">See the 30-day workbook</a>
-      <a class="btn-link" href="/anxiety-printable">Free Philippians 4 printable</a><a class="btn-link" href="/counseling">Biblical counseling</a>
-    </div>
-  </div>
   <p class="kicker">Keep reading</p>
   <h2 class="related-title">More on anxiety, discouragement, and waiting</h2>
   <div class="rows">
 <a class="row" href="/psalm-23.html"><span>Psalm 23 Meaning: A Shepherd, Not an Easy Life</span><span class="row-ref">Psalm 23</span></a>
 <a class="row" href="/psalm-63.html"><span>Psalm 63: Praying When You Feel Spiritually Dry</span><span class="row-ref">Psalm 63</span></a>
 <a class="row" href="/1-samuel-23.html"><span>1 Samuel 23: When the People You Saved Turn on You</span><span class="row-ref">1 Samuel 23:1-29</span></a>
-<a class="row" href="/psalm-147-pt-1.html"><span>Psalm 147: God Counts Stars and Heals the Brokenhearted</span><span class="row-ref">Psalm 147:1-11</span></a>
+  </div>
+  <div class="next-resource">
+    <p class="next-resource-copy"><strong>Walk through 30 days in Scripture.</strong> If you want a steady daily guide for anxiety, discouragement, and waiting, see the 30-Day Biblical Anxiety Workbook (Steadfast in the Valley and Rooted in Peace). You can also start free with the one-page Philippians 4 worksheet.</p>
+    <div class="next-resource-links">
+      <a class="btn" href="/anxiety-workbook/">See the 30-day workbook</a> <a class="btn-link" href="/anxiety-printable">Free Philippians 4 printable</a>
+    </div>
   </div>
   <p class="more"><a href="/topics/anxiety-and-waiting">All articles on anxiety, discouragement, and waiting</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a></p>
 </section>
@@ -182,26 +179,6 @@
       </div>
     </div>
   </section>
-
-<!-- wh-signup -->
-<link rel="stylesheet" href="/assets/signup.css?v=wb6">
-<section class="wh-signup" id="free-printable"><div class="wh-in">
-<div class="wh-copy">
-<p class="wh-kicker">Free printable</p>
-<h2>Anxiety and Philippians 4</h2>
-<p>One sheet, front and back, with five short steps and room to write out your answers. Enter your email and I will send you the link to my free printable library, which includes this one.</p>
-</div>
-<div class="wh-act">
-<form novalidate>
-<div class="wh-fields"><label for="wh-email" class="sr-only">Email address</label><input id="wh-email" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="wh-email-fine"><button type="submit">Email me the free library link</button></div>
-<label class="wh-consent" for="wh-email-consent"><input id="wh-email-consent" type="checkbox" required><span>I agree to receive the requested free resources and occasional emails from Word and Hope, and I have read the <a href="/privacy">Privacy Policy</a>.</span></label>
-</form>
-<p class="wh-msg" role="status" aria-live="polite"></p>
-<p class="wh-fine" id="wh-email-fine">We collect only your email address. You will be asked to confirm it, and you can unsubscribe any time.</p>
-</div>
-</div></section>
-<script src="/assets/signup.js?v=lib2" defer></script>
-<!-- /wh-signup -->
 </main>
 
 <footer class="site">
