@@ -1,0 +1,261 @@
+{
+ "episode": 2,
+ "book": 6,
+ "title": "The Beggar and the Arena",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 6, Episode 2, The Beggar and the Arena. A recap of the story so far.",
+   "text": [
+    "Book 6, Episode 2: The Beggar and the Arena",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. His mother has joined him in Milan, and Bishop Ambrose’s sermons are changing his mind. But he still wants to be rich, married and admired.",
+    "Retold in plain modern English from Book 6, part 2 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine climbs a steep marble stair, reaching for a laurel wreath, a bag of coins and a wedding veil that hang just out of reach.",
+   "narrator": "Milan, about the year 385.",
+   "augustine": "I gasped after honors, profits, and marriage, and you laughed."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine alone in a lamplit room at night, practicing a speech from a scroll, his face strained and anxious.",
+   "narrator": "He was hired to praise the emperor in public.",
+   "augustine": "I was preparing to deliver a speech praising the emperor, full of lies meant to win applause from people who knew perfectly well they were lies."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine walks down a Milan street with Alypius and another friend, looking burdened.",
+   "augustine": "How wretched I was that day, and how cleverly you made me feel my misery!"
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A cheerful old beggar with wild gray hair and a scruffy gray beard sits against a wall in a Milan street, laughing, a clay wine cup in his hand.",
+   "augustine": "…I noticed a poor beggar, already well fed (I think), joking and cheerful."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine has stopped in the street and stares at the laughing old beggar. His friends look back at him, puzzled.",
+   "augustine": "…he was cheerful and I was anxious. He was carefree and I was trembling."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine speaks earnestly to his friend, pointing back toward the old beggar sitting by the wall.",
+   "augustine": "That beggar had already beat us to it, and we might never get there.",
+   "bubbles": [
+    "All this work, just to be happy. He got there with a few coins."
+   ]
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two scenes, one above the other. Above, the old beggar sleeps soundly in a dark doorway. Below, young Augustine lies awake in a fine bed.",
+   "augustine": "He would sleep off his drunkenness that very night. I had gone to sleep with mine and woken up with it…"
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A classroom in Carthage. Alypius, a student, listens with bright eyes as young Augustine teaches from a lectern.",
+   "narrator": "The friend beside him was Alypius, from his own hometown. Years before, he had been his student.",
+   "augustine": "He loved me deeply because I seemed good and learned to him…"
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A roaring chariot-racing stadium in Carthage, chariots turning in clouds of dust. In the stands, Alypius shouts with his fists raised.",
+   "narrator": "In Carthage, Alypius was hooked on the chariot races.",
+   "augustine": "…the whirlpool of Carthaginian life, where idle shows boil over, had sucked him into a madness for the chariot races."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A classroom. Young Augustine makes a pointed comparison with one hand, while Alypius sits up straight on his bench as if struck by the words.",
+   "narrator": "One day, in class, Augustine happened to make a joke about racing fans. He was not thinking of Alypius at all.",
+   "augustine": "He took it straight to heart, assuming I said it entirely for his sake."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: Alypius climbs out of a deep muddy pit full of broken chariot wheels, shaking off the mud.",
+   "augustine": "…Alypius tore himself out of that deep pit where he had been sinking so gladly…"
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A street in Rome near the great amphitheater. Laughing young men pull Alypius along by the arms as he resists.",
+   "narrator": "Later Alypius went to Rome to study law. He hated the gladiator fights. His friends dragged him there anyway.",
+   "bubbles": [
+    "You can drag my body into that place, but can you turn my mind and eyes to the show?"
+   ]
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The crowded stands of an amphitheater. Alypius sits with his eyes shut tight and his jaw set while everyone around him shouts.",
+   "augustine": "Alypius shut the doors of his eyes and forbade his mind to step out into such evil. If only he had plugged his ears too."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Thousands of spectators in an amphitheater leap to their feet in one huge roar.",
+   "augustine": "At some sudden turn in the fight, a massive roar from the entire crowd slammed into him."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of Alypius, his eyes suddenly wide open, shocked and fascinated.",
+   "augustine": "…he opened his eyes."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The long shadows of two armed gladiators on the sand of an arena, a helmet lying on the ground. No injury is shown.",
+   "augustine": "In that instant his soul suffered a worse wound than the gladiator’s body he wanted to see."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Alypius on his feet in the stands, shouting wildly with the crowd around him.",
+   "augustine": "He was no longer the man who had walked in; he was just one of the crowd he had joined…"
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Carthage at noon. Alypius walks alone through an empty forum with a writing tablet, rehearsing a speech.",
+   "narrator": "It was not the first lesson of his life. Back in Carthage, as a student, he had been walking in the forum, practicing a speech."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A young thief in a cloak hacks at an iron grating above the silversmiths' stalls with a small axe, then looks up in alarm.",
+   "narrator": "A thief was cutting lead from a roof grating nearby. He heard voices, dropped his axe and ran."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Alypius stands holding an axe he has just picked up, puzzled, as angry shopkeepers come up the street behind him.",
+   "augustine": "He found the axe and stood staring at it in wonder when the men burst in…"
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Angry shopkeepers grab Alypius by the shoulders and pull him through the street.",
+   "augustine": "They grabbed him and hauled him off, boasting to the crowd gathering in the forum that they had caught a thief red-handed…"
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A dignified gray-haired architect in a white toga takes Alypius by the hand in the street, recognizing him.",
+   "narrator": "An architect who knew Alypius met them on the way. He took him by the hand and asked what had happened."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "At a house doorway, a small slave boy looks at the axe and says whose it is, while Alypius and the architect watch.",
+   "narrator": "They went to the real thief’s house. A little slave boy was at the door.",
+   "augustine": "…the future dispenser of your Word (and judge of many disputes in your Church) walked away wiser and better trained.",
+   "bubbles": [
+    "Whose axe is this?",
+    "Ours!"
+   ]
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A Roman office. Alypius, seated at a table, pushes away a heavy bag of coins offered by a powerful, scowling senator.",
+   "narrator": "As a legal adviser in Rome, he would not bend for a powerful senator.",
+   "augustine": "He was offered a bribe and laughed it off silently. He was threatened and trampled the threats underfoot…"
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Nebridius arrives in Milan, greeted with open arms by young Augustine and Alypius.",
+   "narrator": "Their friend Nebridius left his home, his land and his mother in Africa to join them.",
+   "augustine": "He came to Milan for one reason only: to live with me in a burning search for truth and wisdom."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, Alypius and Nebridius sit around a lamp and an empty bowl at night, sighing over open books.",
+   "augustine": "There we were: three needy men, gasping out our poverty to one another and waiting for you to give us food in due season."
+  },
+  {
+   "n": 28,
+   "file": "p28",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“He was carefree and I was trembling.” What are you wearing yourself out to get? What do you think it will give you?",
+    "“If only he had plugged his ears too.” Where do you trust your own strength when you should stay away, or ask for help?",
+    "“…three needy men, gasping out our poverty to one another.” Who are the friends you can be needy with?",
+    "That is the end of Episode 2. Next: a wedding is planned, and someone is sent away."
+   ]
+  }
+ ]
+}

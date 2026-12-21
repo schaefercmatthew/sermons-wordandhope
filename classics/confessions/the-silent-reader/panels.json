@@ -1,0 +1,253 @@
+{
+ "episode": 1,
+ "book": 6,
+ "title": "The Silent Reader",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 6, Episode 1, The Silent Reader. A recap of the story so far.",
+   "text": [
+    "Book 6, Episode 1: The Silent Reader",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. At thirty he has left the Manichees, a sect that promised him everything. Now he teaches in Milan, sure of almost nothing.",
+    "Retold in plain modern English from Book 6, part 1 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, looking up from the page with a searching, sorrowful face.",
+   "narrator": "Hippo, North Africa, about the year 397.",
+   "augustine": "My hope from my youth, where were you for me, and where had you gone?"
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A North African harbor. Monica, a widow in a dark veil, stands on the quay with a small bundle beside a merchant ship, determined.",
+   "narrator": "Monica had prayed for her son for years. When he sailed off without her, she went after him.",
+   "augustine": "…my mother had joined me, strong in devotion, following me over land and sea…"
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A merchant ship tossed by a storm at night. Monica stands calm on the deck, one hand on the mast, comforting frightened sailors.",
+   "augustine": "Even during the perils of the voyage she comforted the sailors themselves…"
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The gate of Milan. Monica, dusty from travel, embraces young Augustine, who looks tired.",
+   "narrator": "Milan, Italy, about the year 385.",
+   "augustine": "She found me in serious danger, too, from despairing of ever tracking down the truth."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A plain room in Milan. Young Augustine sits across a table from his mother, speaking honestly with open hands. Monica listens, calm.",
+   "augustine": "…she did not leap with joy as if hearing something unexpected.",
+   "bubbles": [
+    "I’m not a Manichee anymore, Mother. But I’m not a Christian either."
+   ]
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica with a quiet, confident smile, one hand on her heart, sunlight on her face.",
+   "narrator": "‘Catholic’ here means the one universal Church.",
+   "augustine": "…she believed in Christ that before she left this life, she would see me a faithful catholic."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A tall brick church in Milan. Monica stands at the front of the crowd, listening with shining eyes as Bishop Ambrose preaches.",
+   "narrator": "She went to hear Ambrose, the bishop of Milan, every chance she had.",
+   "augustine": "She loved that man like an angel of God…"
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica carries a basket of bread, porridge and a little jug of wine along a path toward a martyr's shrine.",
+   "narrator": "Back in Africa, people brought food and wine to the graves of the martyrs, Christians killed for their faith."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A doorkeeper at the gate of a shrine politely raises his hand to stop Monica, who holds her basket.",
+   "narrator": "In Milan, the bishop had put a stop to it.",
+   "augustine": "As soon as she learned the bishop had forbidden it, she accepted the ruling so devoutly and obediently that I was amazed…"
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica hands bread from her basket to poor people sitting by a wall.",
+   "augustine": "…giving what she could to the poor…"
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica stands at a plain stone tomb with her empty hands open over it, at peace.",
+   "augustine": "In place of a basket full of fruits of the earth, she learned to bring to the martyrs’ memorials a heart full of purer prayers…"
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "On the church steps, Ambrose speaks warmly to young Augustine, gesturing toward Monica, who prays in the background.",
+   "augustine": "He had no idea what kind of son she had: one who doubted all those things…",
+   "bubbles": [
+    "You are blessed to have such a mother."
+   ]
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A crowd of townspeople with troubles presses around Ambrose. At the back, young Augustine waits, unable to get near.",
+   "narrator": "Augustine had a hundred questions for Ambrose. He could never get near him.",
+   "augustine": "…crowds of busy people kept me away from his ear and mouth while he served their needs."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Ambrose alone at a table reading a large open book in silence, his lips closed.",
+   "narrator": "In those days, reading was often done aloud. Ambrose read in silence.",
+   "augustine": "When he read, his eyes glided across the pages and his heart searched out the meaning, while his voice and tongue stayed still."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine and two friends sit quietly on a bench watching Ambrose, who reads at his desk and does not look up.",
+   "augustine": "We would sit there in long silence (who would dare interrupt someone so focused?)…"
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine slips out of the room, looking back over his shoulder at Ambrose, who is absorbed in his book.",
+   "augustine": "…and eventually slip back out."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Ambrose preaches with a raised hand and an open book, golden light falling from high windows.",
+   "narrator": "But every Sunday he could listen.",
+   "augustine": "In his sermons to the people I gladly heard Ambrose repeat, like a rule he recommended carefully: The letter kills, but the spirit gives life."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine draws aside a heavy curtain, and warm golden light pours out onto him. He shields his eyes.",
+   "augustine": "…he pulled back the mystical veil and opened spiritually the very passages that seemed to teach nonsense taken literally…"
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine in a church crowd, blushing, one hand over his mouth, embarrassed and glad at once.",
+   "narrator": "He had always said that Christians think God has a body. They don’t.",
+   "augustine": "…I blushed with joy to realize that for all those years I had been barking not at the catholic faith, but at the inventions of bodily thinking."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine stands before a stone wall and sees that the monster looming there is only his own shadow.",
+   "augustine": "…instead of asking in order to learn, I had attacked in order to accuse."
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine clings to the edge of a high cliff at night, while a hand of light reaches down toward him.",
+   "augustine": "I held my heart back from giving assent, terrified of falling off a cliff; hanging in suspense only killed me more."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine sits on a bench, turning his face away from a kind old doctor who offers him a cup of medicine.",
+   "augustine": "…someone who has suffered under a bad doctor is afraid to trust even a good one."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young augustine sits under a tree thinking, while dreamlike pictures float above him: a far-off city, an old battle, and a mother holding a baby.",
+   "narrator": "Then he noticed how much he already took on trust: far cities, old wars, even who his parents were.",
+   "augustine": "Unless we believed those things, we could get nothing done in this life."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A large open book on a stand in a sunny square, with poor people, children and scholars all gathered close around it.",
+   "narrator": "He began to trust the Bible. Anyone could read it, and no one could reach the bottom of it.",
+   "augustine": "It greets everyone in the plainest words and humblest style…"
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, with a small grateful smile, one hand resting flat on an open book.",
+   "augustine": "I sighed, and you heard me. I tossed back and forth, and you steered me. I walked the wide road of the world, and you never left me."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“…instead of asking in order to learn, I had attacked in order to accuse.” What have you argued against without ever really asking about it?",
+    "“…someone who has suffered under a bad doctor is afraid to trust even a good one.” Has a bad teacher or church made it hard for you to trust God?",
+    "“She found me in serious danger.” Who is praying for you? Who are you praying for?",
+    "That is the end of Episode 1. Next: a happy beggar, and a friend who could not look away."
+   ]
+  }
+ ]
+}
