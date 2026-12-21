@@ -245,8 +245,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/base.css?v=wb7">
-<link rel="stylesheet" href="/assets/library.css?v=wb7">
+<link rel="stylesheet" href="/assets/base.css?v=wb8">
+<link rel="stylesheet" href="/assets/library.css?v=wb8">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -320,6 +320,16 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="library-heading">The article library</h2>
+        <div class="library-controls">
+          <label for="library-search" class="sr-only">Search articles by title, Scripture, or topic</label>
+          <input id="library-search" class="library-search" type="search" placeholder="Search by title, Scripture, or topic..." autocomplete="off">
+          <p id="library-count" class="library-count" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div id="library-empty" class="library-empty" hidden>
+        <p>No articles matched that search or filter.</p>
+        <button type="button" class="btn" id="library-reset">Show all articles</button>
       </div>
 
       <div class="article-grid">
@@ -1257,7 +1267,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var targets = document.querySelectorAll('.article-card, .section-head, .cta-inner');
+    var targets = document.querySelectorAll('.article-card, .cta-inner');
     if (prefersReduced || !('IntersectionObserver' in window)) {
       targets.forEach(function (el) { el.classList.add('reveal', 'is-visible'); });
       return;
@@ -1276,35 +1286,70 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var buttons = document.querySelectorAll('.topic-chip[data-filter]');
-    var cards = document.querySelectorAll('.article-card[data-tags]');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.article-card[data-tags]'));
     var heading = document.getElementById('library-heading');
+    var searchInput = document.getElementById('library-search');
+    var countEl = document.getElementById('library-count');
+    var emptyEl = document.getElementById('library-empty');
+    var resetBtn = document.getElementById('library-reset');
     var defaultHeading = heading ? heading.textContent : '';
     var activeFilter = null;
+    var total = cards.length;
+
+    function applyFilters() {
+      var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var shown = 0;
+      cards.forEach(function (card) {
+        var matchTag = true;
+        if (activeFilter) {
+          var tags = card.getAttribute('data-tags').split(',').map(function (t) { return t.trim(); });
+          matchTag = tags.indexOf(activeFilter) !== -1;
+        }
+        var matchText = !q || (card.textContent + ' ' + (card.getAttribute('data-tags') || '')).toLowerCase().indexOf(q) !== -1;
+        var ok = matchTag && matchText;
+        card.style.display = ok ? '' : 'none';
+        if (ok) {
+          card.classList.add('is-visible');
+          shown++;
+        }
+      });
+      if (heading) {
+        heading.textContent = activeFilter || defaultHeading;
+      }
+      if (countEl) {
+        countEl.textContent = (activeFilter || q)
+          ? 'Showing ' + shown + ' of ' + total + ' articles'
+          : total + ' articles';
+      }
+      if (emptyEl) {
+        emptyEl.hidden = shown > 0;
+      }
+    }
 
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var filter = btn.getAttribute('data-filter');
-        if (activeFilter === filter) {
-          activeFilter = null;
-        } else {
-          activeFilter = filter;
-        }
-        if (heading) {
-          heading.textContent = activeFilter || defaultHeading;
-        }
+        activeFilter = (activeFilter === filter) ? null : filter;
         buttons.forEach(function (b) {
           b.classList.toggle('is-active', b.getAttribute('data-filter') === activeFilter);
         });
-        cards.forEach(function (card) {
-          if (!activeFilter) {
-            card.style.display = '';
-            return;
-          }
-          var tags = card.getAttribute('data-tags').split(',').map(function (t) { return t.trim(); });
-          card.style.display = tags.indexOf(activeFilter) !== -1 ? '' : 'none';
-        });
+        applyFilters();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        activeFilter = null;
+        if (searchInput) searchInput.value = '';
+        buttons.forEach(function (b) { b.classList.remove('is-active'); });
+        applyFilters();
+        if (searchInput) searchInput.focus();
+      });
+    }
+    applyFilters();
   });
 </script>
 

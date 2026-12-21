@@ -14,7 +14,7 @@ SITE = os.environ.get("SITE_URL", "https://www.wordandhope.com")
 esc = html.escape
 
 # Workbook direction (Dec 2026): Newsreader + IBM Plex Sans. Bump CSS_V when the stylesheets change.
-CSS_V = "wb7"
+CSS_V = "wb8"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
 
 def topic_phrase(name):
@@ -289,19 +289,7 @@ def build_home():
   <div class="wrap">
     <p class="kicker">Browse by topic</p>
     {topic_cards(ALL_TOPICS)}
-    <p class="more"><a href="/topics/pastors">For pastors</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a> &nbsp;&middot;&nbsp; <a href="/anxiety-workbook/">30-day anxiety workbook</a> &nbsp;&middot;&nbsp; <a href="/printables">Free printables</a></p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap feature" style="flex-direction:row-reverse">
-    <div class="feature-media"><a href="/classics/confessions/a-restless-heart/" tabindex="-1" aria-hidden="true"><img src="/classics/home-feature.webp" alt="Illustrated panel from Augustine's Confessions web comic" loading="lazy" width="1200" height="900"></a></div>
-    <div class="feature-text">
-      <p class="kicker">Classics of the Faith</p>
-      <h2 class="block-h">Augustine&rsquo;s <em>Confessions</em>, retold</h2>
-      <p>Great Christian books in plain modern English. We are starting with Augustine&rsquo;s <em>Confessions</em> as an illustrated web comic, free to read.</p>
-      <p class="hero-actions"><a class="btn" href="/classics/confessions/a-restless-heart/">Read Episode 1</a> <a class="btn-link" href="/classics/">Classics of the Faith</a></p>
-    </div>
+    <p class="more"><a href="/topics/pastors">For pastors</a> &nbsp;&middot;&nbsp; <a href="/library">All articles</a> &nbsp;&middot;&nbsp; <a href="/printables">Free printables</a></p>
   </div>
 </section>
 
@@ -322,13 +310,37 @@ def build_home():
 </section>
 
 <section class="block">
-  <div class="wrap feature">
-    <div class="feature-media"><a href="/pastors-planner-2027/" tabindex="-1" aria-hidden="true"><img src="/pastors-planner-2027/img/hero.jpg" alt="The Pastor's Planner 2027 digital ministry planner displayed on a tablet" loading="lazy" width="1600" height="1600"></a></div>
-    <div class="feature-text">
-      <p class="kicker">For pastors</p>
-      <h2 class="block-h">Planning a year of ministry?</h2>
-      <p>The Pastor&rsquo;s Planner 2027 is a digital planner built for pastors, with sermon prep, pastoral care, and calendar pages in one linked PDF.</p>
-      <p class="hero-actions"><a class="btn" href="/pastors-planner-2027/">See the Pastor&rsquo;s Planner</a> <a class="btn-link" href="/topics/pastors">Articles for pastors</a></p>
+  <div class="wrap">
+    <p class="kicker">Books, classics, and tools</p>
+    <h2 class="block-h" style="margin-bottom:6px">Go deeper with Scripture</h2>
+    <div class="res-grid">
+      <a class="res-card" href="/classics/">
+        <span class="res-card-media"><img src="/classics/home-feature.webp" alt="Illustrated panel from Augustine's Confessions web comic" loading="lazy" width="1200" height="900"></span>
+        <span class="res-card-body">
+          <span class="kicker">Classics of the Faith</span>
+          <h3>Augustine&rsquo;s <em>Confessions</em>, retold</h3>
+          <p>Great Christian books in plain modern English, starting with Augustine&rsquo;s <em>Confessions</em> as a free illustrated web comic.</p>
+          <span class="res-card-cta">Read free &rarr;</span>
+        </span>
+      </a>
+      <a class="res-card" href="/anxiety-workbook/">
+        <span class="res-card-media"><img src="/anxiety-workbook/img/hero.jpg" alt="Steadfast in the Valley and Rooted in Peace 30-day biblical anxiety workbooks" loading="lazy" width="1600" height="1060"></span>
+        <span class="res-card-body">
+          <span class="kicker">30-Day Workbook</span>
+          <h3>Biblical Anxiety Workbook</h3>
+          <p>Thirty guided days in Scripture for anxiety, discouragement, and waiting. Available in paperback on Amazon in two visual editions.</p>
+          <span class="res-card-cta">See both editions &rarr;</span>
+        </span>
+      </a>
+      <a class="res-card" href="/pastors-planner-2027/">
+        <span class="res-card-media"><img src="/pastors-planner-2027/img/hero.jpg" alt="The Pastor's Planner 2027 digital ministry planner displayed on a tablet" loading="lazy" width="1600" height="1600" style="object-position:center 72%"></span>
+        <span class="res-card-body">
+          <span class="kicker">For Pastors</span>
+          <h3>The Pastor&rsquo;s Planner 2027</h3>
+          <p>A hyperlinked digital planner built for pastors, with 52 sermon prep spreads, pastoral care log, and calendar in one PDF.</p>
+          <span class="res-card-cta">See the planner &rarr;</span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -337,7 +349,7 @@ def build_home():
 
 <div class="wrap closing">
   <p>I am Matthew Schaefer, pastor at First Baptist Church of Wellston. These articles grow out of sermons I have preached. If you need to talk with someone, I offer free online biblical counseling, supported by optional donations.</p>
-  <p class="hero-actions" style="margin:0;font-size:inherit"><a class="btn-link" href="/counseling">About counseling</a> <a class="btn-link" href="/anxiety-workbook/">Anxiety workbook</a> <a class="btn-link" href="/fasting-book/">My book on fasting</a></p>
+  <p class="hero-actions" style="margin:0;font-size:inherit"><a class="btn-link" href="/counseling">About counseling</a> <a class="btn-link" href="/fasting-book/">My book on fasting</a></p>
 </div>
 '''
     write("pages/home.html", head("Word and Hope | Bible-Based Help for Hard Days",
