@@ -1,0 +1,250 @@
+{
+ "episode": 1,
+ "book": 7,
+ "title": "The Sponge and the Sea",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 7, Episode 1, The Sponge and the Sea. A recap of the story so far.",
+   "text": [
+    "Book 7, Episode 1: The Sponge and the Sea",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. At thirty-one he has left the Manichees and sent away the woman he loved. One question will not let him rest: if God is good, where does evil come from?",
+    "Retold in plain modern English from Book 7, part 1 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, one finger raised, a small circle drawn in the air above it, thinking.",
+   "narrator": "Hippo, about the year 397.",
+   "augustine": "I still could not picture any substance except the kind these physical eyes normally see."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands in a Milan garden holding a scroll, serious. Behind him a faint, see-through image of himself as a wild youth laughs and waves.",
+   "narrator": "Milan, about the year 385.",
+   "augustine": "By now my evil and shameful youth was dead, and I was moving into young manhood."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine waves his arms to drive off a swarm of dark, ragged shapes that keeps closing in on him.",
+   "narrator": "He tried to think about God. Every picture that came was of some physical thing.",
+   "augustine": "Hardly was it pushed back in the blink of an eye when it clumped right back together, rushing at my sight and clouding it."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine stands on a green hill above the sea, arms open, looking up into sunlight that fills the whole sky.",
+   "augustine": "…I pictured you too, life of my life, as something huge stretching everywhere through endless space…"
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine stands beside an elephant in a beam of light, one hand on his chin, puzzled.",
+   "narrator": "But that made no sense. Would an elephant hold more of God than a sparrow?",
+   "augustine": "It is not like that. Still, you had not yet lit my darkness."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Nebridius leans over a lamplit table and presses a finger to the wood as he makes his point. Young Augustine and Alypius listen closely.",
+   "narrator": "The Manichees said God had to fight an army of darkness. Nebridius had asked a question about that, years before.",
+   "bubbles": [
+    "What could the darkness have done to God if he had refused to fight?"
+   ]
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: an army of dark smoke charges at a tall pillar of light and breaks apart against it.",
+   "narrator": "If it could hurt him, he is not God. If it could not, why fight?",
+   "augustine": "That argument alone was enough to vomit them out of my chest…"
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stares at his own open hand, thinking hard.",
+   "augustine": "Whenever I wanted or refused something, I was completely certain no one other than I wanted or refused it, and I was beginning to see the root of my sin right there."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine kneels on dry ground, pulling up a tall thorny weed with deep, spreading roots.",
+   "augustine": "Who planted that nursery of bitterness inside me, when I was made entirely by my sweetest God?"
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits on a rock by the shore holding a dripping sponge. In a thought bubble, a huge sponge floats in an endless sea.",
+   "narrator": "He pictured God as a sea with no shore, and the whole world as a sponge inside it.",
+   "augustine": "That is how I pictured your finite creation soaked with your infinity."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits under a tree with an open book. In a thought bubble, the whole earth is surrounded by glowing light.",
+   "augustine": "“Being good, he made good things, and look how he surrounds and fills them. Where is evil, then?”"
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands under a huge night sky with his arms spread, a dark crack running through the ground beside him.",
+   "augustine": "“Where did it come from, and how did it sneak in? What is its root and seed?”"
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits at a table at night with his head in his hands. On the wall behind him looms a dark, clawed shadow.",
+   "augustine": "…crushed by biting anxieties about the fear of death and not having found the truth."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Mist swirls through a church as young Augustine rests one hand on a solid stone pillar.",
+   "narrator": "One thing held.",
+   "augustine": "Still, deep inside, faith in your Christ, our Lord and Savior, stuck firmly in my heart inside the catholic Church."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Firminus, a cheerful man with light brown hair, points to a star chart as young Augustine looks at it doubtfully.",
+   "narrator": "He had once trusted astrologers, who claimed the stars at your birth decide your life. A friend named Firminus came to ask about his own chart.",
+   "augustine": "…I was almost convinced the whole thing was ridiculous nonsense."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits studying an astrologer's chart. Above him, as a memory, the white-haired doctor Vindicianus raises a warning hand.",
+   "narrator": "An old doctor, Vindicianus, had warned him about this years ago.",
+   "augustine": "…by saying plenty of things people accidentally hit things that happen without knowing it."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two rooms side by side at night. On the left, a woman holds a newborn beside a rich curtained bed. On the right, a poor woman holds her newborn on a straw floor.",
+   "narrator": "Firminus told him a story. On the night he was born, a slave woman in another house gave birth too.",
+   "augustine": "…both women gave birth at the exact same instant."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two runners with lanterns meet on a dark country path, exactly halfway between two houses.",
+   "narrator": "Each house sent a runner with the news.",
+   "augustine": "…the two runners met each other at the exact halfway point between the houses…"
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A richly dressed man rides a fine horse along a road. Beside him an old slave in torn clothes walks with a heavy load of wood on his back.",
+   "narrator": "Same stars, same minute. Firminus grew rich and honored. The other child stayed a slave all his life."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine lowers a star chart into a dish of burning coals.",
+   "augustine": "…whenever astrologers predict something true from a chart, it comes from chance, not craft…"
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two newborn twins in one blanket, one reddish and hairy, the other smooth, their tiny hands touching.",
+   "narrator": "He thought of the twins Jacob and Esau in the Bible, born one right after the other.",
+   "augustine": "…an astrologer should have predicted identical lives for Esau and Jacob, yet completely different things happened to them."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine kneels alone in a dark room in silent prayer, while in the next room his friends talk without noticing.",
+   "augustine": "When I searched in silence with fierce effort, the silent crushings of my mind rose as loud cries to your mercy."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands before a tall mirror with his eyes swollen shut, unable to see the light behind him.",
+   "augustine": "My swelling cut me off from you; my puffed-up face shut my eyes."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: a gentle hand made of golden light touches the closed eyes of young Augustine.",
+   "augustine": "Day by day the troubled, darkened edge of my mind cleared up, healed by the stinging eye ointment of healthy pain."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, one finger at the corner of his eye, tears on his face.",
+   "augustine": "With inner goads you prodded me, leaving me restless until you became certain to me through inward sight."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“Where is evil, then?” When has that question been more than an idea for you?",
+    "“My puffed-up face shut my eyes.” How might pride be keeping you from seeing something plain?",
+    "“You knew what I suffered; no human being did.” What have you never managed to put into words for anyone but God?",
+    "That is the end of Episode 1. Next: a stack of borrowed books, and a light above his mind."
+   ]
+  }
+ ]
+}

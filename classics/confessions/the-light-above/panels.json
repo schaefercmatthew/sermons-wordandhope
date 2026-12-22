@@ -1,0 +1,234 @@
+{
+ "episode": 2,
+ "book": 7,
+ "title": "The Light Above",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 7, Episode 2, The Light Above. A recap of the story so far.",
+   "text": [
+    "Book 7, Episode 2: The Light Above",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. He can’t work out where evil comes from, and he can’t think of God except as something that takes up space. Then someone hands him some books.",
+    "Retold in plain modern English from Book 7, part 2 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "In a marble library, a man with a smug smile hands young Augustine a stack of scrolls.",
+   "narrator": "Milan, about the year 386.",
+   "augustine": "…you placed some books of the Platonists in my hands (translated from Greek into Latin), delivered by a man puffed up with enormous pride."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine reads a scroll by lamplight at a table piled high with books and scrolls.",
+   "narrator": "The Platonists were followers of the Greek philosopher Plato. They wrote about a truth you can’t see or touch."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: one small lamp glows in a vast deep-blue darkness.",
+   "narrator": "Much of what they said sounded like the first page of John’s Gospel.",
+   "augustine": "And the light shines in the darkness, and the darkness did not grasp it."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine kneels on the floor among scattered scrolls, searching for something that is not there.",
+   "narrator": "But something was missing.",
+   "augustine": "Yet that he came to his own, and his own did not receive him… I did not read there."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "An empty manger filled with straw and a folded white cloth, a sheep resting beside it, dawn light in the doorway.",
+   "augustine": "Yet that the Word became flesh and lived among us, I did not read there."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A lamplit room with a basin of water, a towel hanging on the wall, and sandals on the floor. No one is there.",
+   "augustine": "Yet that he emptied himself, taking the form of a servant… those books do not have."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Israelite men and women carry gold bowls and jars out of Egypt past tall painted columns.",
+   "narrator": "In the Bible, Israel carried gold out of Egypt, and it was used to worship God. Augustine took what was true in those books the same way.",
+   "augustine": "…it was yours wherever it sat."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine climbs a few stone steps toward a quiet inner room filled with warm light.",
+   "augustine": "Warned by those books to return to myself, I stepped into my inmost being with you as my guide."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine stands very small at the bottom of a tall stone room, looking up at a great light far above him.",
+   "augustine": "I went inside and saw, with whatever eye my soul had, above that same eye of my soul and above my mind, an unchangeable light."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine staggers back from an overwhelming golden light, one arm raised to shield his eyes.",
+   "augustine": "Shining intensely on me, you beat back the weakness of my gaze, and I trembled with love and dread."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine stands in a gray, misty, barren land, one hand to his ear, as light rises from distant mountains.",
+   "augustine": "I realized I stood far from you in a region of unlikeness, as if hearing your voice from on high…"
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine looks up at shining bread and a cup on a stone shelf far above his reach.",
+   "augustine": "“I am the food of the full-grown. Grow, and you will eat me. You will not change me into yourself… you will be changed into me.”"
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A desert bush burns with bright fire but is not burned up. A pair of sandals lies on the sand beside it.",
+   "narrator": "Long ago God spoke to Moses from a burning bush and told him his name.",
+   "augustine": "From far away you cried out: I am who I am."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands with his eyes closed and both hands over his heart, at peace.",
+   "augustine": "I heard it the way one hears in the heart, and no room remained for doubt."
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Seen from behind, young Augustine looks out over a wide valley with hills, a winding river and a walled city.",
+   "augustine": "They exist because they come from you; they do not exist because they are not what you are."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A sword eaten by rust, a red apple with a rotten spot, and a white cloth with a moth hole, on a wooden table.",
+   "narrator": "Then he saw it. Only a good thing can be spoiled. Rust needs iron. Rot needs an apple.",
+   "augustine": "…everything that is corrupted is robbed of good."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: a hand reaches into a dark round hole in a stone wall and finds nothing there.",
+   "narrator": "So evil is not a thing God made. It is good that has gone missing.",
+   "augustine": "That evil whose origin I kept asking about is not a substance at all; if it were a substance, it would be good."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: mountains, fire, hail, wind, fruit trees, cattle and birds, all fitted together in one landscape like a mosaic.",
+   "augustine": "…some things look evil simply because they do not fit with certain others."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Kings, young people, old people and children on a shore lift their faces and hands to a bright sky, with whales and dolphins in the water and cedars above.",
+   "augustine": "…young men and maidens, old men with the young, let them praise your name."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A sick man in bed turns away from bread, while a healthy child beside him happily eats some.",
+   "augustine": "…it is no surprise when bread (sweet to a healthy mouth) tastes awful to a sick one…"
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "An old man with bandaged eyes shrinks back from the morning sun, while a girl beside him smiles in its warmth.",
+   "augustine": "…or when light (lovable to clear eyes) hurts sore ones."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine sleeps curled up like a child in a circle of soft light, gray dust falling away from him.",
+   "augustine": "…you soothed my head without my knowing it… I calmed down a little from myself, and my madness fell asleep."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits up in bed with his hands together, looking up in wonder as morning light fills the room.",
+   "augustine": "I woke up in you and saw you as infinite in an entirely different way, a sight not drawn from the flesh at all."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, his face lifted and bright with joy.",
+   "augustine": "O eternal truth, true love, and beloved eternity! You are my God; for you I sigh day and night."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“I stepped into my inmost being with you as my guide.” When were you last quiet enough to look inside with God?",
+    "“…everything that is corrupted is robbed of good.” What good thing in your life has been spoiled? What would it look like healed?",
+    "“…that the Word became flesh and lived among us, I did not read there.” What does the Christian story say that no clever idea about God can say?",
+    "That is the end of Episode 2. Next: he can see home from the hilltop, but he can’t find the road."
+   ]
+  }
+ ]
+}
