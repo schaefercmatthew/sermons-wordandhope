@@ -1,0 +1,241 @@
+{
+ "episode": 2,
+ "book": 8,
+ "title": "What Are We Doing?",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 8, Episode 2, What Are We Doing?. A recap of the story so far.",
+   "text": [
+    "Book 8, Episode 2: What Are We Doing?",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. He has heard how the great Victorinus gave up his pride and was baptized. He wants to do the same. He keeps saying “soon.”",
+    "Retold in plain modern English from Book 8, part 2 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands among his students holding a page and a pen, looking anxious. A church can be seen through the window.",
+   "narrator": "Milan, the summer of 386.",
+   "augustine": "I went about my usual routine with growing anxiety, sighing to you every day."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Alypius sits at a table of scrolls with his chin on his hand. In the next room Nebridius teaches a class of children.",
+   "narrator": "Alypius was looking for legal work. Nebridius was helping a friend of theirs teach."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Ponticianus, an African officer in a white tunic and red cloak, stands at the door with open arms as young Augustine and Alypius welcome him.",
+   "augustine": "…a man named Ponticianus stopped by our house to see Alypius and me. He was a fellow African holding a prestigious post in the imperial palace."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Ponticianus picks up a book from a gaming table with dice on it, smiling in surprise, as young Augustine looks on.",
+   "narrator": "On the gaming table lay a book. He expected a school text. It was the letters of Paul.",
+   "augustine": "Smiling and looking straight at me, he congratulated me in amazement…"
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Ponticianus talks with open hands at a table while young Augustine and Alypius listen, amazed.",
+   "narrator": "Ponticianus was a Christian. He began to tell them about a monk in Egypt named Antony. They had never heard of him.",
+   "augustine": "We sat stunned…"
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "In a small church, young Antony stands listening as a man reads aloud from a scroll.",
+   "narrator": "As a young man, Antony had walked into a church and heard a line of the Gospel read. He took it as spoken to him.",
+   "augustine": "Go, sell all you own, give to the poor, and you will have treasure in heaven; then come, follow me"
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Antony gives money to an old woman in a village street as poor families gather around.",
+   "narrator": "So he did. He gave it all away."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Antony, now old with a long white beard, sits in the mouth of a desert cave beside a palm tree.",
+   "narrator": "He lived in the desert and prayed. Thousands followed his example.",
+   "augustine": "…the fruitful wilderness of the desert, none of which we knew anything about."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Men in simple tunics tend rows of vegetables beside a small house outside a city wall.",
+   "augustine": "There was even a monastery right outside Milan’s city walls, full of good brothers under Ambrose’s care, and we had no idea."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Four officers in cloaks walk in pairs through a garden beside a great city wall.",
+   "narrator": "Then he told them about himself. He and three other officers were once walking near the palace in Trier, in what is now Germany."
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Inside a poor cottage, an officer bends to pick up a book from a bench while others look on.",
+   "augustine": "Those two stumbled into a cottage where some servants of yours lived… Inside they found a book containing the Life of Antony."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "An officer reads the book with tears on his face and a hand on his chest. His friend rests a hand on his shoulder.",
+   "augustine": "One of them started reading it, marveled, and caught fire."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The two officers grip each other by the arms, one speaking urgently, the other listening.",
+   "augustine": "“Yet if I want to become a friend of God, I can become one right now.”",
+   "bubbles": [
+    "What are we chasing? Why are we serving in the palace?"
+   ]
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two officer's belts and two folded, embroidered cloaks lie on a wooden step beside a pair of sandals.",
+   "augustine": "“I have decided to serve God, and I am starting this very hour, right here in this spot.”"
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "At dusk, two officers walk away toward the palace with their heads down. Two others stay behind at the door of the cottage.",
+   "narrator": "His friend stayed with him. Ponticianus did not.",
+   "augustine": "…Ponticianus and his partner wept (he told us)… and trudged back to the palace dragging their hearts along the ground."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Two young women in head coverings sit at a table with a letter, serious and thoughtful.",
+   "augustine": "Both men had fiancées; as soon as the women heard what happened, they dedicated their virginity to you too."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: a hand made of golden light rests on the shoulder of young Augustine and turns him toward his own face in a mirror.",
+   "narrator": "Augustine listened, and it was like being turned around.",
+   "augustine": "…pulling me out from behind my own back where I had hidden because I did not want to look at myself."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine looks into a tall cracked mirror and sees himself ragged, dirty and covered with sores.",
+   "augustine": "You stood me right in front of my own face so I could see how ugly I was: twisted, filthy, spotted, and covered with sores."
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine stands beside a long row of unlit oil lamps that stretches back into the dark.",
+   "augustine": "Twelve years had slipped past since my nineteenth year, when reading Cicero’s Hortensius first stirred me to seek wisdom."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine kneels in prayer at night with his face turned away and one hand raised as if to say, not yet.",
+   "narrator": "When he was young he had prayed about it, in a way.",
+   "augustine": "“Give me chastity and self-control, just not yet.”"
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands alone in a dark room with his hands clasped and his head bowed, papers scattered on the floor.",
+   "augustine": "Now the day arrived when I stood stripped bare before myself, my conscience scolding me…"
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Ponticianus steps out into the street to leave. Behind him in the doorway, young Augustine looks shaken.",
+   "augustine": "When the talk ended and he wrapped up the business that brought him, he left, and I turned to myself."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine grips Alypius by the shoulders and cries out, tears on his face. Alypius stares at him in shock.",
+   "augustine": "I shouted something like that, and my fever tore me away from him while he stared at me in stunned silence.",
+   "bubbles": [
+    "What is happening to us? What was that you just heard?"
+   ]
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine rushes through an arched gate into a garden at night. Alypius is just ahead of him.",
+   "augustine": "The storm in my chest swept me out there… I retreated into the garden, Alypius right behind me step for step."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“Why are we serving in the palace?” What are you working so hard for? Where will it get you?",
+    "“Give me chastity and self-control, just not yet.” What prayer do you pray while hoping God won’t answer?",
+    "“You stood me right in front of my own face.” Whose story has made you look at your own life?",
+    "That is the end of Episode 2. Next: a garden, a fig tree, and a child’s voice."
+   ]
+  }
+ ]
+}

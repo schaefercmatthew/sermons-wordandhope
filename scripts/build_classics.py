@@ -168,7 +168,10 @@ EPS6=[("the-silent-reader",1,"The Silent Reader","His mother comes to Milan, a b
 EPS7=[("the-sponge-and-the-sea",1,"The Sponge and the Sea","A God he could not picture, a question about evil, and two babies born under the same stars.","Chapters 1 to 8"),
 ("the-light-above",2,"The Light Above","A stack of borrowed books, a light above his mind, and an answer about evil.","Chapters 9 to 15"),
 ("the-homeland-from-the-hill",3,"The Homeland from the Hill","A climb, a fall, and the letters of Paul.","Chapters 16 to 21")]
-BK={1:EPS,2:EPS2,3:EPS3,4:EPS4,5:EPS5,6:EPS6,7:EPS7}
+EPS8=[("the-orators-last-speech",1,"The Orator’s Last Speech","A fine pearl, a famous teacher who stood up in front of everyone, and a chain made of habit.","Chapters 1 to 5"),
+("what-are-we-doing",2,"What Are We Doing?","A visitor, a book on a gaming table, and two friends who left everything in an afternoon.","Chapters 6 to 8"),
+("take-it-and-read",3,"Take It and Read","A garden, a fig tree, a child’s voice, and one sentence from Paul.","Chapters 8 to 12")]
+BK={1:EPS,2:EPS2,3:EPS3,4:EPS4,5:EPS5,6:EPS6,7:EPS7,8:EPS8}
 # --- the plain-English translation (Matthew's), one page per book
 import sys; sys.path.insert(0,"scripts")
 import confessions_text as CT
@@ -246,7 +249,7 @@ def build_book(bn,EL):
 <p>Classics of the Faith retells the great books of the Christian tradition as short illustrated episodes. The art is made with AI image tools and directed by me, and the lettering is set by hand. The story follows the original text. <a href="/classics/confessions/">See the whole series</a>.</p></div>
 {signup(ep)}
 <div class="tx"><details><summary>Read this episode as text</summary><p class="n">A text version of every panel, for screen readers and for anyone who prefers to read.</p>{transcript(panels)}</details></div>'''
-        ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Book {bn}, Episode {ep})","description":f"Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":{1:"2026-12-16",2:"2026-12-17"}.get(bn,"2026-12-22" if bn==7 else "2026-12-19"),"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
+        ld={"@context":"https://schema.org","@type":"ComicStory","name":f"{name} (Confessions, Book {bn}, Episode {ep})","description":f"Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as an illustrated web comic.","url":f"{SITE}/{CF}/{slug}/","image":OGE,"author":{"@type":"Person","name":"Matthew Schaefer"},"publisher":{"@type":"Organization","name":"Word and Hope","url":SITE},"datePublished":{1:"2026-12-16",2:"2026-12-17"}.get(bn,{7:"2026-12-22",8:"2026-12-25"}.get(bn,"2026-12-19")),"inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","name":"Confessions","url":f"{SITE}/{CF}/"},"about":{"@type":"Book","name":"Confessions","author":{"@type":"Person","name":"Augustine of Hippo"}}}
         w(f"{CF}/{slug}/index.html",page(f"{CF}/{slug}/",f"{name}: Augustine's Confessions as a Web Comic | Word and Hope",f"Episode {ep} of {N}. Augustine's Confessions, Book {bn}, {chap.lower()}, retold in plain modern English as a short illustrated web comic. Free to read, with a printable reading companion.",body,OGE,ld))
 for bn,EL in BK.items(): build_book(bn,EL)
 
@@ -302,7 +305,7 @@ w(f"{TX}/index.html",page(f"{TX}/","Augustine's Confessions in Plain Modern Engl
 cards="".join(f'<h2>Book {bn}</h2>'+"".join(f'<h3>Episode {ep}: {e(name)}</h3><p>{e(sub)} {chap}.</p><p><a class="cta" href="/{CF}/{slug}/">Read Episode {ep}</a></p>' for slug,ep,name,sub,chap in EL) for bn,EL in BK.items())
 t1=json.load(open(f"{CF}/a-restless-heart/panels.json"))["panels"][0]
 sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the Faith</a> &rsaquo; Confessions</p>
-<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 to 7</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
+<section class="hero" style="padding:28px 0 20px"><p class="kicker">Series &middot; Books 1 to 8</p><h1>Augustine&rsquo;s Confessions, as a Web Comic</h1>
 <p class="sub">The first Western autobiography, retold in plain modern English as an illustrated web comic.</p></section>
 <img src="/{CF}/a-restless-heart/img/p01-1200.webp" width="1200" height="{t1["h"]}" alt="{e(t1["alt"])}" style="max-width:min(520px,100%);margin:0 auto 24px">
 <h2>Who was Augustine?</h2>
@@ -313,9 +316,9 @@ sb=f'''<div class="wrap"><p class="crumbs"><a href="/classics/">Classics of the 
 {booklist()}
 <div class="card"><p><strong>Free downloads.</strong> Each Reading Companion goes deeper than the comic, with a chapter map, deeper questions, a glossary and a short reading plan. Reading is free. Enter your email under any episode and I will send you the PDFs.</p></div>
 <h2>Coming next</h2>
-<p>Book 8 follows Augustine into a garden in Milan, where the fight moves from his mind to his will and he hears a child&rsquo;s voice.</p></div>'''
+<p>Book 9 follows Augustine out of his teaching post and into the waters of baptism, and then to a window in Ostia, where he and his mother talk about the life to come.</p></div>'''
 sld={"@context":"https://schema.org","@type":"CreativeWorkSeries","name":"Confessions: a web comic","url":f"{SITE}/{CF}/","author":{"@type":"Person","name":"Matthew Schaefer"},"inLanguage":"en"}
-w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 to 7, free to read with a printable reading companion.",sb,OG,sld))
+w(f"{CF}/index.html",page(f"{CF}/","Augustine's Confessions as a Web Comic | Word and Hope","A plain-English web comic of Augustine's Confessions, Books 1 to 8, free to read with a printable reading companion.",sb,OG,sld))
 
 # --- hub: the front door for Classics of the Faith
 BOOKS=[dict(n=1,work="Confessions",title="Book 1: A Restless Heart",blurb="Augustine looks back at his birth, his school years and his first sins, and prays through all of it.",
@@ -345,7 +348,11 @@ dict(n=6,work="Confessions",title="Book 6: Tomorrow",blurb="Augustine at thirty 
 dict(n=7,work="Confessions",title="Book 7: Where Is Evil From?",blurb="Augustine at thirty-one: a God he cannot picture, a question about evil that will not let him rest, a stack of borrowed books, and the letters of Paul.",
  eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS7],
  text=7,
- guide="Book 7 Reading Companion, an 11-page printable for all three episodes.")]
+ guide="Book 7 Reading Companion, an 11-page printable for all three episodes."),
+dict(n=8,work="Confessions",title="Book 8: The Garden in Milan",blurb="Augustine at thirty-one: sure of the truth and unable to move, until three stories, a fig tree and a child’s voice bring him to the end of himself.",
+ eps=[(slug,ep,name,chap) for slug,ep,name,sub,chap in EPS8],
+ text=8,
+ guide="Book 8 Reading Companion, an 11-page printable for all three episodes.")]
 def book_card(b):
     first_slug = b["eps"][0][0]
     panels = json.load(open(f"{CF}/{first_slug}/panels.json"))["panels"]

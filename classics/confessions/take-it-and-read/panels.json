@@ -1,0 +1,276 @@
+{
+ "episode": 3,
+ "book": 8,
+ "title": "Take It and Read",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 8, Episode 3, Take It and Read. A recap of the story so far.",
+   "text": [
+    "Book 8, Episode 3: Take It and Read",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. A visitor’s story has shown him what he is. He has run out into the garden behind the house. His friend Alypius has come after him.",
+    "Retold in plain modern English from Book 8, part 3 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine and Alypius sit on a stone bench in a walled garden, far from the house, under a fig tree.",
+   "narrator": "A garden in Milan, August 386.",
+   "augustine": "We sat down as far from the house as we could."
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits bent over on the bench, clutching his hair with both hands.",
+   "augustine": "When I tore at my hair, struck my forehead, locked my fingers and clasped my knee, I did it because I willed it."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stares at his own clenched fist, troubled.",
+   "augustine": "The mind commands the body, and is obeyed instantly. The mind commands itself, and runs into resistance."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands in the garden gripping his cloak with both hands, his face full of anguish.",
+   "augustine": "…it was I who wanted it, and I who did not want it. It was I."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine stands tied with ropes that pull him four ways at once, toward a theater, a racetrack, a church and a market.",
+   "narrator": "The Manichees said two wills meant two natures inside you. But people can want four things at once.",
+   "augustine": "…a single soul gets tossed by different wills during a decision."
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine reaches toward a half-open gate full of bright light, almost touching it.",
+   "augustine": "I tried again, coming a tiny step closer, then closer still, almost touching it, almost holding it."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: gray hands reach out of a dark archway and tug at the cloak of young Augustine.",
+   "augustine": "Tugging softly at my garment of flesh, they whispered: “Are you letting us go? From this moment onward we will never be with you again forever!”"
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: Self-Control, pictured as a kind woman in white, holds out her hands to young Augustine in the garden.",
+   "narrator": "He pictured self-control as a kind, cheerful woman, calling him over.",
+   "augustine": "…calm and cheerfully composed, honestly inviting me to step over without doubting…"
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: the woman in white stands among a great smiling crowd of children, young people and old women.",
+   "augustine": "So many boys and girls stood there, so many young people of every age, dignified widows, and women grown old as virgins."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: the woman in white lays a hand on the shoulder of young Augustine and speaks to him gently.",
+   "augustine": "“Throw yourself on him! Don’t be afraid; he will not pull away and let you fall.”"
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Alypius sits beside young Augustine on the bench, silent and concerned.",
+   "augustine": "Alypius stood riveted beside me, silently waiting to see how my unusual agitation would end."
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine rises from the bench with tears running down his face.",
+   "augustine": "…a massive storm broke inside me, carrying a heavy rain of tears."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits on the ground under the fig tree, weeping with his head on his arms.",
+   "augustine": "I threw myself down somehow under a fig tree and loosened the reins on my tears."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of young Augustine under the fig tree, crying out with his face lifted and tears on his cheeks.",
+   "augustine": "“How long, how long? Tomorrow and tomorrow? Why not right now? Why not end my shame this very hour?”"
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A blue curtain blows from the open window of the house next door. Small birds fly past.",
+   "narrator": "Then he heard a child singing next door.",
+   "augustine": "Suddenly I heard a voice from a neighboring house, singing like a boy or girl (I could not tell which)…",
+   "bubbles": [
+    "Pick up and read! Pick up and read!"
+   ]
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits up under the fig tree, wide-eyed, listening.",
+   "augustine": "I strained to think whether children ever sang anything like that during some game, and could not recall ever hearing it anywhere."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits thinking under the tree. In a thought bubble, young Antony listens in church as the Gospel is read.",
+   "narrator": "He remembered Antony, who had heard one line of the Gospel and taken it as meant for him."
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands up and wipes the tears from his eyes.",
+   "augustine": "Holding back the flood of tears, I stood up, taking it as nothing less than a command from God to open the book…"
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine runs back along the garden path to Alypius, who sits beside an open book.",
+   "augustine": "So I hurried back to where Alypius sat, since I had left Paul’s book there when I stood up."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A close view of hands opening a book on a stone bench.",
+   "augustine": "I grabbed it, opened it, and read silently the first passage my eyes hit…"
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands in the garden, quietly reading.",
+   "augustine": "…clothe yourselves with the Lord Jesus Christ, and make no provision for the flesh in its desires."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands in a flood of golden light with the open book in his hand, looking up.",
+   "augustine": "Instantly, at the close of that sentence, a light of certainty poured into my heart, and all the darkness of doubt fled away."
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: the iron chain on the wrists of young Augustine breaks and falls to the ground in the sunlit garden.",
+   "augustine": "You have broken my chains; let me offer you a sacrifice of praise."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine, calm now, sits with Alypius and points to the place in the book.",
+   "augustine": "Slipping a finger (or some other mark) inside, I closed the book and told Alypius with a calm face."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Alypius reads the open book with a gentle smile, one hand on his chest.",
+   "narrator": "Alypius asked to see the page. He read one line further, and took it as meant for him.",
+   "augustine": "Welcome the one who is weak in faith."
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Indoors by lamplight, young Augustine and Alypius tell Monica the news. She throws up her hands in joy.",
+   "augustine": "From there we went indoors to my mother and told her. She rejoiced."
+  },
+  {
+   "n": 28,
+   "file": "p28",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Monica looks up with tears of joy on her face, her hands open in thanks.",
+   "augustine": "You turned her mourning into joy, richer than she had wished…"
+  },
+  {
+   "n": 29,
+   "file": "p29",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: Monica and young Augustine stand side by side on a wooden beam in the mist, smiling at each other.",
+   "narrator": "Years before, Monica had dreamed that she stood on a wooden beam and her son stood there beside her.",
+   "augustine": "…standing firmly on that rule of faith where you had shown me to her so many years before."
+  },
+  {
+   "n": 30,
+   "file": "p30",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk at dawn, smiling through tears over his open book.",
+   "augustine": "You turned me so completely to yourself that I sought neither a wife nor any hope of this world…"
+  },
+  {
+   "n": 31,
+   "file": "p31",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“Why not right now?” What would you say if God asked you that tonight?",
+    "“Throw yourself on him! … he will not pull away and let you fall.” Where are you still trying to stand on your own?",
+    "“Pick up and read!” When has a line of Scripture felt as if it was meant for you?",
+    "That is the end of Book 8. Next: Book 9, a baptism, and a window in Ostia."
+   ]
+  }
+ ]
+}
