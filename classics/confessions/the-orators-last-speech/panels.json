@@ -1,0 +1,255 @@
+{
+ "episode": 1,
+ "book": 8,
+ "title": "The Orator’s Last Speech",
+ "panels": [
+  {
+   "n": 1,
+   "file": "p01",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Title card: Confessions, Book 8, Episode 1, The Orator’s Last Speech. A recap of the story so far.",
+   "text": [
+    "Book 8, Episode 1: The Orator’s Last Speech",
+    "Previously",
+    "Augustine is a bishop writing his life as a prayer to God. At thirty-one, in Milan, he is sure that God is real and that Christ is the way. But he can’t make himself change.",
+    "Retold in plain modern English from Book 8, part 1 of 3.",
+    "Scroll down to begin."
+   ]
+  },
+  {
+   "n": 2,
+   "file": "p02",
+   "w": 1200,
+   "h": 1600,
+   "alt": "The bishop at his desk by lamplight, hands pressed together in prayer, looking up. A broken chain lies on the table beside his book.",
+   "narrator": "Hippo, about the year 397.",
+   "augustine": "You have broken my chains; let me offer you a sacrifice of praise. I will tell how you broke them…"
+  },
+  {
+   "n": 3,
+   "file": "p03",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine stands at a market stall, looking down at a single glowing pearl on a dark cloth. The seller watches him.",
+   "narrator": "Milan, the summer of 386. Jesus told a story about a man who sold everything to buy one pearl.",
+   "augustine": "I had already found the fine pearl, and it had to be bought by selling everything I owned. Still I hesitated."
+  },
+  {
+   "n": 4,
+   "file": "p04",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine sits alone on a stone bench in a courtyard, thoughtful and uneasy.",
+   "augustine": "I did not want to be more certain about you, only steadier in you."
+  },
+  {
+   "n": 5,
+   "file": "p05",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine knocks at a door in Milan. Simplicianus, a bald old priest with a white beard, opens it with a smile.",
+   "narrator": "He went to see an old priest named Simplicianus, who had been like a father to Bishop Ambrose."
+  },
+  {
+   "n": 6,
+   "file": "p06",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine leans forward and talks earnestly by lamplight while Simplicianus listens, both hands on his walking stick.",
+   "augustine": "So I wanted to lay out my restless struggles before him and ask what path would suit someone in my condition…"
+  },
+  {
+   "n": 7,
+   "file": "p07",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Simplicianus sits at a table with an open book, one finger raised, his face bright as he begins a story.",
+   "narrator": "Augustine said he had been reading books translated by a man named Victorinus. The old priest lit up. He had known him.",
+   "augustine": "…and told me a story I will not keep silent."
+  },
+  {
+   "n": 8,
+   "file": "p08",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus, a white-haired man in a white toga, is greeted by admirers in the Roman Forum beneath a bronze statue of himself.",
+   "narrator": "Victorinus was the most famous teacher in Rome. There was a statue of him in the Forum."
+  },
+  {
+   "n": 9,
+   "file": "p09",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus speaks with his arms raised in a marble hall lined with statues of the gods, while rows of listeners applaud.",
+   "augustine": "Up to that late age he had worshiped idols… For years Victorinus had defended them with a voice that thundered terror."
+  },
+  {
+   "n": 10,
+   "file": "p10",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus sits alone at night, reading an open book by lamplight with a serious face.",
+   "narrator": "Then, in private, he began to read the Bible.",
+   "augustine": "…Victorinus read holy Scripture and thoroughly studied all the Christian writings."
+  },
+  {
+   "n": 11,
+   "file": "p11",
+   "w": 1200,
+   "h": 1600,
+   "alt": "In a room full of books, Victorinus whispers behind his hand to Simplicianus, who looks doubtful.",
+   "bubbles": [
+    "You should know that I am already a Christian.",
+    "I will not believe it until I see you in the church of Christ."
+   ]
+  },
+  {
+   "n": 12,
+   "file": "p12",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus laughs and waves a hand toward a church behind him. Simplicianus looks down, unconvinced.",
+   "augustine": "Victorinus kept mocking the walls.",
+   "bubbles": [
+    "So the walls make Christians?"
+   ]
+  },
+  {
+   "n": 13,
+   "file": "p13",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: Victorinus stands very small, looking up at powerful men in togas who tower over him like cedar trees.",
+   "narrator": "But it was not really a joke. He was afraid of what his powerful friends would do.",
+   "augustine": "He was afraid of offending his friends, those proud demon worshipers."
+  },
+  {
+   "n": 14,
+   "file": "p14",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus looks up from his book at night, eyes wide with fear.",
+   "augustine": "…he grew afraid of being denied by Christ before the holy angels if he was afraid to confess him before men."
+  },
+  {
+   "n": 15,
+   "file": "p15",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus stands up from his chair before dawn. Simplicianus looks up at him with joy.",
+   "augustine": "Unable to contain his joy, Simplicianus went with him.",
+   "bubbles": [
+    "Let us go to the church. I want to become a Christian."
+   ]
+  },
+  {
+   "n": 16,
+   "file": "p16",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus stands with his hand on his heart while a young man at a table writes down his name. A crowd watches in surprise.",
+   "augustine": "…he soon gave in his name to be reborn by baptism, while Rome marveled and the Church rejoiced."
+  },
+  {
+   "n": 17,
+   "file": "p17",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A priest offers Victorinus a private side room, but he points through an open door toward the church full of people.",
+   "narrator": "New believers in Rome said the creed aloud in front of everyone. The priests offered him a private room instead.",
+   "augustine": "Victorinus refused; he wanted to profess his salvation right in front of the holy crowd."
+  },
+  {
+   "n": 18,
+   "file": "p18",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus stands on a raised platform in a great church and speaks to a huge crowd.",
+   "augustine": "Why should he fear your gentle flock when speaking your word, when he had never feared crowds of madmen when speaking his own?"
+  },
+  {
+   "n": 19,
+   "file": "p19",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Men, women and children in the crowd smile and whisper to one another behind their hands.",
+   "augustine": "A low murmur ran through the mouths of the rejoicing crowd…",
+   "bubbles": [
+    "Victorinus! Victorinus!"
+   ]
+  },
+  {
+   "n": 20,
+   "file": "p20",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus stands above a joyful crowd as people on every side reach out their arms to him.",
+   "augustine": "He recited the true faith with splendid confidence, and everyone wanted to snatch him right into their hearts."
+  },
+  {
+   "n": 21,
+   "file": "p21",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A lost sheep walks home through a stone gate as smiling people hold out their arms to welcome it.",
+   "narrator": "Why are we happier about something lost and found than something we always had? Jesus said heaven is like that too.",
+   "augustine": "…the lost sheep is carried back on the rejoicing shepherd’s shoulders…"
+  },
+  {
+   "n": 22,
+   "file": "p22",
+   "w": 1200,
+   "h": 1600,
+   "alt": "A woman with a broom and lamp nearby holds up a silver coin, beaming, while her neighbors celebrate in the doorway.",
+   "augustine": "…the neighbors rejoice with the woman who found it."
+  },
+  {
+   "n": 23,
+   "file": "p23",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Victorinus closes the wooden door of his school, calm and firm.",
+   "narrator": "Later the emperor Julian banned Christians from teaching literature. Victorinus closed his school and kept his faith.",
+   "augustine": "He struck me as no braver than he was fortunate…"
+  },
+  {
+   "n": 24,
+   "file": "p24",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Young Augustine looks intently at Simplicianus across a lamplit table as the story ends.",
+   "augustine": "When your servant Simplicianus told me that story about Victorinus, I burned to imitate him (that was the exact reason he told it)."
+  },
+  {
+   "n": 25,
+   "file": "p25",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine sits alone at night, looking down at an iron chain locked around his own wrists.",
+   "augustine": "That was what I sighed for, bound not by someone else’s iron, but by my own iron will."
+  },
+  {
+   "n": 26,
+   "file": "p26",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Allegorical: young Augustine lies half asleep in bed as morning light pours in, waving a hand to be left alone.",
+   "augustine": "…I could only mumble slow, sleepy words: “Soon. In a minute. Just let me be a little longer.”"
+  },
+  {
+   "n": 27,
+   "file": "p27",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Pause card with three questions for reflection.",
+   "text": [
+    "Pause",
+    "“Still I hesitated.” What do you already know you should do, and have not done?",
+    "“He was afraid of offending his friends.” Who would be surprised to learn what you believe?",
+    "“Bound not by someone else’s iron, but by my own iron will.” What habit began as a choice and now feels like a chain?",
+    "That is the end of Episode 1. Next: a visitor, a book on a gaming table, and a story about two friends."
+   ]
+  }
+ ]
+}

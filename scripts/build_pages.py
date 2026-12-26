@@ -1018,7 +1018,7 @@ def build_free_library():
   <p class="lib-links"><a class="btn" href="/assets/{pdf}">Download {esc(t)} PDF</a> <a class="btn-link" href="{about}">View sheet details</a></p>
 </article>''' for t, d, pdf, img, about in items)
         secs += f'''<section class="block lib-sec"><div class="wrap"><p class="kicker">{esc(heading)}</p><div class="lib-grid">{cards}</div></div></section>\n'''
-    comp = "".join(f'<li><a href="/classics/confessions/book-{n}-reading-companion.pdf">Book {n} Reading Companion (PDF)</a></li>' for n in range(1, 8))
+    comp = "".join(f'<li><a href="/classics/confessions/book-{n}-reading-companion.pdf">Book {n} Reading Companion (PDF)</a></li>' for n in range(1, 9))
     secs += f'''<section class="block lib-sec"><div class="wrap narrow"><p class="kicker">Augustine&rsquo;s Confessions</p>
 <h2 class="block-h">Reading Companions</h2>
 <p class="deck">Each one has a chapter map, key lines retold in plain English, deeper questions for a group or for yourself, a glossary, and a short reading plan. The comic and the text are free to read at <a href="/classics/">Classics of the Faith</a>.</p>

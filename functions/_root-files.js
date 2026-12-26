@@ -696,6 +696,24 @@ Sitemap: https://www.wordandhope.com/sitemap.xml
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.wordandhope.com/classics/confessions/the-orators-last-speech/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/classics/confessions/what-are-we-doing/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.wordandhope.com/classics/confessions/take-it-and-read/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.wordandhope.com/privacy</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
